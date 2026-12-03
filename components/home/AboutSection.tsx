@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import aboutImage from "@/app/images/about.jpeg";
+import aboutImage from '@/app/images/abouts/about.jpeg'
 import { cn } from "@/lib/utils";
 
 type Feature = {
