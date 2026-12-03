@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-import bannerImage from "@/app/images/banner.jpeg";
+import bannerImage from "@/app/images/banner-3.jpeg";
 
 const MAX_PARALLAX_SHIFT = 8;
 

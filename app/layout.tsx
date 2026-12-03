@@ -4,7 +4,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import Navbar from "@/components/shared/navbar/page"
 import { cn } from "@/lib/utils";
-import FooterPage from "@/components/shared/footer/page";
+import Footer from "@/components/shared/Footer";
 
 const geist = Geist({subsets:['latin'],variable:'--font-sans'})
 
@@ -28,8 +28,8 @@ export default function RootLayout({
         <ThemeProvider>
           <Navbar />
           {children}
+          <Footer />
         </ThemeProvider>
-        <FooterPage />
       </body>
     </html>
   )
