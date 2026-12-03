@@ -1,11 +1,5 @@
-import React from 'react';
+import AboutSection from "@/components/home/AboutSection";
 
-const AboutPage = () => {
-    return (
-        <div>
-            about
-        </div>
-    );
-};
-
-export default AboutPage;
+export default function AboutPage() {
+  return <AboutSection />;
+}
