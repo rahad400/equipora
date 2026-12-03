@@ -1,6 +1,7 @@
 import Hero from "@/components/shared/hero/page";
 import HowItWorks from "@/app/(public)/how-it-works/page";
 import AboutSection from "@/components/home/AboutSection";
+import TestimonialsSection from "@/components/home/TestimonialsSection";
 
 export default function Page() {
   return (
@@ -8,6 +9,7 @@ export default function Page() {
       <Hero />
       <HowItWorks />
       <AboutSection />
+      <TestimonialsSection />
     </>
   );
 }
