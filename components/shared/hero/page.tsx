@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Search } from "lucide-react";
 
-import bannerImage from "@/app/images/banner.jpeg";
+import AnimatedHeroImage from "@/components/shared/hero/animated-image";
 
 export default function Hero() {
   return (
@@ -55,13 +53,7 @@ export default function Hero() {
         </div>
 
         <div className="animate-in fade-in slide-in-from-bottom-6 fill-mode-both delay-150 duration-1000 motion-reduce:animate-none">
-          <Image
-            src={bannerImage}
-            alt="Excavator, forklift, and other construction equipment at a worksite"
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="aspect-[4/3] w-full rounded-2xl border border-border object-[70%_center] object-cover shadow-xl sm:aspect-[3/2] lg:aspect-[4/3]"
-          />
+          <AnimatedHeroImage />
         </div>
       </div>
     </section>
