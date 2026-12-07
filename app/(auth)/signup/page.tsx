@@ -1,7 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, LockKeyhole, Mail, UserRound, Wrench } from "lucide-react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import {
+  ArrowRight,
+  Camera,
+  LockKeyhole,
+  Mail,
+  UserRound,
+  Wrench,
+  X,
+} from "lucide-react";
 
 import {
   authPrimaryButtonClass,
@@ -12,12 +22,106 @@ import AuthInput from "@/components/auth/AuthInput";
 import AuthLayout from "@/components/auth/AuthLayout";
 
 export default function SignUpPage() {
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const photoUrlRef = useRef<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Clean up the temporary preview URL when the page closes.
+  useEffect(() => {
+    return () => {
+      if (photoUrlRef.current) {
+        URL.revokeObjectURL(photoUrlRef.current);
+      }
+    };
+  }, []);
+
+  function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+
+    if (!file) {
+      return;
+    }
+
+    if (photoUrlRef.current) {
+      URL.revokeObjectURL(photoUrlRef.current);
+    }
+
+    const newUrl = URL.createObjectURL(file);
+    photoUrlRef.current = newUrl;
+    setPhotoPreview(newUrl);
+    // Allows selecting the same file again after removing it.
+    event.target.value = "";
+  }
+
+  function removePhoto() {
+    if (photoUrlRef.current) {
+      URL.revokeObjectURL(photoUrlRef.current);
+    }
+
+    photoUrlRef.current = null;
+    setPhotoPreview(null);
+  }
+
   return (
     <AuthLayout>
       <AuthForm
         heading="Create Your Account"
         description="Join Equipora and make your equipment rental experience easier."
       >
+        <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 p-5 dark:bg-card">
+          <div className="relative size-24 shrink-0 overflow-hidden rounded-full border-2 border-[#2563EB]/25 bg-background">
+            {photoPreview ? (
+              <Image
+                src={photoPreview}
+                alt="Profile photo preview"
+                fill
+                unoptimized
+                sizes="96px"
+                className="object-cover"
+              />
+            ) : (
+              <span className="flex size-full items-center justify-center rounded-full bg-accent text-[#2563EB] dark:text-[#93C5FD]">
+                <UserRound aria-hidden="true" className="size-10" />
+              </span>
+            )}
+          </div>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={handlePhotoChange}
+            aria-label="Profile photo"
+            className="hidden"
+          />
+
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              className="inline-flex items-center gap-2 rounded-lg border border-[#2563EB]/30 px-3 py-2 text-xs font-semibold text-[#2563EB] transition-colors duration-200 hover:bg-accent"
+            >
+              <Camera aria-hidden="true" className="size-4" />
+              {photoPreview ? "Change Photo" : "Upload Photo"}
+            </button>
+
+            {photoPreview && (
+              <button
+                type="button"
+                onClick={removePhoto}
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-muted-foreground transition-colors duration-200 hover:text-destructive"
+              >
+                <X aria-hidden="true" className="size-4" />
+                Remove
+              </button>
+            )}
+          </div>
+
+          <p className="text-center text-xs text-muted-foreground">
+            Upload your profile picture (optional)
+          </p>
+        </div>
+
         <AuthInput
           id="signup-name"
           name="name"
