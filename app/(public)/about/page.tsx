@@ -323,7 +323,7 @@ export default function AboutPage() {
             <Reveal>
               <Image
                 src={workImage}
-                alt="Team discussing equipment at a construction site"
+                alt="Excavator and forklift working on a construction site"
                 className="aspect-[4/3] w-full rounded-2xl border border-border object-cover shadow-lg"
               />
             </Reveal>

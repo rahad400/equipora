@@ -116,7 +116,7 @@ export default function Navbar({ isLoggedIn = false, onLogout }: NavbarProps) {
               <Link href="/login" className={desktopActionClass}>
                 Login
               </Link>
-              <Link href="/get-started" className={primaryButtonClass}>
+              <Link href="/sign-up" className={primaryButtonClass}>
                 Get Started
               </Link>
             </>
