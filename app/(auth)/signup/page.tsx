@@ -12,6 +12,9 @@ import {
   Wrench,
   X,
 } from "lucide-react"
+import { FcGoogle } from "react-icons/fc"
+import { useRouter } from "next/navigation"
+import { toast } from "sonner"
 
 import {
   authPrimaryButtonClass,
@@ -21,16 +24,18 @@ import AuthForm from "@/components/auth/AuthForm"
 import AuthInput from "@/components/auth/AuthInput"
 import AuthLayout from "@/components/auth/AuthLayout"
 import { authClient } from "@/app/lib/client-auth"
-import { toast } from "sonner"
-import { useRouter } from "next/navigation"
-import { FcGoogle } from "react-icons/fc"
 
 export default function SignUpPage() {
   const [photoPreview, setPhotoPreview] = useState<string | null>(null)
+  const [selectedPhoto, setSelectedPhoto] = useState<File | null>(null)
+  const [isLoading, setIsLoading] = useState(false)
+
   const photoUrlRef = useRef<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+
   const router = useRouter()
-  // Clean up the temporary preview URL when the page closes.
+
+  // Clean up temporary image URL
   useEffect(() => {
     return () => {
       if (photoUrlRef.current) {
@@ -39,10 +44,21 @@ export default function SignUpPage() {
     }
   }, [])
 
+  // Handle profile image selection
   function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
 
-    if (!file) {
+    if (!file) return
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      toast.error("Please select a JPG, PNG, or WEBP image.")
+      event.target.value = ""
+      return
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image must be smaller than 5MB.")
+      event.target.value = ""
       return
     }
 
@@ -51,12 +67,15 @@ export default function SignUpPage() {
     }
 
     const newUrl = URL.createObjectURL(file)
+
     photoUrlRef.current = newUrl
     setPhotoPreview(newUrl)
-    // Allows selecting the same file again after removing it.
+    setSelectedPhoto(file)
+
     event.target.value = ""
   }
 
+  // Remove selected profile image
   function removePhoto() {
     if (photoUrlRef.current) {
       URL.revokeObjectURL(photoUrlRef.current)
@@ -64,40 +83,113 @@ export default function SignUpPage() {
 
     photoUrlRef.current = null
     setPhotoPreview(null)
-  }
+    setSelectedPhoto(null)
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    // Handle form submission logic here, such as sending data to the server.
-    const formData = new FormData(event.currentTarget)
-    const form = Object.fromEntries(formData.entries())
-    // console.log("Form submitted:", form);
-
-    const { error } = await authClient.signUp.email({
-      email: form.email as string,
-      password: form.password as string,
-      name: form.name as string,
-      image: photoPreview ?? undefined,
-    })
-
-    if (error) {
-      toast.error(`Sign-up failed: ${error.message}`)
-    } else {
-      toast.success("Sign-up successful!")
-      router.push("/dashboard")
+    if (fileInputRef.current) {
+      fileInputRef.current.value = ""
     }
   }
 
+  // Handle signup
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+
+    if (isLoading) return
+
+    const formData = new FormData(event.currentTarget)
+
+    const name = formData.get("name") as string
+    const email = formData.get("email") as string
+    const password = formData.get("password") as string
+    const confirmPassword = formData.get("confirmPassword") as string
+    const accountType = formData.get("accountType") as string
+    const terms = formData.get("terms")
+
+    if (!name.trim() || !email.trim() || !password) {
+      toast.error("Please fill in all required fields.")
+      return
+    }
+
+    if (password !== confirmPassword) {
+      toast.error("Passwords do not match.")
+      return
+    }
+
+    if (password.length < 8) {
+      toast.error("Password must be at least 8 characters.")
+      return
+    }
+
+    if (accountType !== "customer" && accountType !== "owner") {
+      toast.error("Please select a valid account type.")
+      return
+    }
+
+    if (!terms) {
+      toast.error("Please accept the Terms and Conditions.")
+      return
+    }
+
+    setIsLoading(true)
+
+    try {
+      let imageUrl: string | undefined
+
+      // Upload profile image to imgbb
+      if (selectedPhoto) {
+        const imageData = new FormData()
+        imageData.append("image", selectedPhoto)
+
+        const uploadResponse = await fetch("/api/upload-image", {
+          method: "POST",
+          body: imageData,
+        })
+
+        const uploadResult = await uploadResponse.json()
+
+        if (!uploadResponse.ok) {
+          throw new Error(uploadResult.message || "Image upload failed.")
+        }
+
+        imageUrl = uploadResult.imageUrl
+      }
+
+      // Create user account
+      const { error } = await authClient.signUp.email({
+        name,
+        email,
+        password,
+        role: accountType as "customer" | "owner",
+        ...(imageUrl && { image: imageUrl }),
+      })
+
+      if (error) {
+        toast.error(error.message)
+        return
+      }
+
+      toast.success("Account created successfully!")
+      router.push("/dashboard")
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+
+      toast.error(message)
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  // Google signup
   const handleGoogleSignIn = async () => {
     try {
       await authClient.signIn.social({
         provider: "google",
-        callbackURL: `/dashboard?googleLogin=true`,
-      
+        callbackURL: "/dashboard?googleLogin=true",
       })
-      
-    } catch (error) {
-      // console.error("Google sign-up failed:", error)
+    } catch {
       toast.error("Google sign-up failed. Please try again.")
     }
   }
@@ -109,6 +201,7 @@ export default function SignUpPage() {
         heading="Create Your Account"
         description="Join Equipora and make your equipment rental experience easier."
       >
+        {/* Profile Image */}
         <div className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-muted/40 p-5 dark:bg-card">
           <div className="relative size-24 shrink-0 overflow-hidden rounded-full border-2 border-[#2563EB]/25 bg-background">
             {photoPreview ? (
@@ -159,10 +252,11 @@ export default function SignUpPage() {
           </div>
 
           <p className="text-center text-xs text-muted-foreground">
-            Upload your profile picture (optional)
+            Upload your profile picture (optional). Maximum size 5MB.
           </p>
         </div>
 
+        {/* Full Name */}
         <AuthInput
           id="signup-name"
           name="name"
@@ -171,6 +265,7 @@ export default function SignUpPage() {
           icon={UserRound}
         />
 
+        {/* Email */}
         <AuthInput
           id="signup-email"
           name="email"
@@ -180,6 +275,7 @@ export default function SignUpPage() {
           icon={Mail}
         />
 
+        {/* Password */}
         <AuthInput
           id="signup-password"
           name="password"
@@ -189,6 +285,7 @@ export default function SignUpPage() {
           icon={LockKeyhole}
         />
 
+        {/* Confirm Password */}
         <AuthInput
           id="signup-confirm-password"
           name="confirmPassword"
@@ -198,10 +295,12 @@ export default function SignUpPage() {
           icon={LockKeyhole}
         />
 
+        {/* Account Type */}
         <fieldset>
           <legend className="mb-2 text-sm font-medium text-foreground">
             Account Type
           </legend>
+
           <div className="grid grid-cols-2 gap-3">
             <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium text-foreground transition-all duration-200 has-[:checked]:border-[#2563EB] has-[:checked]:bg-accent has-[:checked]:text-[#2563EB]">
               <input
@@ -228,25 +327,36 @@ export default function SignUpPage() {
           </div>
         </fieldset>
 
+        {/* Terms and Conditions */}
         <label className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground">
           <input
             type="checkbox"
+            name="terms"
+            required
             className="mt-0.5 size-4 shrink-0 rounded border-input accent-[#2563EB]"
           />
           I agree to the Terms and Conditions and Privacy Policy.
         </label>
 
-        <button type="submit" className={authPrimaryButtonClass}>
-          Create Account
-          <ArrowRight aria-hidden="true" className="size-4" />
+        {/* Signup Button */}
+        <button
+          type="submit"
+          disabled={isLoading}
+          className={`${authPrimaryButtonClass} disabled:cursor-not-allowed disabled:opacity-60`}
+        >
+          {isLoading ? "Creating Account..." : "Create Account"}
+
+          {!isLoading && <ArrowRight aria-hidden="true" className="size-4" />}
         </button>
 
+        {/* Divider */}
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <span className="h-px flex-1 bg-border" />
           or sign up with
           <span className="h-px flex-1 bg-border" />
         </div>
 
+        {/* Google Signup */}
         <button
           type="button"
           onClick={handleGoogleSignIn}
@@ -256,6 +366,7 @@ export default function SignUpPage() {
           Google
         </button>
 
+        {/* Login Link */}
         <p className="pt-2 text-center text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link
