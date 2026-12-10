@@ -89,24 +89,7 @@ export default function ThemeToggle({ className }: ThemeToggleProps) {
         )}
       </button>
 
-      <button
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        title="Choose theme"
-        aria-label="Choose theme"
-        aria-haspopup="menu"
-        aria-expanded={isOpen}
-        className="inline-flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-200 hover:bg-muted hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
-      >
-        <ChevronDown
-          aria-hidden="true"
-          className={cn(
-            "size-4 transition-transform duration-200",
-            isOpen && "rotate-180",
-          )}
-        />
-      </button>
-
+    
       {isOpen && (
         <div
           role="menu"

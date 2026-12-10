@@ -2,32 +2,19 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-import {
-  ChevronDown,
-  LayoutDashboard,
-  LogOut,
-  Menu,
-  X,
-} from "lucide-react"
+import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react"
 
 import logo from "@/app/images/logo.svg"
 import ThemeToggle from "@/components/shared/theme-toggle/page"
 import { cn } from "@/lib/utils"
+import { signOut, useSession } from "@/app/lib/client-auth"
 
 type NavbarUser = {
   name: string
   image?: string
-}
-
-type NavbarProps = {
-  // Static preview data only. Replace this with real session data later.
-  user?: NavbarUser
-}
-
-const placeholderUser: NavbarUser = {
-  name: "Equipora User",
+  email?: string
 }
 
 const navigationLinks = [
@@ -88,13 +75,27 @@ function UserAvatar({
   )
 }
 
-export default function Navbar({ user = placeholderUser }: NavbarProps) {
+export default function Navbar() {
+  const { data: session, isPending } = useSession()
+
   const pathname = usePathname()
+  const router = useRouter()
+
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isProfileOpen, setIsProfileOpen] = useState(false)
+
   const profileRef = useRef<HTMLDivElement>(null)
 
-  // Close the profile menu when clicking outside or pressing Escape.
+  const isLoggedIn = !!session?.user
+
+  // Dynamic user information from Better Auth
+  const user: NavbarUser = {
+    name: session?.user?.name || (isPending ? "Loading..." : "User"),
+    image: session?.user?.image ?? undefined,
+    email: session?.user?.email ?? undefined,
+  }
+
+  // Close profile menu when clicking outside or pressing Escape
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
       if (
@@ -108,6 +109,7 @@ export default function Navbar({ user = placeholderUser }: NavbarProps) {
     function handleEscape(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setIsProfileOpen(false)
+        setIsMenuOpen(false)
       }
     }
 
@@ -128,9 +130,24 @@ export default function Navbar({ user = placeholderUser }: NavbarProps) {
     setIsProfileOpen(false)
   }
 
+  async function handleSignOut() {
+    try {
+      await signOut()
+
+      closeMenu()
+      closeProfile()
+
+      router.push("/")
+      router.refresh()
+    } catch (error) {
+      console.error("Sign out failed:", error)
+    }
+  }
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 backdrop-blur-md transition-colors duration-300">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Logo */}
         <Link
           href="/"
           onClick={closeMenu}
@@ -145,6 +162,7 @@ export default function Navbar({ user = placeholderUser }: NavbarProps) {
           />
         </Link>
 
+        {/* Desktop Navigation */}
         <nav
           aria-label="Main navigation"
           className="hidden items-center gap-1.5 lg:flex"
@@ -165,6 +183,7 @@ export default function Navbar({ user = placeholderUser }: NavbarProps) {
                 )}
               >
                 {link.label}
+
                 {isActive && (
                   <span
                     aria-hidden="true"
@@ -176,67 +195,107 @@ export default function Navbar({ user = placeholderUser }: NavbarProps) {
           })}
         </nav>
 
+        {/* Right Side */}
         <div className="flex items-center gap-2 sm:gap-3">
+          {/* Desktop Actions */}
           <div className="hidden items-center gap-3 lg:flex">
             <ThemeToggle />
-            <span aria-hidden="true" className="h-6 w-px bg-border" />
 
-            <Link href="/dashboard" className={desktopActionClass}>
-              <LayoutDashboard aria-hidden="true" className="size-4" />
-              Dashboard
-            </Link>
+            {isLoggedIn ? (
+              <Link href="/dashboard" className={desktopActionClass}>
+                <LayoutDashboard aria-hidden="true" className="size-4" />
+                Dashboard
+              </Link>
+            ) : (
+              <>
+                <Link href="/login" className={desktopActionClass}>
+                  Login
+                </Link>
+
+                <Link
+                  href="/signup"
+                  className="rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                >
+                  Get Started
+                </Link>
+              </>
+            )}
           </div>
 
-          <div ref={profileRef} className="relative">
-            <button
-              type="button"
-              onClick={() => setIsProfileOpen(!isProfileOpen)}
-              aria-haspopup="menu"
-              aria-expanded={isProfileOpen}
-              aria-controls="profile-menu"
-              className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
-            >
-              <UserAvatar user={user} />
-              <span className="hidden max-w-28 truncate text-sm font-semibold text-foreground xl:inline">
-                {user.name}
-              </span>
-              <ChevronDown
-                aria-hidden="true"
-                className={cn(
-                  "size-4 text-muted-foreground transition-transform duration-200",
-                  isProfileOpen && "rotate-180"
-                )}
-              />
-            </button>
-
-            <div
-              id="profile-menu"
-              role="menu"
-              aria-label="Profile menu"
-              aria-hidden={!isProfileOpen}
-              inert={!isProfileOpen}
-              className={cn(
-                "absolute top-full right-0 z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] origin-top-right rounded-2xl border border-border bg-card p-2 shadow-xl transition-all duration-200 ease-out",
-                isProfileOpen
-                  ? "visible translate-y-0 scale-100 opacity-100"
-                  : "pointer-events-none invisible -translate-y-1 scale-95 opacity-0"
-              )}
-            >
-              
-
-              {/* Connect your own sign-out logic here when ready. */}
+          {/* Desktop Profile Dropdown */}
+          {isLoggedIn && (
+            <div ref={profileRef} className="relative hidden lg:block">
               <button
                 type="button"
-                role="menuitem"
-                onClick={closeProfile}
-                className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-foreground transition-colors duration-200 hover:bg-destructive/10 hover:text-destructive"
+                onClick={() => setIsProfileOpen(!isProfileOpen)}
+                aria-haspopup="menu"
+                aria-expanded={isProfileOpen}
+                aria-controls="profile-menu"
+                className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
               >
-                <LogOut aria-hidden="true" className="size-4" />
-                Sign Out
-              </button>
-            </div>
-          </div>
+                <UserAvatar user={user} />
 
+                <span className="hidden max-w-28 truncate text-sm font-semibold text-foreground xl:inline">
+                  {user.name}
+                </span>
+
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    "size-4 text-muted-foreground transition-transform duration-200",
+                    isProfileOpen && "rotate-180"
+                  )}
+                />
+              </button>
+
+              {/* Profile Dropdown Menu */}
+              <div
+                id="profile-menu"
+                role="menu"
+                aria-label="Profile menu"
+                aria-hidden={!isProfileOpen}
+                inert={!isProfileOpen}
+                className={cn(
+                  "absolute top-full right-0 z-50 mt-2 w-64 max-w-[calc(100vw-2rem)] origin-top-right rounded-2xl border border-border bg-card p-2 shadow-xl transition-all duration-200 ease-out",
+                  isProfileOpen
+                    ? "visible translate-y-0 scale-100 opacity-100"
+                    : "pointer-events-none invisible -translate-y-1 scale-95 opacity-0"
+                )}
+              >
+                {/* Dynamic User Information */}
+                <div className="flex items-center gap-3 rounded-xl p-3">
+                  <UserAvatar user={user} large />
+
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-foreground">
+                      {user.name}
+                    </p>
+
+                    {user.email && (
+                      <p className="truncate text-xs text-muted-foreground">
+                        {user.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
+                <div className="my-2 h-px bg-border" />
+
+                {/* Sign Out */}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={handleSignOut}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium text-foreground transition-colors duration-200 hover:bg-destructive/10 hover:text-destructive"
+                >
+                  <LogOut aria-hidden="true" className="size-4" />
+                  Sign Out
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Mobile & Tablet Menu Button */}
           <button
             type="button"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -254,18 +313,20 @@ export default function Navbar({ user = placeholderUser }: NavbarProps) {
         </div>
       </div>
 
+      {/* Mobile & Tablet Navigation */}
       <div
         id="mobile-menu"
         inert={!isMenuOpen}
         className={cn(
           "overflow-hidden bg-background transition-all duration-300 ease-out lg:hidden",
-          isMenuOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+          isMenuOpen ? "max-h-[700px] opacity-100" : "max-h-0 opacity-0"
         )}
       >
         <nav
           aria-label="Mobile navigation"
           className="border-t border-border px-4 pt-2 pb-6 sm:px-6"
         >
+          {/* Navigation Links */}
           <ul className="flex flex-col gap-1">
             {navigationLinks.map((link) => {
               const isActive = pathname === link.href
@@ -290,17 +351,49 @@ export default function Navbar({ user = placeholderUser }: NavbarProps) {
             })}
           </ul>
 
-          <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
+          {/* Mobile & Tablet Actions */}
+          <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
             <ThemeToggle />
 
-            <Link
-              href="/dashboard"
-              onClick={closeMenu}
-              className="inline-flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted hover:text-[#2563EB]"
-            >
-              <LayoutDashboard aria-hidden="true" className="size-4" />
-              Dashboard
-            </Link>
+            {isLoggedIn ? (
+              <>
+                <Link
+                  href="/dashboard"
+                  onClick={closeMenu}
+                  className="flex items-center justify-center gap-2 rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                >
+                  <LayoutDashboard className="size-4" />
+                  Dashboard
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={handleSignOut}
+                  className="flex items-center justify-center gap-2 rounded-lg bg-destructive/10 px-4 py-2.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/20"
+                >
+                  <LogOut className="size-4" />
+                  Sign Out
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={closeMenu}
+                  className="flex items-center justify-center rounded-lg border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:bg-muted"
+                >
+                  Login
+                </Link>
+
+                <Link
+                  href="/signup"
+                  onClick={closeMenu}
+                  className="flex items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+                >
+                  Get Started
+                </Link>
+              </>
+            )}
           </div>
         </nav>
       </div>
