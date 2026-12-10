@@ -92,11 +92,13 @@ export default function SignUpPage() {
     try {
       await authClient.signIn.social({
         provider: "google",
-        callbackURL: `${window.location.origin}/dashboard`,
+        callbackURL: `/dashboard?googleLogin=true`,
+      
       })
+      
     } catch (error) {
-      console.error("Google sign-in failed:", error)
-      toast.error("Google sign-in failed. Please try again.")
+      // console.error("Google sign-up failed:", error)
+      toast.error("Google sign-up failed. Please try again.")
     }
   }
 

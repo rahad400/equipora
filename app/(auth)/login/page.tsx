@@ -18,7 +18,7 @@ import { FcGoogle } from "react-icons/fc"
 export default function LoginPage() {
   const router = useRouter()
   const session = useSession()
-  
+
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const formData = new FormData(event.currentTarget)
@@ -38,18 +38,19 @@ export default function LoginPage() {
       )
       router.push("/dashboard")
     }
-  };
+  }
 
   const handleGoogleSignIn = async () => {
     try {
       await authClient.signIn.social({
         provider: "google",
-        callbackURL: `${window.location.origin}/dashboard`,
+        callbackURL: `/dashboard?googleLogin=true`,
       })
     } catch (error) {
-      console.error("Google sign-in failed:", error)
-      toast.error("Google sign-in failed. Please try again.")
+      // console.error("Google sign-in failed:", error)
+      toast.error("Google login failed. Please try again.")
     }
+   
   }
 
   return (
@@ -104,7 +105,11 @@ export default function LoginPage() {
           <span className="h-px flex-1 bg-border" />
         </div>
 
-        <button type="button" onClick={handleGoogleSignIn} className={authSecondaryButtonClass}>
+        <button
+          type="button"
+          onClick={handleGoogleSignIn}
+          className={authSecondaryButtonClass}
+        >
           <FcGoogle />
           Google
         </button>
