@@ -1,20 +1,61 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { ArrowRight, LockKeyhole, Mail } from "lucide-react";
+import Link from "next/link"
+import { ArrowRight, LockKeyhole, Mail } from "lucide-react"
 
 import {
   authPrimaryButtonClass,
   authSecondaryButtonClass,
-} from "@/components/auth/AuthForm";
-import AuthForm from "@/components/auth/AuthForm";
-import AuthInput from "@/components/auth/AuthInput";
-import AuthLayout from "@/components/auth/AuthLayout";
+} from "@/components/auth/AuthForm"
+import AuthForm from "@/components/auth/AuthForm"
+import AuthInput from "@/components/auth/AuthInput"
+import AuthLayout from "@/components/auth/AuthLayout"
+import { authClient, useSession } from "@/app/lib/client-auth"
+import { toast } from "sonner"
+import { useRouter } from "next/navigation"
+import { FcGoogle } from "react-icons/fc"
 
 export default function LoginPage() {
+  const router = useRouter()
+  const session = useSession()
+  
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const formValues = Object.fromEntries(formData.entries())
+    console.log("Form submitted:", formValues)
+    const { error } = await authClient.signIn.email({
+      email: formValues.email as string,
+      password: formValues.password as string,
+    })
+    if (error) {
+      toast.error(
+        "Login failed. Please check your email and password and try again."
+      )
+    } else {
+      toast.success(
+        `Login successful! Welcome back ${session.data?.user?.name || "User"}.`
+      )
+      router.push("/dashboard")
+    }
+  };
+
+  const handleGoogleSignIn = async () => {
+    try {
+      await authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${window.location.origin}/dashboard`,
+      })
+    } catch (error) {
+      console.error("Google sign-in failed:", error)
+      toast.error("Google sign-in failed. Please try again.")
+    }
+  }
+
   return (
     <AuthLayout>
       <AuthForm
+        onSubmit={handleSubmit}
         heading="Welcome Back"
         description="Sign in to continue your equipment rental journey."
       >
@@ -52,7 +93,7 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <button type="button" className={authPrimaryButtonClass}>
+        <button type="submit" className={authPrimaryButtonClass}>
           Login
           <ArrowRight aria-hidden="true" className="size-4" />
         </button>
@@ -63,10 +104,8 @@ export default function LoginPage() {
           <span className="h-px flex-1 bg-border" />
         </div>
 
-        <button type="button" className={authSecondaryButtonClass}>
-          <span className="bg-gradient-to-br from-[#4285F4] via-[#34A853] to-[#EA4335] bg-clip-text text-lg font-bold text-transparent">
-            G
-          </span>
+        <button type="button" onClick={handleGoogleSignIn} className={authSecondaryButtonClass}>
+          <FcGoogle />
           Google
         </button>
 
@@ -81,5 +120,5 @@ export default function LoginPage() {
         </p>
       </AuthForm>
     </AuthLayout>
-  );
+  )
 }

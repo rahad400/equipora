@@ -1,8 +1,8 @@
-"use client";
+"use client"
 
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import Image from "next/image"
+import Link from "next/link"
+import { useEffect, useRef, useState, type ChangeEvent } from "react"
 import {
   ArrowRight,
   Camera,
@@ -11,60 +11,99 @@ import {
   UserRound,
   Wrench,
   X,
-} from "lucide-react";
+} from "lucide-react"
 
 import {
   authPrimaryButtonClass,
   authSecondaryButtonClass,
-} from "@/components/auth/AuthForm";
-import AuthForm from "@/components/auth/AuthForm";
-import AuthInput from "@/components/auth/AuthInput";
-import AuthLayout from "@/components/auth/AuthLayout";
+} from "@/components/auth/AuthForm"
+import AuthForm from "@/components/auth/AuthForm"
+import AuthInput from "@/components/auth/AuthInput"
+import AuthLayout from "@/components/auth/AuthLayout"
+import { authClient } from "@/app/lib/client-auth"
+import { toast } from "sonner"
+import { useRouter } from "next/navigation"
+import { FcGoogle } from "react-icons/fc"
 
 export default function SignUpPage() {
-  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
-  const photoUrlRef = useRef<string | null>(null);
-  const fileInputRef = useRef<HTMLInputElement>(null);
-
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null)
+  const photoUrlRef = useRef<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
+  const router = useRouter()
   // Clean up the temporary preview URL when the page closes.
   useEffect(() => {
     return () => {
       if (photoUrlRef.current) {
-        URL.revokeObjectURL(photoUrlRef.current);
+        URL.revokeObjectURL(photoUrlRef.current)
       }
-    };
-  }, []);
+    }
+  }, [])
 
   function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
+    const file = event.target.files?.[0]
 
     if (!file) {
-      return;
+      return
     }
 
     if (photoUrlRef.current) {
-      URL.revokeObjectURL(photoUrlRef.current);
+      URL.revokeObjectURL(photoUrlRef.current)
     }
 
-    const newUrl = URL.createObjectURL(file);
-    photoUrlRef.current = newUrl;
-    setPhotoPreview(newUrl);
+    const newUrl = URL.createObjectURL(file)
+    photoUrlRef.current = newUrl
+    setPhotoPreview(newUrl)
     // Allows selecting the same file again after removing it.
-    event.target.value = "";
+    event.target.value = ""
   }
 
   function removePhoto() {
     if (photoUrlRef.current) {
-      URL.revokeObjectURL(photoUrlRef.current);
+      URL.revokeObjectURL(photoUrlRef.current)
     }
 
-    photoUrlRef.current = null;
-    setPhotoPreview(null);
+    photoUrlRef.current = null
+    setPhotoPreview(null)
+  }
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    // Handle form submission logic here, such as sending data to the server.
+    const formData = new FormData(event.currentTarget)
+    const form = Object.fromEntries(formData.entries())
+    // console.log("Form submitted:", form);
+
+    const { error } = await authClient.signUp.email({
+      email: form.email as string,
+      password: form.password as string,
+      name: form.name as string,
+      image: photoPreview ?? undefined,
+    })
+
+    if (error) {
+      toast.error(`Sign-up failed: ${error.message}`)
+    } else {
+      toast.success("Sign-up successful!")
+      router.push("/dashboard")
+    }
+  }
+
+  const handleGoogleSignIn = async () => {
+    try {
+      await authClient.signIn.social({
+        provider: "google",
+        callbackURL: `${window.location.origin}/dashboard`,
+      })
+    } catch (error) {
+      console.error("Google sign-in failed:", error)
+      toast.error("Google sign-in failed. Please try again.")
+    }
   }
 
   return (
     <AuthLayout>
       <AuthForm
+        onSubmit={handleSubmit}
         heading="Create Your Account"
         description="Join Equipora and make your equipment rental experience easier."
       >
@@ -195,7 +234,7 @@ export default function SignUpPage() {
           I agree to the Terms and Conditions and Privacy Policy.
         </label>
 
-        <button type="button" className={authPrimaryButtonClass}>
+        <button type="submit" className={authPrimaryButtonClass}>
           Create Account
           <ArrowRight aria-hidden="true" className="size-4" />
         </button>
@@ -206,10 +245,12 @@ export default function SignUpPage() {
           <span className="h-px flex-1 bg-border" />
         </div>
 
-        <button type="button" className={authSecondaryButtonClass}>
-          <span className="bg-gradient-to-br from-[#4285F4] via-[#34A853] to-[#EA4335] bg-clip-text text-lg font-bold text-transparent">
-            G
-          </span>
+        <button
+          type="button"
+          onClick={handleGoogleSignIn}
+          className={authSecondaryButtonClass}
+        >
+          <FcGoogle />
           Google
         </button>
 
@@ -224,5 +265,5 @@ export default function SignUpPage() {
         </p>
       </AuthForm>
     </AuthLayout>
-  );
+  )
 }
