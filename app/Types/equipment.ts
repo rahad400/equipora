@@ -19,3 +19,11 @@ export interface EquipmentApiResponse {
   message: string
   data: EquipmentData[]
 }
+
+
+export type EquipmentFilters = {
+  search?: string
+  category?: string
+  availability?: string
+  sort?: string
+}

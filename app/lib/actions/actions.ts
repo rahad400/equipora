@@ -1,4 +1,8 @@
-import type { EquipmentApiResponse, EquipmentData } from "@/app/Types/equipment"
+import type {
+  EquipmentApiResponse,
+  EquipmentData,
+  EquipmentFilters,
+} from "@/app/Types/equipment"
 
 const BASE_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000"
 
@@ -15,11 +19,21 @@ export const createEquipment = async (equipmentData: EquipmentData) => {
   return res.json()
 }
 
-export const getAllEquipment = async (
-  search = ""
-): Promise<EquipmentData[]> => {
+export const getAllEquipment = async ({
+  search = "",
+  category = "all",
+  availability = "all",
+  sort = "newest",
+}: EquipmentFilters = {}): Promise<EquipmentData[]> => {
+  const params = new URLSearchParams({
+    search,
+    category,
+    availability,
+    sort,
+  })
+
   const res = await fetch(
-    `${BASE_URL}/owner/create/equipment?search=${encodeURIComponent(search)}`,
+    `${BASE_URL}/owner/create/equipment?${params.toString()}`,
     {
       cache: "no-store",
     }
