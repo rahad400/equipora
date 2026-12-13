@@ -9,8 +9,16 @@ export const metadata: Metadata = {
     "Browse construction, agriculture, landscaping, and material handling equipment available for rent on Equipora.",
 }
 
-const AllEquipmentPage = async () => {
-  const equipment = await getAllEquipment()
+type AllEquipmentPageProps = {
+  searchParams: Promise<{
+    search?: string
+  }>
+}
+
+const AllEquipmentPage = async ({ searchParams }: AllEquipmentPageProps) => {
+  const { search = "" } = await searchParams
+
+  const equipment = await getAllEquipment(search)
 
   return <EquipmentExplorer equipment={equipment} />
 }

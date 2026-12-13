@@ -1,6 +1,7 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
 import { ChevronDown, Package, PackageSearch, Search, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -53,10 +54,79 @@ function getTimestamp(value?: string) {
 }
 
 const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
-  const [search, setSearch] = useState("")
-  const [category, setCategory] = useState("all")
-  const [availability, setAvailability] = useState<AvailabilityOption>("all")
-  const [sort, setSort] = useState<SortOption>("newest")
+  const router = useRouter()
+  const searchParams = useSearchParams()
+
+  // Get initial filter values from URL
+  const [search, setSearch] = useState(searchParams.get("search") || "")
+
+  const [category, setCategory] = useState(
+    searchParams.get("category") || "all"
+  )
+
+  const [availability, setAvailability] = useState<AvailabilityOption>(
+    (searchParams.get("availability") as AvailabilityOption) || "all"
+  )
+
+  const [sort, setSort] = useState<SortOption>(
+    (searchParams.get("sort") as SortOption) || "newest"
+  )
+
+  // Update URL when search or filters change
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      const params = new URLSearchParams(searchParams.toString())
+
+      if (search.trim()) {
+        params.set("search", search.trim())
+      } else {
+        params.delete("search")
+      }
+
+      if (category !== "all") {
+        params.set("category", category)
+      } else {
+        params.delete("category")
+      }
+
+      if (availability !== "all") {
+        params.set("availability", availability)
+      } else {
+        params.delete("availability")
+      }
+
+      if (sort !== "newest") {
+        params.set("sort", sort)
+      } else {
+        params.delete("sort")
+      }
+
+      const queryString = params.toString()
+      const currentQueryString = searchParams.toString()
+
+      // Avoid updating the URL if nothing has changed
+      if (queryString === currentQueryString) {
+        return
+      }
+
+      router.replace(
+        queryString ? `/all-equipment?${queryString}` : "/all-equipment",
+        { scroll: false }
+      )
+    }, 400)
+
+    return () => clearTimeout(timeout)
+  }, [search, category, availability, sort, searchParams, router])
+
+  // Keep filter values updated when browser back/forward is used
+  useEffect(() => {
+    setSearch(searchParams.get("search") || "")
+    setCategory(searchParams.get("category") || "all")
+    setAvailability(
+      (searchParams.get("availability") as AvailabilityOption) || "all"
+    )
+    setSort((searchParams.get("sort") as SortOption) || "newest")
+  }, [searchParams])
 
   // Count all available equipment
   const availableCount = useMemo(() => {
@@ -67,7 +137,10 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
 
   // Check whether any filter is active
   const hasActiveFilters =
-    search.trim() !== "" || category !== "all" || availability !== "all"
+    search.trim() !== "" ||
+    category !== "all" ||
+    availability !== "all" ||
+    sort !== "newest"
 
   // Filter and sort equipment
   const filteredEquipment = useMemo(() => {
@@ -128,21 +201,23 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
     <main className="bg-background">
       <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         {/* Header */}
-        <header className="max-w-2xl">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-accent px-3 py-1.5 text-xs font-semibold tracking-wide text-[#2563EB] dark:text-[#93C5FD]">
-            <Package className="size-3.5" aria-hidden="true" />
-            Equipora Marketplace
-          </span>
+        <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="max-w-2xl">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-accent px-3 py-1.5 text-xs font-semibold tracking-wide text-[#2563EB] dark:text-[#93C5FD]">
+              <Package className="size-3.5" aria-hidden="true" />
+              Equipora Marketplace
+            </span>
 
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Explore All Equipment
-          </h1>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Explore All Equipment
+            </h1>
 
-          <p className="mt-3 text-base text-muted-foreground">
-            Find the right equipment for your next project.
-          </p>
+            <p className="mt-3 text-base text-muted-foreground">
+              Find the right equipment for your next project.
+            </p>
+          </div>
 
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
               <Package className="size-3.5" aria-hidden="true" />
               {equipment.length} equipment listed

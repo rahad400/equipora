@@ -1,7 +1,4 @@
-import type {
-  EquipmentApiResponse,
-  EquipmentData,
-} from "@/app/Types/equipment"
+import type { EquipmentApiResponse, EquipmentData } from "@/app/Types/equipment"
 
 const BASE_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000"
 
@@ -18,10 +15,15 @@ export const createEquipment = async (equipmentData: EquipmentData) => {
   return res.json()
 }
 
-export const getAllEquipment = async (): Promise<EquipmentData[]> => {
-  const res = await fetch(`${BASE_URL}/owner/create/equipment`, {
-    cache: "no-store",
-  })
+export const getAllEquipment = async (
+  search = ""
+): Promise<EquipmentData[]> => {
+  const res = await fetch(
+    `${BASE_URL}/owner/create/equipment?search=${encodeURIComponent(search)}`,
+    {
+      cache: "no-store",
+    }
+  )
 
   if (!res.ok) {
     throw new Error("Unable to load equipment right now.")
