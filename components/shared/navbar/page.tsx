@@ -19,7 +19,7 @@ type NavbarUser = {
 
 const navigationLinks = [
   { label: "Home", href: "/" },
-  { label: "All Equipment", href: "/equipment" },
+  { label: "All Equipment", href: "/all-equipment" },
   { label: "Categories", href: "/categories" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "About Us", href: "/about" },
@@ -145,7 +145,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 backdrop-blur-md transition-colors duration-300">
+    <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 transition-colors duration-300">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         {/* Logo */}
         <Link
