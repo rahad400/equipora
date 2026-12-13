@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useState } from "react"
 import {
   Eye,
@@ -14,81 +15,18 @@ import {
 
 import type { EquipmentData } from "@/app/Types/equipment"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+
+import {
+  formatCategory,
+  formatPrice,
+  getStatusInfo,
+} from "./equipmentFormatters"
 
 type MyEquipmentCardProps = {
   equipment: EquipmentData
   onDelete: (equipment: EquipmentData) => void
-}
-
-const categoryLabels: Record<string, string> = {
-  construction: "Construction",
-  agriculture: "Agriculture",
-  landscaping: "Landscaping",
-  "material-handling": "Material Handling",
-  other: "Other",
-}
-
-const statusStyles: Record<
-  string,
-  { label: string; badgeClass: string; dotClass: string }
-> = {
-  available: {
-    label: "Available",
-    badgeClass:
-      "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-    dotClass: "bg-emerald-500",
-  },
-  rented: {
-    label: "Rented",
-    badgeClass:
-      "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300",
-    dotClass: "bg-blue-500",
-  },
-  maintenance: {
-    label: "Maintenance",
-    badgeClass:
-      "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
-    dotClass: "bg-amber-500",
-  },
-  unavailable: {
-    label: "Unavailable",
-    badgeClass:
-      "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300",
-    dotClass: "bg-rose-500",
-  },
-}
-
-function formatCategory(category: string) {
-  const key = category?.toLowerCase() ?? ""
-
-  if (categoryLabels[key]) {
-    return categoryLabels[key]
-  }
-
-  return key
-    ? key.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
-    : "Uncategorized"
-}
-
-function getStatusInfo(availability: string) {
-  const key = availability?.toLowerCase() ?? ""
-
-  if (statusStyles[key]) {
-    return statusStyles[key]
-  }
-
-  return {
-    label: availability || "Unknown",
-    badgeClass: "border-border bg-muted text-muted-foreground",
-    dotClass: "bg-muted-foreground",
-  }
-}
-
-function formatPrice(price: number) {
-  const safePrice = Number.isFinite(price) ? price : 0
-  return new Intl.NumberFormat("en-US").format(safePrice)
 }
 
 export default function MyEquipmentCard({
@@ -187,29 +125,53 @@ export default function MyEquipmentCard({
 
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-3">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled
-              title="Equipment details page is not available yet"
-              className="h-9 rounded-lg px-3 text-xs"
-            >
-              <Eye aria-hidden="true" className="size-3.5" />
-              View Details
-            </Button>
+            {equipment._id ? (
+              <Link
+                href={`/dashboard/owner/my-equipment/${equipment._id}`}
+                className={cn(
+                  buttonVariants({ size: "sm", variant: "outline" }),
+                  "h-9 rounded-lg px-3 text-xs"
+                )}
+              >
+                <Eye aria-hidden="true" className="size-3.5" />
+                View Details
+              </Link>
+            ) : (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled
+                className="h-9 rounded-lg px-3 text-xs"
+              >
+                <Eye aria-hidden="true" className="size-3.5" />
+                View Details
+              </Button>
+            )}
 
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              disabled
-              title="Edit equipment page is not available yet"
-              className="h-9 rounded-lg px-3 text-xs"
-            >
-              <Pencil aria-hidden="true" className="size-3.5" />
-              Edit
-            </Button>
+            {equipment._id ? (
+              <Link
+                href={`/dashboard/owner/my-equipment/${equipment._id}/edit`}
+                className={cn(
+                  buttonVariants({ size: "sm", variant: "outline" }),
+                  "h-9 rounded-lg px-3 text-xs"
+                )}
+              >
+                <Pencil aria-hidden="true" className="size-3.5" />
+                Edit
+              </Link>
+            ) : (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled
+                className="h-9 rounded-lg px-3 text-xs"
+              >
+                <Pencil aria-hidden="true" className="size-3.5" />
+                Edit
+              </Button>
+            )}
 
             <Button
               type="button"

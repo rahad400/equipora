@@ -12,12 +12,19 @@ export interface EquipmentData {
   quantity: number
   image: string
   createdAt?: string
+  updatedAt?: string
 }
 
 export interface EquipmentApiResponse {
   success: boolean
   message: string
   data: EquipmentData[]
+}
+
+export interface SingleEquipmentApiResponse {
+  success: boolean
+  message: string
+  data: EquipmentData | null
 }
 
 
