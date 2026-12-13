@@ -3,7 +3,7 @@ import Link from "next/link"
 import { Plus, Package } from "lucide-react"
 
 import { getAllEquipment } from "@/app/lib/actions/actions"
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
 import MyEquipmentList from "./my-equipment/components/MyEquipmentList"
 
 
@@ -50,10 +50,10 @@ export default async function MyEquipmentPage() {
           </p>
         </div>
 
-        <Button render={<Link href="/dashboard/owner/new" />}>
+        <Link href="/dashboard/owner/new" className={buttonVariants()}>
           <Plus className="mr-2 size-4" />
           Add Equipment
-        </Button>
+        </Link>
       </div>
 
       {/* Equipment Statistics */}
@@ -104,10 +104,7 @@ export default async function MyEquipmentPage() {
           </p>
         </div>
 
-        <MyEquipmentList
-          equipment={equipment}
-          onDelete={handleDeleteEquipment}
-        />
+        <MyEquipmentList onDelete={handleDeleteEquipment} />
       </section>
     </div>
   )

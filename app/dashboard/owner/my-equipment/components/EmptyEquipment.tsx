@@ -1,31 +1,34 @@
 import Link from "next/link"
 import { PackageSearch, Plus } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 
 export default function EmptyEquipment() {
   return (
-    <div className="flex min-h-[350px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-5 py-10 text-center">
-      {/* Empty Icon */}
-      <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-muted">
-        <PackageSearch className="size-8 text-muted-foreground" />
+    <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center shadow-sm">
+      <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]">
+        <PackageSearch aria-hidden="true" className="size-8" />
       </div>
 
-      {/* Empty Message */}
-      <h3 className="text-lg font-semibold text-foreground">
+      <h2 className="text-xl font-semibold tracking-tight text-foreground">
         No Equipment Listed Yet
-      </h3>
+      </h2>
 
-      <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
-        You haven't added any equipment yet. Start listing your equipment and
-        make it available for customers to rent.
+      <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
+        Start growing your rental business by adding your first equipment.
       </p>
 
-      {/* Add Equipment Button */}
-      <Button render={<Link href="/dashboard/owner/new" />} className="mt-6">
-        <Plus className="mr-2 size-4" />
-        Add Your First Equipment
-      </Button>
+      <Link
+        href="/dashboard/owner/equipment/new"
+        className={cn(
+          buttonVariants({ size: "lg" }),
+          "mt-6 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white shadow-sm hover:bg-[#1D4ED8]"
+        )}
+      >
+        <Plus aria-hidden="true" className="size-4" />
+        Add Equipment
+      </Link>
     </div>
   )
 }

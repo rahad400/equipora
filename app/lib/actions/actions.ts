@@ -73,16 +73,31 @@ export const getAllEquipment = async ({
   return result.data ?? []
 }
 
-// Get equipment posted by the logged-in owner
-export const getMyEquipment = async (): Promise<EquipmentData[]> => {
+// Get equipment posted by the logged-in owner with search and filters
+export const getMyEquipment = async ({
+  search = "",
+  category = "all",
+  availability = "all",
+  sort = "newest",
+}: EquipmentFilters = {}): Promise<EquipmentData[]> => {
   const token = await getAuthToken()
 
-  const res = await fetch(`${BASE_URL}/owner/create/equipment/my-equipment`, {
-    headers: {
-      Authorization: `Bearer ${token}`,
-    },
-    cache: "no-store",
+  const params = new URLSearchParams({
+    search,
+    category,
+    availability,
+    sort,
   })
+
+  const res = await fetch(
+    `${BASE_URL}/owner/create/equipment/my-equipment?${params.toString()}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+    }
+  )
 
   if (!res.ok) {
     throw new Error("Unable to load your equipment right now.")
