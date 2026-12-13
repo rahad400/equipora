@@ -46,7 +46,7 @@ export const dashboardNavigation: Record<DashboardRole, DashboardNavItem[]> = {
       href: "/dashboard/owner/equipment/new",
       icon: PlusCircle,
     },
-    { label: "My Equipment", href: "/dashboard/owner/equipment", icon: Wrench },
+    { label: "My Equipment", href: "/dashboard/owner/my-equipment", icon: Wrench },
     {
       label: "My Equipment Rentals",
       href: "/dashboard/owner/rentals",

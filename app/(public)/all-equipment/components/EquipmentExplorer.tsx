@@ -45,14 +45,6 @@ const inputClass =
 
 const selectClass = cn(inputClass, "appearance-none pr-9 pl-3.5")
 
-function getTimestamp(value?: string) {
-  if (!value) return 0
-
-  const timestamp = new Date(value).getTime()
-
-  return Number.isNaN(timestamp) ? 0 : timestamp
-}
-
 const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -104,7 +96,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
       const queryString = params.toString()
       const currentQueryString = searchParams.toString()
 
-      // Avoid updating the URL if nothing has changed
+      // Avoid unnecessary URL updates
       if (queryString === currentQueryString) {
         return
       }
@@ -128,7 +120,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
     setSort((searchParams.get("sort") as SortOption) || "newest")
   }, [searchParams])
 
-  // Count all available equipment
+  // Count available equipment
   const availableCount = useMemo(() => {
     return equipment.filter(
       (item) => item.availability?.toLowerCase() === "available"
@@ -142,52 +134,8 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
     availability !== "all" ||
     sort !== "newest"
 
-  // Filter and sort equipment
-  const filteredEquipment = useMemo(() => {
-    const query = search.trim().toLowerCase()
-
-    const filtered = equipment.filter((item) => {
-      const matchesSearch =
-        query === "" ||
-        [item.name, item.brand, item.model].some((value) =>
-          (value ?? "").toLowerCase().includes(query)
-        )
-
-      const matchesCategory =
-        category === "all" || item.category?.toLowerCase() === category
-
-      const matchesAvailability =
-        availability === "all" ||
-        item.availability?.toLowerCase() === availability
-
-      return matchesSearch && matchesCategory && matchesAvailability
-    })
-
-    const sorted = [...filtered]
-
-    switch (sort) {
-      case "oldest":
-        sorted.sort(
-          (a, b) => getTimestamp(a.createdAt) - getTimestamp(b.createdAt)
-        )
-        break
-
-      case "price-asc":
-        sorted.sort((a, b) => Number(a.price) - Number(b.price))
-        break
-
-      case "price-desc":
-        sorted.sort((a, b) => Number(b.price) - Number(a.price))
-        break
-
-      default:
-        sorted.sort(
-          (a, b) => getTimestamp(b.createdAt) - getTimestamp(a.createdAt)
-        )
-    }
-
-    return sorted
-  }, [equipment, search, category, availability, sort])
+  // Backend already filters and sorts the equipment
+  const filteredEquipment = equipment
 
   // Clear all filters
   function clearFilters() {

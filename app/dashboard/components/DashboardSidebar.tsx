@@ -6,7 +6,10 @@ import { usePathname } from "next/navigation"
 import { ShieldCheck } from "lucide-react"
 
 import logo from "@/app/images/logo.svg"
-import { DashboardUserMenu, type DashboardUser } from "@/app/dashboard/components/DashboardUserMenu"
+import {
+  DashboardUserMenu,
+  type DashboardUser,
+} from "@/app/dashboard/components/DashboardUserMenu"
 import {
   dashboardNavigation,
   type DashboardRole,
@@ -29,21 +32,28 @@ export default function DashboardSidebar({
 
   return (
     <div className="flex h-full flex-col bg-card">
-      <div className="flex h-20 shrink-0 items-center gap-3 border-b border-border px-6">
-        <span className="flex size-10 items-center justify-center rounded-xl bg-[#142D4E] text-white">
-          <ShieldCheck aria-hidden="true" className="size-5" />
-        </span>
-        <div className="min-w-0">
+      <div className="flex h-20 shrink-0 items-center gap-3 border-b border-border/70 px-5">
+        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#142D4E] shadow-sm">
+          <ShieldCheck aria-hidden="true" className="size-5 text-white" />
+        </div>
+
+        <div className="flex min-w-0 flex-col justify-center gap-1">
           <Image
             src={logo}
             alt="Equipora"
-            className="h-auto w-[130px] dark:rounded-lg dark:bg-white dark:px-2 dark:py-1.5"
+            className="h-auto w-[125px] object-contain dark:rounded-md dark:bg-white dark:px-2 dark:py-1"
           />
-          <p className="text-xs text-muted-foreground">Dashboard</p>
+
+          <p className="text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
+           Dashboard
+          </p>
         </div>
       </div>
 
-      <nav aria-label="Dashboard navigation" className="flex-1 overflow-y-auto px-4 py-6">
+      <nav
+        aria-label="Dashboard navigation"
+        className="flex-1 overflow-y-auto px-4 py-6"
+      >
         <p className="mb-2 px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
           Menu
         </p>

@@ -12,13 +12,27 @@ export const metadata: Metadata = {
 type AllEquipmentPageProps = {
   searchParams: Promise<{
     search?: string
+    category?: string
+    availability?: string
+    sort?: string
   }>
 }
 
 const AllEquipmentPage = async ({ searchParams }: AllEquipmentPageProps) => {
-  const { search = "" } = await searchParams
+  const {
+    search = "",
+    category = "all",
+    availability = "all",
+    sort = "newest",
+  } = await searchParams
 
-  const equipment = await getAllEquipment(search)
+  // Fetch equipment using URL search and filter values
+  const equipment = await getAllEquipment({
+    search,
+    category,
+    availability,
+    sort,
+  })
 
   return <EquipmentExplorer equipment={equipment} />
 }
