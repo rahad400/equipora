@@ -21,7 +21,7 @@ export default function DashboardHeader({
   onOpenMobileSidebar,
 }: DashboardHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 flex h-16 w-full items-center gap-3 border-b border-border/70 bg-background/90 px-4 backdrop-blur-xl sm:h-[72px] sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-30 flex h-16 w-full items-center gap-3 border-b border-border/60 bg-background/95 px-4 shadow-sm backdrop-blur-xl sm:h-[72px] sm:px-6 lg:px-8">
       {/* Mobile Sidebar Button */}
       <Button
         type="button"
@@ -45,7 +45,7 @@ export default function DashboardHeader({
 
         <Separator
           orientation="vertical"
-          className="hidden mt-2 h-7 self-center sm:block"
+          className="hidden h-7 self-center sm:block"
         />
 
         <DashboardUserMenu user={user} />

@@ -6,8 +6,8 @@ import type {
 
 const BASE_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000"
 
+// Create new equipment
 export const createEquipment = async (equipmentData: EquipmentData) => {
-  // Implementation for creating equipment
   const res = await fetch(`${BASE_URL}/owner/create/equipment`, {
     method: "POST",
     headers: {
@@ -19,6 +19,7 @@ export const createEquipment = async (equipmentData: EquipmentData) => {
   return res.json()
 }
 
+// Get all equipment with search and filters
 export const getAllEquipment = async ({
   search = "",
   category = "all",
@@ -47,6 +48,32 @@ export const getAllEquipment = async ({
 
   if (!result.success) {
     throw new Error(result.message || "Unable to load equipment right now.")
+  }
+
+  return result.data ?? []
+}
+
+// Get equipment posted by a specific owner
+export const getMyEquipment = async (
+  ownerId: string
+): Promise<EquipmentData[]> => {
+  const res = await fetch(
+    `${BASE_URL}/owner/create/equipment/my-equipment/${ownerId}`,
+    {
+      cache: "no-store",
+    }
+  )
+
+  if (!res.ok) {
+    throw new Error("Unable to load your equipment right now.")
+  }
+
+  const result: EquipmentApiResponse = await res.json()
+
+  if (!result.success) {
+    throw new Error(
+      result.message || "Unable to load your equipment right now."
+    )
   }
 
   return result.data ?? []

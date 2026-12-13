@@ -32,7 +32,7 @@ export default function DashboardSidebar({
 
   return (
     <div className="flex h-full flex-col bg-card">
-      <div className="flex h-20 shrink-0 items-center gap-3 border-b border-border/70 px-5">
+      <div className="flex h-[72px] shrink-0 items-center gap-3 border-b border-border/60 px-5">
         <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#142D4E] shadow-sm">
           <ShieldCheck aria-hidden="true" className="size-5 text-white" />
         </div>
@@ -45,7 +45,7 @@ export default function DashboardSidebar({
           />
 
           <p className="text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
-           Dashboard
+            Dashboard
           </p>
         </div>
       </div>
