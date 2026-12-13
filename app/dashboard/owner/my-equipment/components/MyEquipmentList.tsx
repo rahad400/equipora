@@ -19,43 +19,54 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
 
   const [equipment, setEquipment] = useState<EquipmentData[]>([])
   const [isLoading, setIsLoading] = useState(true)
-
   const [selectedEquipment, setSelectedEquipment] =
     useState<EquipmentData | null>(null)
-
   const [isDeleting, setIsDeleting] = useState(false)
 
-  // Get equipment posted by the logged-in owner
+  const ownerId = session?.user?.id
+
+  // Fetch equipment when the logged-in owner's session is ready
   useEffect(() => {
+    let isActive = true
+
     const fetchMyEquipment = async () => {
-      const ownerId = session?.user?.id
+      if (isPending) return
 
       if (!ownerId) {
-        if (!isPending) {
-          setIsLoading(false)
-        }
+        setIsLoading(false)
+        setEquipment([])
         return
       }
 
       try {
         setIsLoading(true)
 
-        const result = await getMyEquipment(ownerId)
+        const result = await getMyEquipment()
 
-        setEquipment(result)
+        if (isActive) {
+          setEquipment(result)
+        }
       } catch (error) {
-        toast.error(
-          error instanceof Error
-            ? error.message
-            : "Unable to load your equipment."
-        )
+        if (isActive) {
+          toast.error(
+            error instanceof Error
+              ? error.message
+              : "Unable to load your equipment."
+          )
+        }
       } finally {
-        setIsLoading(false)
+        if (isActive) {
+          setIsLoading(false)
+        }
       }
     }
 
     fetchMyEquipment()
-  }, [session?.user?.id, isPending])
+
+    return () => {
+      isActive = false
+    }
+  }, [ownerId, isPending])
 
   // Open delete confirmation dialog
   const handleDeleteClick = (item: EquipmentData) => {
@@ -89,6 +100,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
     }
   }
 
+  // Loading state
   if (isPending || isLoading) {
     return (
       <div className="rounded-xl border border-border p-10 text-center">
@@ -99,10 +111,12 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
     )
   }
 
-  if (!session?.user?.id) {
+  // Authentication state
+  if (!ownerId) {
     return (
       <div className="rounded-xl border border-border p-10 text-center">
         <h3 className="font-semibold text-foreground">Please sign in</h3>
+
         <p className="mt-2 text-sm text-muted-foreground">
           Sign in to view your equipment.
         </p>

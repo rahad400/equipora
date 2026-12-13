@@ -7,6 +7,7 @@ const client = new MongoClient(process.env.MONGODB_URI as string)
 const db = client.db("equipora")
 
 export const auth = betterAuth({
+  baseURL: process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
   database: mongodbAdapter(db, {
     client,
   }),

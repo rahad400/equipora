@@ -4,17 +4,37 @@ import type {
   EquipmentFilters,
 } from "@/app/Types/equipment"
 
+import { authClient } from "@/app/lib/client-auth"
+
 const BASE_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000"
+
+// Get JWT token from Better Auth
+const getAuthToken = async () => {
+  const { data, error } = await authClient.token()
+
+  if (error || !data?.token) {
+    throw new Error("Authentication token not found. Please sign in again.")
+  }
+
+  return data.token
+}
 
 // Create new equipment
 export const createEquipment = async (equipmentData: EquipmentData) => {
+  const token = await getAuthToken()
+
   const res = await fetch(`${BASE_URL}/owner/create/equipment`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
     },
     body: JSON.stringify(equipmentData),
   })
+
+  if (!res.ok) {
+    throw new Error("Unable to create equipment.")
+  }
 
   return res.json()
 }
@@ -53,16 +73,16 @@ export const getAllEquipment = async ({
   return result.data ?? []
 }
 
-// Get equipment posted by a specific owner
-export const getMyEquipment = async (
-  ownerId: string
-): Promise<EquipmentData[]> => {
-  const res = await fetch(
-    `${BASE_URL}/owner/create/equipment/my-equipment/${ownerId}`,
-    {
-      cache: "no-store",
-    }
-  )
+// Get equipment posted by the logged-in owner
+export const getMyEquipment = async (): Promise<EquipmentData[]> => {
+  const token = await getAuthToken()
+
+  const res = await fetch(`${BASE_URL}/owner/create/equipment/my-equipment`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-store",
+  })
 
   if (!res.ok) {
     throw new Error("Unable to load your equipment right now.")
