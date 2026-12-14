@@ -125,7 +125,7 @@ export default function ReadyToGetStarted() {
             </Link>
 
             <Link
-              href="/register"
+              href="/signup"
               className={cn(
                 "group inline-flex items-center justify-center gap-2 rounded-lg border border-[#142D4E]/25 bg-transparent px-6 py-3.5 text-sm font-semibold text-[#142D4E] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#2563EB] hover:bg-white/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] dark:border-white/25 dark:text-white dark:hover:bg-white/10 motion-reduce:transform-none motion-reduce:transition-none",
                 reveal(),

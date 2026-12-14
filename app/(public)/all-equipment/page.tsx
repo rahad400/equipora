@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { getAllEquipment } from "@/app/lib/actions/actions"
+import { getAllEquipment } from "@/app/lib/actions/public-equipment"
 import EquipmentExplorer from "./components/EquipmentExplorer"
 
 export const metadata: Metadata = {

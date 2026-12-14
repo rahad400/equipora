@@ -20,7 +20,6 @@ type NavbarUser = {
 const navigationLinks = [
   { label: "Home", href: "/" },
   { label: "All Equipment", href: "/all-equipment" },
-  { label: "Categories", href: "/categories" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "About Us", href: "/about" },
   { label: "Contact", href: "/contact" },
@@ -75,6 +74,19 @@ function UserAvatar({
   )
 }
 
+function NavbarSkeleton() {
+  return (
+    <div
+      className="flex items-center gap-3"
+      aria-label="Loading account information"
+      role="status"
+    >
+      <span className="h-9 w-24 animate-pulse rounded-lg bg-muted" />
+      <span className="size-9 animate-pulse rounded-full bg-muted" />
+    </div>
+  )
+}
+
 export default function Navbar() {
   const { data: session, isPending } = useSession()
 
@@ -88,9 +100,8 @@ export default function Navbar() {
 
   const isLoggedIn = !!session?.user
 
-  // Dynamic user information from Better Auth
   const user: NavbarUser = {
-    name: session?.user?.name || (isPending ? "Loading..." : "User"),
+    name: session?.user?.name || "User",
     image: session?.user?.image ?? undefined,
     email: session?.user?.email ?? undefined,
   }
@@ -201,7 +212,9 @@ export default function Navbar() {
           <div className="hidden items-center gap-3 lg:flex">
             <ThemeToggle />
 
-            {isLoggedIn ? (
+            {isPending ? (
+              <NavbarSkeleton />
+            ) : isLoggedIn ? (
               <Link href="/dashboard" className={desktopActionClass}>
                 <LayoutDashboard aria-hidden="true" className="size-4" />
                 Dashboard
@@ -223,7 +236,14 @@ export default function Navbar() {
           </div>
 
           {/* Desktop Profile Dropdown */}
-          {isLoggedIn && (
+          {isPending ? (
+            <div className="hidden lg:block">
+              <span
+                className="block size-9 animate-pulse rounded-full bg-muted"
+                aria-hidden="true"
+              />
+            </div>
+          ) : isLoggedIn ? (
             <div ref={profileRef} className="relative hidden lg:block">
               <button
                 type="button"
@@ -234,10 +254,6 @@ export default function Navbar() {
                 className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
               >
                 <UserAvatar user={user} />
-
-                <span className="hidden max-w-28 truncate text-sm font-semibold text-foreground xl:inline">
-                  {user.name}
-                </span>
 
                 <ChevronDown
                   aria-hidden="true"
@@ -293,7 +309,7 @@ export default function Navbar() {
                 </button>
               </div>
             </div>
-          )}
+          ) : null}
 
           {/* Mobile & Tablet Menu Button */}
           <button
@@ -355,8 +371,33 @@ export default function Navbar() {
           <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
             <ThemeToggle />
 
-            {isLoggedIn ? (
+            {isPending ? (
+              <div
+                className="flex flex-col gap-3"
+                role="status"
+                aria-label="Loading account information"
+              >
+                <div className="h-10 w-full animate-pulse rounded-lg bg-muted" />
+                <div className="h-10 w-full animate-pulse rounded-lg bg-muted" />
+              </div>
+            ) : isLoggedIn ? (
               <>
+                <div className="flex items-center gap-3 rounded-lg border border-border p-3">
+                  <UserAvatar user={user} />
+
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold">
+                      {user.name}
+                    </p>
+
+                    {user.email && (
+                      <p className="truncate text-xs text-muted-foreground">
+                        {user.email}
+                      </p>
+                    )}
+                  </div>
+                </div>
+
                 <Link
                   href="/dashboard"
                   onClick={closeMenu}
@@ -371,7 +412,7 @@ export default function Navbar() {
                   onClick={handleSignOut}
                   className="flex items-center justify-center gap-2 rounded-lg bg-destructive/10 px-4 py-2.5 text-sm font-semibold text-destructive transition-colors hover:bg-destructive/20"
                 >
-                  <LogOut className="size-4" />
+                  <LogOut aria-hidden="true" className="size-4" />
                   Sign Out
                 </button>
               </>

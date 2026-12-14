@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react"
 import { FcGoogle } from "react-icons/fc"
-import { useRouter } from "next/navigation"
+import { useRouter, useSearchParams } from "next/navigation"
 import { toast } from "sonner"
 
 import {
@@ -24,16 +24,25 @@ import AuthForm from "@/components/auth/AuthForm"
 import AuthInput from "@/components/auth/AuthInput"
 import AuthLayout from "@/components/auth/AuthLayout"
 import { authClient } from "@/app/lib/client-auth"
+import {
+  isImageUploadAvailable,
+  uploadImageToImgbb,
+} from "@/app/lib/actions/image-upload"
+import { isValidImageUrl } from "@/app/lib/actions/image"
+import { getSafeCallbackUrl } from "@/app/lib/callback-url"
 
 export default function SignUpPage() {
   const [photoPreview, setPhotoPreview] = useState<string | null>(null)
   const [selectedPhoto, setSelectedPhoto] = useState<File | null>(null)
+  const [photoUrlInput, setPhotoUrlInput] = useState("")
   const [isLoading, setIsLoading] = useState(false)
 
   const photoUrlRef = useRef<string | null>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const callbackUrl = getSafeCallbackUrl(searchParams.get("callbackUrl"))
 
   // Clean up temporary image URL
   useEffect(() => {
@@ -45,10 +54,20 @@ export default function SignUpPage() {
   }, [])
 
   // Handle profile image selection
-  function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
+  async function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
 
     if (!file) return
+
+    const canUploadImage = await isImageUploadAvailable()
+
+    if (!canUploadImage) {
+      toast.error(
+        "Image upload is unavailable right now. Please paste an image URL instead."
+      )
+      event.target.value = ""
+      return
+    }
 
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       toast.error("Please select a JPG, PNG, or WEBP image.")
@@ -71,8 +90,21 @@ export default function SignUpPage() {
     photoUrlRef.current = newUrl
     setPhotoPreview(newUrl)
     setSelectedPhoto(file)
+    setPhotoUrlInput("")
 
     event.target.value = ""
+  }
+
+  // Handle direct profile image URL input
+  function handlePhotoUrlChange(value: string) {
+    if (photoUrlRef.current) {
+      URL.revokeObjectURL(photoUrlRef.current)
+      photoUrlRef.current = null
+    }
+
+    setSelectedPhoto(null)
+    setPhotoUrlInput(value)
+    setPhotoPreview(value.trim() || null)
   }
 
   // Remove selected profile image
@@ -84,6 +116,7 @@ export default function SignUpPage() {
     photoUrlRef.current = null
     setPhotoPreview(null)
     setSelectedPhoto(null)
+    setPhotoUrlInput("")
 
     if (fileInputRef.current) {
       fileInputRef.current.value = ""
@@ -98,14 +131,14 @@ export default function SignUpPage() {
 
     const formData = new FormData(event.currentTarget)
 
-    const name = formData.get("name") as string
-    const email = formData.get("email") as string
-    const password = formData.get("password") as string
-    const confirmPassword = formData.get("confirmPassword") as string
-    const accountType = formData.get("accountType") as string
+    const name = String(formData.get("name") ?? "").trim()
+    const email = String(formData.get("email") ?? "").trim()
+    const password = String(formData.get("password") ?? "")
+    const confirmPassword = String(formData.get("confirmPassword") ?? "")
+    const accountType = String(formData.get("accountType") ?? "")
     const terms = formData.get("terms")
 
-    if (!name.trim() || !email.trim() || !password) {
+    if (!name || !email || !password) {
       toast.error("Please fill in all required fields.")
       return
     }
@@ -115,8 +148,20 @@ export default function SignUpPage() {
       return
     }
 
-    if (password.length < 8) {
-      toast.error("Password must be at least 8 characters.")
+    if (password.length < 6) {
+      toast.error("Password must be at least 6 characters.")
+      return
+    }
+
+    if (!/[A-Z]/.test(password) || !/[a-z]/.test(password)) {
+      toast.error(
+        "Password must contain both uppercase and lowercase letters."
+      )
+      return
+    }
+
+    if (photoUrlInput.trim() && !isValidImageUrl(photoUrlInput)) {
+      toast.error("Please enter a valid http or https profile image URL.")
       return
     }
 
@@ -133,25 +178,11 @@ export default function SignUpPage() {
     setIsLoading(true)
 
     try {
-      let imageUrl: string | undefined
+      let imageUrl: string | undefined = photoUrlInput.trim() || undefined
 
-      // Upload profile image to imgbb
+      // Upload profile image to ImgBB if a file was selected
       if (selectedPhoto) {
-        const imageData = new FormData()
-        imageData.append("image", selectedPhoto)
-
-        const uploadResponse = await fetch("/api/upload-image", {
-          method: "POST",
-          body: imageData,
-        })
-
-        const uploadResult = await uploadResponse.json()
-
-        if (!uploadResponse.ok) {
-          throw new Error(uploadResult.message || "Image upload failed.")
-        }
-
-        imageUrl = uploadResult.imageUrl
+        imageUrl = await uploadImageToImgbb(selectedPhoto)
       }
 
       // Create user account
@@ -164,12 +195,13 @@ export default function SignUpPage() {
       })
 
       if (error) {
-        toast.error(error.message)
+        toast.error(error.message || "Could not create your account.")
         return
       }
 
       toast.success("Account created successfully!")
-      router.push("/dashboard")
+      router.push(callbackUrl || "/dashboard")
+      router.refresh()
     } catch (error) {
       const message =
         error instanceof Error
@@ -187,7 +219,7 @@ export default function SignUpPage() {
     try {
       await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/dashboard?googleLogin=true",
+        callbackURL: callbackUrl || "/dashboard?googleLogin=true",
       })
     } catch {
       toast.error("Google sign-up failed. Please try again.")
@@ -252,8 +284,17 @@ export default function SignUpPage() {
           </div>
 
           <p className="text-center text-xs text-muted-foreground">
-            Upload your profile picture (optional). Maximum size 5MB.
+            Upload your profile picture or paste an image URL (optional). Maximum size 5MB.
           </p>
+
+          <input
+            type="url"
+            value={photoUrlInput}
+            onChange={(event) => handlePhotoUrlChange(event.target.value)}
+            placeholder="Or paste profile image URL (https://...)"
+            aria-label="Profile image URL"
+            className="h-10 w-full rounded-xl border border-input bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground/70 focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+          />
         </div>
 
         {/* Full Name */}
@@ -370,7 +411,11 @@ export default function SignUpPage() {
         <p className="pt-2 text-center text-sm text-muted-foreground">
           Already have an account?{" "}
           <Link
-            href="/login"
+            href={
+              callbackUrl
+                ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`
+                : "/login"
+            }
             className="font-semibold text-[#2563EB] transition-colors duration-200 hover:underline"
           >
             Login

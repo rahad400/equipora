@@ -22,7 +22,14 @@ export default function DeleteEquipmentDialog({
   onConfirm,
 }: DeleteEquipmentDialogProps) {
   return (
-    <AlertDialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
+    <AlertDialogPrimitive.Root
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!isDeleting) {
+          onOpenChange(nextOpen)
+        }
+      }}
+    >
       <AlertDialogPrimitive.Portal>
         <AlertDialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-black/40" />
 
@@ -44,6 +51,7 @@ export default function DeleteEquipmentDialog({
 
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <AlertDialogPrimitive.Close
+                disabled={isDeleting}
                 render={
                   <Button
                     variant="outline"

@@ -1,25 +1,32 @@
-"use client"
+import { headers } from "next/headers"
+import { redirect } from "next/navigation"
 
-import { useEffect, useRef } from "react"
-import { toast } from "sonner"
-import { useRouter, useSearchParams } from "next/navigation"
+import { auth } from "@/app/lib/auth"
+import { homeForRole, readRole } from "@/app/lib/require-dashboard-role"
 
-const DashboardPage = () => {
-  const searchParams = useSearchParams()
-  const router = useRouter()
-  const toastShown = useRef(false)
-
-  useEffect(() => {
-    if (searchParams.get("googleLogin") === "true" && !toastShown.current) {
-      toastShown.current = true
-
-      toast.success("Google login successful!")
-
-      router.replace("/dashboard")
-    }
-  }, [searchParams, router])
-
-  return <div>Dashboard Page</div>
+type DashboardPageProps = {
+  searchParams: Promise<{
+    googleLogin?: string
+  }>
 }
 
-export default DashboardPage
+export default async function DashboardPage({
+  searchParams,
+}: DashboardPageProps) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  })
+
+  if (!session) {
+    redirect("/login")
+  }
+
+  const { googleLogin } = await searchParams
+  const destination = homeForRole(readRole(session.user.role))
+
+  if (googleLogin === "true") {
+    redirect(`${destination}?googleLogin=true`)
+  }
+
+  redirect(destination)
+}

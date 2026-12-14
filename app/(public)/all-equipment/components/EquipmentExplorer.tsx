@@ -49,23 +49,81 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
   const router = useRouter()
   const searchParams = useSearchParams()
 
-  // Get initial filter values from URL
-  const [search, setSearch] = useState(searchParams.get("search") || "")
-
-  const [category, setCategory] = useState(
-    searchParams.get("category") || "all"
-  )
-
-  const [availability, setAvailability] = useState<AvailabilityOption>(
+  const urlSearch = searchParams.get("search") || ""
+  const category = searchParams.get("category") || "all"
+  const availability =
     (searchParams.get("availability") as AvailabilityOption) || "all"
-  )
+  const sort = (searchParams.get("sort") as SortOption) || "newest"
 
-  const [sort, setSort] = useState<SortOption>(
-    (searchParams.get("sort") as SortOption) || "newest"
-  )
+  // Keep search input synced with URL while allowing smooth typing
+  const [search, setSearch] = useState(urlSearch)
+  const [prevUrlSearch, setPrevUrlSearch] = useState(urlSearch)
 
-  // Update URL when search or filters change
+  if (urlSearch !== prevUrlSearch) {
+    setPrevUrlSearch(urlSearch)
+    setSearch(urlSearch)
+  }
+
+  // Build updated URL when search or filters change
+  const updateUrlFilters = (updates: {
+    search?: string
+    category?: string
+    availability?: AvailabilityOption
+    sort?: SortOption
+  }) => {
+    const params = new URLSearchParams(searchParams.toString())
+
+    const nextSearch =
+      updates.search !== undefined ? updates.search : search
+    const nextCategory =
+      updates.category !== undefined ? updates.category : category
+    const nextAvailability =
+      updates.availability !== undefined ? updates.availability : availability
+    const nextSort = updates.sort !== undefined ? updates.sort : sort
+
+    if (nextSearch.trim()) {
+      params.set("search", nextSearch.trim())
+    } else {
+      params.delete("search")
+    }
+
+    if (nextCategory !== "all") {
+      params.set("category", nextCategory)
+    } else {
+      params.delete("category")
+    }
+
+    if (nextAvailability !== "all") {
+      params.set("availability", nextAvailability)
+    } else {
+      params.delete("availability")
+    }
+
+    if (nextSort !== "newest") {
+      params.set("sort", nextSort)
+    } else {
+      params.delete("sort")
+    }
+
+    const queryString = params.toString()
+    const currentQueryString = searchParams.toString()
+
+    if (queryString === currentQueryString) {
+      return
+    }
+
+    router.replace(
+      queryString ? `/all-equipment?${queryString}` : "/all-equipment",
+      { scroll: false }
+    )
+  }
+
+  // Debounce search text updates into the URL
   useEffect(() => {
+    if (search.trim() === urlSearch.trim()) {
+      return
+    }
+
     const timeout = setTimeout(() => {
       const params = new URLSearchParams(searchParams.toString())
 
@@ -75,28 +133,9 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
         params.delete("search")
       }
 
-      if (category !== "all") {
-        params.set("category", category)
-      } else {
-        params.delete("category")
-      }
-
-      if (availability !== "all") {
-        params.set("availability", availability)
-      } else {
-        params.delete("availability")
-      }
-
-      if (sort !== "newest") {
-        params.set("sort", sort)
-      } else {
-        params.delete("sort")
-      }
-
       const queryString = params.toString()
       const currentQueryString = searchParams.toString()
 
-      // Avoid unnecessary URL updates
       if (queryString === currentQueryString) {
         return
       }
@@ -108,17 +147,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
     }, 400)
 
     return () => clearTimeout(timeout)
-  }, [search, category, availability, sort, searchParams, router])
-
-  // Keep filter values updated when browser back/forward is used
-  useEffect(() => {
-    setSearch(searchParams.get("search") || "")
-    setCategory(searchParams.get("category") || "all")
-    setAvailability(
-      (searchParams.get("availability") as AvailabilityOption) || "all"
-    )
-    setSort((searchParams.get("sort") as SortOption) || "newest")
-  }, [searchParams])
+  }, [search, urlSearch, searchParams, router])
 
   // Count available equipment
   const availableCount = useMemo(() => {
@@ -129,6 +158,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
 
   // Check whether any filter is active
   const hasActiveFilters =
+    urlSearch.trim() !== "" ||
     search.trim() !== "" ||
     category !== "all" ||
     availability !== "all" ||
@@ -140,9 +170,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
   // Clear all filters
   function clearFilters() {
     setSearch("")
-    setCategory("all")
-    setAvailability("all")
-    setSort("newest")
+    router.replace("/all-equipment", { scroll: false })
   }
 
   return (
@@ -204,7 +232,9 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
               <div className="relative">
                 <select
                   value={category}
-                  onChange={(event) => setCategory(event.target.value)}
+                  onChange={(event) =>
+                    updateUrlFilters({ category: event.target.value })
+                  }
                   aria-label="Filter by category"
                   className={selectClass}
                 >
@@ -226,7 +256,9 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
                 <select
                   value={availability}
                   onChange={(event) =>
-                    setAvailability(event.target.value as AvailabilityOption)
+                    updateUrlFilters({
+                      availability: event.target.value as AvailabilityOption,
+                    })
                   }
                   aria-label="Filter by availability"
                   className={selectClass}
@@ -249,7 +281,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
                 <select
                   value={sort}
                   onChange={(event) =>
-                    setSort(event.target.value as SortOption)
+                    updateUrlFilters({ sort: event.target.value as SortOption })
                   }
                   aria-label="Sort equipment"
                   className={selectClass}

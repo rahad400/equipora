@@ -1,12 +1,17 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { memo, useState } from "react"
 import { ImageOff, MapPin, Tag } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { EquipmentData } from "@/app/Types/equipment"
+import {
+  getRentalType,
+  getRentalUnitLabel,
+} from "@/app/lib/rental-pricing"
 
 const categoryLabels: Record<string, string> = {
   construction: "Construction",
@@ -40,6 +45,7 @@ const EquipmentCard = memo(function EquipmentCard({
 
   const isAvailable = equipment.availability?.toLowerCase() === "available"
   const showImage = Boolean(equipment.image) && !imageFailed
+  const rentalUnit = getRentalUnitLabel(getRentalType(equipment.rentalType))
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-transform duration-200 hover:-translate-y-1 hover:border-[#2563EB]/40 hover:shadow-md motion-reduce:transition-none motion-reduce:hover:translate-y-0">
@@ -104,7 +110,7 @@ const EquipmentCard = memo(function EquipmentCard({
           <p className="shrink-0 text-lg font-bold text-[#2563EB] dark:text-[#60A5FA]">
             $ {formatPrice(equipment.price)}
             <span className="ml-1 text-xs font-medium text-muted-foreground">
-              / day
+              / {rentalUnit}
             </span>
           </p>
 
@@ -116,13 +122,26 @@ const EquipmentCard = memo(function EquipmentCard({
           </span>
         </div>
 
-        <Button
-          type="button"
-          variant="outline"
-          className="mt-auto h-10 w-full rounded-xl border-[#2563EB]/30 text-[#2563EB] hover:bg-accent hover:text-[#1D4ED8] dark:border-[#2563EB]/50 dark:text-[#93C5FD] dark:hover:text-[#BFDBFE]"
-        >
-          View Details
-        </Button>
+        {equipment._id ? (
+          <Link
+            href={`/equipment/${equipment._id}`}
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "mt-auto h-10 w-full rounded-xl border-[#2563EB]/30 text-[#2563EB] hover:bg-accent hover:text-[#1D4ED8] dark:border-[#2563EB]/50 dark:text-[#93C5FD] dark:hover:text-[#BFDBFE]"
+            )}
+          >
+            View Details
+          </Link>
+        ) : (
+          <Button
+            type="button"
+            disabled
+            variant="outline"
+            className="mt-auto h-10 w-full rounded-xl"
+          >
+            View Details
+          </Button>
+        )}
       </div>
     </article>
   )

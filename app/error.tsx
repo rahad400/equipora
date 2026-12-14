@@ -1,0 +1,60 @@
+"use client"
+
+import Link from "next/link"
+import { useEffect } from "react"
+import { AlertTriangle, Home, RotateCcw } from "lucide-react"
+
+import { Button, buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+type ErrorPageProps = {
+  error: Error & { digest?: string }
+  reset: () => void
+}
+
+export default function Error({ error, reset }: ErrorPageProps) {
+  useEffect(() => {
+    console.error("Application error:", error)
+  }, [error])
+
+  return (
+    <main className="flex min-h-[70vh] items-center justify-center px-4 py-16">
+      <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center shadow-sm">
+        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+          <AlertTriangle aria-hidden="true" className="size-7" />
+        </span>
+
+        <h1 className="mt-5 text-2xl font-bold tracking-tight text-foreground">
+          Something went wrong
+        </h1>
+
+        <p className="mt-2 text-sm text-muted-foreground">
+          We encountered an unexpected error while loading this page. Please try
+          again.
+        </p>
+
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Button
+            type="button"
+            onClick={reset}
+            className="h-10 gap-2 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
+          >
+            <RotateCcw aria-hidden="true" className="size-4" />
+            Try Again
+          </Button>
+
+          <Link
+            href="/"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "h-10 gap-2 rounded-xl px-5"
+            )}
+          >
+            <Home aria-hidden="true" className="size-4" />
+            Back Home
+          </Link>
+        </div>
+      </div>
+    </main>
+  )
+}

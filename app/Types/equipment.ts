@@ -1,3 +1,7 @@
+export interface EquipmentOwnerInfo {
+  name: string
+}
+
 export interface EquipmentData {
   _id?: string
   name: string
@@ -11,6 +15,9 @@ export interface EquipmentData {
   condition: string
   quantity: number
   image: string
+  rentalType?: string
+  rentalTerms?: string
+  owner?: EquipmentOwnerInfo
   createdAt?: string
   updatedAt?: string
 }

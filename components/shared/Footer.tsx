@@ -35,19 +35,17 @@ const socialIcons = [
 
 const quickLinks: FooterLink[] = [
   { label: "Home", href: "/" },
-  { label: "All Equipment", href: null },
-  { label: "Categories", href: null },
+  { label: "All Equipment", href: "/all-equipment" },
   { label: "About Us", href: "/about" },
   { label: "How It Works", href: "/how-it-works" },
-  { label: "Contact Us", href: null },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const userLinks: FooterLink[] = [
-  { label: "Browse Equipment", href: null },
-  { label: "Become an Owner", href: null },
-  { label: "My Rentals", href: null },
-  { label: "My Favorites", href: null },
-  { label: "My Profile", href: null },
+  { label: "Browse Equipment", href: "/all-equipment" },
+  { label: "Become an Owner", href: "/signup" },
+  { label: "Dashboard", href: "/dashboard" },
+  { label: "Login", href: "/login" },
 ];
 
 // Placeholder contact details — replace with real business information when available.

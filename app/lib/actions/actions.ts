@@ -7,7 +7,11 @@ import type {
 
 import { authClient } from "@/app/lib/client-auth"
 
-const BASE_URL = process.env.NEXT_PUBLIC_SERVER_URL || "http://localhost:8000"
+const BASE_URL = process.env.NEXT_PUBLIC_SERVER_URL?.replace(/\/$/, "") || ""
+
+if (!BASE_URL) {
+  throw new Error("Missing NEXT_PUBLIC_SERVER_URL environment variable.")
+}
 
 // Get JWT token from Better Auth
 const getAuthToken = async () => {
@@ -33,45 +37,13 @@ export const createEquipment = async (equipmentData: EquipmentData) => {
     body: JSON.stringify(equipmentData),
   })
 
-  if (!res.ok) {
-    throw new Error("Unable to create equipment.")
+  const result = await res.json()
+
+  if (!res.ok || !result.success) {
+    throw new Error(result.message || "Unable to create equipment.")
   }
 
-  return res.json()
-}
-
-// Get all equipment with search and filters
-export const getAllEquipment = async ({
-  search = "",
-  category = "all",
-  availability = "all",
-  sort = "newest",
-}: EquipmentFilters = {}): Promise<EquipmentData[]> => {
-  const params = new URLSearchParams({
-    search,
-    category,
-    availability,
-    sort,
-  })
-
-  const res = await fetch(
-    `${BASE_URL}/owner/create/equipment?${params.toString()}`,
-    {
-      cache: "no-store",
-    }
-  )
-
-  if (!res.ok) {
-    throw new Error("Unable to load equipment right now.")
-  }
-
-  const result: EquipmentApiResponse = await res.json()
-
-  if (!result.success) {
-    throw new Error(result.message || "Unable to load equipment right now.")
-  }
-
-  return result.data ?? []
+  return result
 }
 
 // Get equipment posted by the logged-in owner with search and filters
@@ -173,6 +145,29 @@ export const updateEquipment = async (
 
   if (!res.ok || !result.success) {
     throw new Error(result.message || "Unable to update equipment.")
+  }
+
+  return result
+}
+
+// Delete equipment belonging to the logged-in owner
+export const deleteEquipment = async (equipmentId: string) => {
+  const token = await getAuthToken()
+
+  const res = await fetch(
+    `${BASE_URL}/owner/create/equipment/${encodeURIComponent(equipmentId)}`,
+    {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  )
+
+  const result = await res.json()
+
+  if (!res.ok || !result.success) {
+    throw new Error(result.message || "Unable to delete equipment.")
   }
 
   return result

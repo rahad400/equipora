@@ -18,7 +18,8 @@ import {
 } from "lucide-react"
 
 import { createEquipment } from "@/app/lib/actions/actions"
-import { uploadEquipmentImage } from "@/app/lib/actions/image"
+import { isImageUploadAvailable, uploadImageToImgbb } from "@/app/lib/actions/image-upload"
+import { isValidImageUrl } from "@/app/lib/actions/image"
 import type { EquipmentData } from "@/app/Types/equipment"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -87,12 +88,22 @@ const EquipmentPage = () => {
   }
 
   // Handle device image selection
-  const handleImageUpload = (
+  const handleImageUpload = async (
     e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const file = e.target.files?.[0]
 
     if (!file) return
+
+    const canUploadImage = await isImageUploadAvailable()
+
+    if (!canUploadImage) {
+      toast.error(
+        "Image upload is unavailable right now. Please switch to Image URL."
+      )
+      e.target.value = ""
+      return
+    }
 
     if (!file.type.startsWith("image/")) {
       toast.error("Please select a valid image.")
@@ -162,6 +173,11 @@ const EquipmentPage = () => {
       return
     }
 
+    if (!imageFile && !isValidImageUrl(imageUrl)) {
+      toast.error("Please enter a valid http or https image URL.")
+      return
+    }
+
     try {
       setLoading(true)
 
@@ -169,7 +185,7 @@ const EquipmentPage = () => {
 
       // Upload image to ImgBB if a file is selected
       if (imageFile) {
-        finalImageUrl = await uploadEquipmentImage(imageFile)
+        finalImageUrl = await uploadImageToImgbb(imageFile)
       }
 
       const equipmentData: EquipmentData = {
@@ -187,7 +203,6 @@ const EquipmentPage = () => {
       }
 
       await createEquipment(equipmentData)
-      console.log("Equipment created:", equipmentData)
 
       toast.success("Equipment added successfully!")
 

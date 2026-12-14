@@ -1,0 +1,236 @@
+"use client"
+
+import { useState } from "react"
+import { Loader2, Wallet } from "lucide-react"
+import { toast } from "sonner"
+
+import type { EquipmentData } from "@/app/Types/equipment"
+import type { AppRole } from "@/app/lib/require-dashboard-role"
+import { createBooking } from "@/app/lib/actions/booking"
+import {
+  calculateRentalTotal,
+  getTodayDate,
+} from "@/app/lib/rental-pricing"
+import { Button } from "@/components/ui/button"
+
+import BookingInformationForm from "./BookingInformationForm"
+import RentalDateSelector from "./RentalDateSelector"
+import RentalPriceSummary from "./RentalPriceSummary"
+import RentalQuantitySelector from "./RentalQuantitySelector"
+
+type RentalBookingCardProps = {
+  equipment: EquipmentData
+  role: AppRole
+  customerName: string
+}
+
+export default function RentalBookingCard({
+  equipment,
+  role,
+  customerName,
+}: RentalBookingCardProps) {
+  const todayDate = getTodayDate()
+  const maxQuantity = Number.isInteger(equipment.quantity)
+    ? equipment.quantity
+    : 1
+  const isAvailable = equipment.availability?.toLowerCase() === "available"
+
+  const [startDate, setStartDate] = useState(todayDate)
+  const [endDate, setEndDate] = useState(todayDate)
+  const [quantity, setQuantity] = useState(1)
+  const [name, setName] = useState(customerName)
+  const [phoneNumber, setPhoneNumber] = useState("")
+  const [deliveryAddress, setDeliveryAddress] = useState("")
+  const [notes, setNotes] = useState("")
+  const [isSubmitting, setIsSubmitting] = useState(false)
+
+  const pricing = calculateRentalTotal({
+    price: equipment.price,
+    rentalType: equipment.rentalType,
+    startDate,
+    endDate,
+    quantity,
+  })
+
+  function handleStartDateChange(value: string) {
+    setStartDate(value)
+
+    if (endDate && value && endDate < value) {
+      setEndDate(value)
+    }
+  }
+
+  function handleQuantityChange(value: number) {
+    if (value < 1) {
+      setQuantity(1)
+      return
+    }
+
+    if (value > maxQuantity) {
+      setQuantity(maxQuantity)
+      return
+    }
+
+    setQuantity(value)
+  }
+
+  async function handlePaymentClick() {
+    if (role === "owner") {
+      toast.error("Owners cannot book or rent equipment.")
+      return
+    }
+
+    if (role === "admin") {
+      toast.error("Admins cannot book or rent equipment.")
+      return
+    }
+
+    if (!isAvailable || maxQuantity < 1) {
+      toast.error("This equipment is not available for booking.")
+      return
+    }
+
+    if (!startDate || !endDate) {
+      toast.error("Please select rental start and end dates.")
+      return
+    }
+
+    if (startDate < todayDate) {
+      toast.error("The rental start date cannot be in the past.")
+      return
+    }
+
+    if (endDate < startDate) {
+      toast.error("The rental end date cannot be earlier than the start date.")
+      return
+    }
+
+    if (!name.trim()) {
+      toast.error("Please enter your name.")
+      return
+    }
+
+    const phoneDigits = phoneNumber.replace(/\D/g, "")
+
+    if (phoneDigits.length < 8 || phoneDigits.length > 15) {
+      toast.error("Please enter a valid phone number.")
+      return
+    }
+
+    if (!deliveryAddress.trim()) {
+      toast.error("Please enter a delivery address.")
+      return
+    }
+
+    if (!equipment._id) {
+      toast.error("Equipment ID not found.")
+      return
+    }
+
+    try {
+      setIsSubmitting(true)
+
+      const booking = await createBooking({
+        equipmentId: equipment._id,
+        startDate,
+        endDate,
+        quantity,
+        customerName: name.trim(),
+        phoneNumber: phoneNumber.trim(),
+        deliveryAddress: deliveryAddress.trim(),
+        notes: notes.trim(),
+      })
+
+      toast.success(
+        `Booking saved for $${booking.totalAmount.toLocaleString("en-US")}. Payment is still pending because Stripe is not connected yet.`
+      )
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Unable to create this booking."
+      )
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
+  const isBlockedRole = role === "owner" || role === "admin"
+  const canCustomerPay = role === "customer" && isAvailable && maxQuantity > 0
+
+  return (
+    <aside className="rounded-2xl border border-border bg-card p-5 shadow-sm lg:sticky lg:top-24">
+      <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+        <Wallet aria-hidden="true" className="size-5 text-[#2563EB]" />
+        Rental booking
+      </h2>
+      <p className="mt-1 text-sm text-muted-foreground">
+        Choose dates and quantity to see the total before payment.
+      </p>
+
+      <div className="mt-5 space-y-5">
+        <RentalDateSelector
+          startDate={startDate}
+          endDate={endDate}
+          minDate={todayDate}
+          onStartDateChange={handleStartDateChange}
+          onEndDateChange={setEndDate}
+        />
+
+        <RentalQuantitySelector
+          quantity={quantity}
+          maxQuantity={maxQuantity}
+          onQuantityChange={handleQuantityChange}
+        />
+
+        <RentalPriceSummary
+          unitPrice={pricing.unitPrice}
+          unitLabel={pricing.unitLabel}
+          dayCount={pricing.dayCount}
+          billingUnits={pricing.billingUnits}
+          quantity={pricing.quantity}
+          totalAmount={pricing.totalAmount}
+        />
+
+        <BookingInformationForm
+          customerName={name}
+          phoneNumber={phoneNumber}
+          deliveryAddress={deliveryAddress}
+          notes={notes}
+          onCustomerNameChange={setName}
+          onPhoneNumberChange={setPhoneNumber}
+          onDeliveryAddressChange={setDeliveryAddress}
+          onNotesChange={setNotes}
+        />
+
+        {!isAvailable && (
+          <p className="text-sm text-rose-600 dark:text-rose-300">
+            This equipment is currently unavailable.
+          </p>
+        )}
+
+        <Button
+          type="button"
+          onClick={handlePaymentClick}
+          disabled={isSubmitting || (!isBlockedRole && !canCustomerPay)}
+          aria-disabled={isBlockedRole || !canCustomerPay}
+          className={`h-11 w-full rounded-xl bg-[#2563EB] font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-60 ${
+            isBlockedRole ? "opacity-60" : ""
+          }`}
+        >
+          {isSubmitting ? (
+            <>
+              <Loader2 aria-hidden="true" className="size-4 animate-spin" />
+              Saving booking...
+            </>
+          ) : (
+            "Continue to Payment"
+          )}
+        </Button>
+
+        <p className="text-xs leading-relaxed text-muted-foreground">
+          This creates a pending booking only. Stripe payment is not connected
+          yet, so no charge is made.
+        </p>
+      </div>
+    </aside>
+  )
+}

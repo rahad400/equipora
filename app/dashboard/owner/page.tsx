@@ -1,111 +1,42 @@
-
 import Link from "next/link"
-import { Plus, Package } from "lucide-react"
+import { Plus } from "lucide-react"
 
-import { getAllEquipment } from "@/app/lib/actions/actions"
 import { buttonVariants } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
 import MyEquipmentList from "./my-equipment/components/MyEquipmentList"
 
-
-
 export const metadata = {
-  title: "My Equipment | Equipora",
-  description: "Manage your equipment listings on Equipora.",
+  title: "Owner Dashboard | Equipora",
+  description: "Manage your equipment listings and rentals on Equipora.",
 }
 
-export default async function MyEquipmentPage() {
-  const equipment = await getAllEquipment()
-
-  const totalEquipment = equipment.length
-
-  const availableEquipment = equipment.filter(
-    (item) => item.availability?.toLowerCase() === "available"
-  ).length
-
-  const rentedEquipment = equipment.filter(
-    (item) => item.availability?.toLowerCase() === "rented"
-  ).length
-
-  const handleDeleteEquipment = async (equipmentId: string) => {
-    "use server"
-
-    if (!equipmentId) {
-      throw new Error("Equipment ID not found.")
-    }
-
-    throw new Error("Delete functionality is not available yet.")
-  }
-
+export default function OwnerDashboardPage() {
   return (
     <div className="space-y-6">
-      {/* Page Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            My Equipment
+            Owner Overview
           </h1>
 
           <p className="mt-1 text-sm text-muted-foreground">
-            Manage and track all your equipment listings.
+            Manage and monitor all of your equipment listings.
           </p>
         </div>
 
-        <Link href="/dashboard/owner/new" className={buttonVariants()}>
-          <Plus className="mr-2 size-4" />
+        <Link
+          href="/dashboard/owner/equipment/new"
+          className={cn(
+            buttonVariants(),
+            "h-10 gap-2 rounded-xl bg-[#2563EB] px-4 font-semibold text-white hover:bg-[#1D4ED8]"
+          )}
+        >
+          <Plus aria-hidden="true" className="size-4" />
           Add Equipment
         </Link>
       </div>
 
-      {/* Equipment Statistics */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-border/70 bg-card p-5 shadow-sm">
-          <div className="flex items-center justify-between">
-            <p className="text-sm font-medium text-muted-foreground">
-              Total Equipment
-            </p>
-            <Package className="size-5 text-primary" />
-          </div>
-
-          <p className="mt-3 text-2xl font-bold text-foreground">
-            {totalEquipment}
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-border/70 bg-card p-5 shadow-sm">
-          <p className="text-sm font-medium text-muted-foreground">
-            Available Equipment
-          </p>
-
-          <p className="mt-3 text-2xl font-bold text-foreground">
-            {availableEquipment}
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-border/70 bg-card p-5 shadow-sm">
-          <p className="text-sm font-medium text-muted-foreground">
-            Rented Equipment
-          </p>
-
-          <p className="mt-3 text-2xl font-bold text-foreground">
-            {rentedEquipment}
-          </p>
-        </div>
-      </div>
-
-      {/* Equipment List */}
-      <section className="space-y-4">
-        <div>
-          <h2 className="text-lg font-semibold text-foreground">
-            Equipment List
-          </h2>
-
-          <p className="text-sm text-muted-foreground">
-            You have {totalEquipment} equipment listings.
-          </p>
-        </div>
-
-        <MyEquipmentList onDelete={handleDeleteEquipment} />
-      </section>
+      <MyEquipmentList />
     </div>
   )
 }

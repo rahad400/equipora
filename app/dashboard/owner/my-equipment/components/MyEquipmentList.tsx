@@ -15,7 +15,7 @@ import {
 } from "lucide-react"
 
 import type { EquipmentData, EquipmentFilters } from "@/app/Types/equipment"
-import { getMyEquipment } from "@/app/lib/actions/actions"
+import { deleteEquipment, getMyEquipment } from "@/app/lib/actions/actions"
 import { useSession } from "@/app/lib/client-auth"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -24,10 +24,6 @@ import { cn } from "@/lib/utils"
 import DeleteEquipmentDialog from "./DeleteEquipmentDialog"
 import EmptyEquipment from "./EmptyEquipment"
 import MyEquipmentCard from "./MyEquipmentCard"
-
-type MyEquipmentListProps = {
-  onDelete: (id: string) => Promise<void>
-}
 
 type SortOption = "newest" | "oldest" | "price-asc" | "price-desc"
 
@@ -62,22 +58,21 @@ function parseSortOption(value: string | null): SortOption {
   if (value === "oldest" || value === "price-asc" || value === "price-desc") {
     return value
   }
+
   return "newest"
 }
 
-export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
+export default function MyEquipmentList() {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const { data: session, isPending } = useSession()
 
-  // Read active filter values directly from the URL
   const urlSearch = searchParams.get("search") ?? ""
   const category = searchParams.get("category") ?? "all"
   const availability = searchParams.get("availability") ?? "all"
   const sort = parseSortOption(searchParams.get("sort"))
 
-  // Keep a local search input value for debounced typing, synced with URL changes (back/forward)
   const [searchInput, setSearchInput] = useState(urlSearch)
   const [prevUrlSearch, setPrevUrlSearch] = useState(urlSearch)
 
@@ -97,7 +92,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
 
   const ownerId = session?.user?.id
 
-  // Build updated URL preserving unrelated query parameters and omitting empty/defaults
+  // Build updated URL preserving unrelated query parameters
   const buildFilterUrl = (updates: EquipmentFilters) => {
     const params = new URLSearchParams(searchParams.toString())
 
@@ -166,13 +161,14 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
       }
 
       const nextUrl = nextQuery ? `${pathname}?${nextQuery}` : pathname
+
       router.replace(nextUrl, { scroll: false })
     }, 400)
 
     return () => clearTimeout(timeout)
   }, [searchInput, urlSearch, searchParams, pathname, router])
 
-  // Fetch owner's equipment whenever the session or URL filters change
+  // Fetch owner's equipment whenever session or filters change
   useEffect(() => {
     let isActive = true
 
@@ -210,6 +206,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
             error instanceof Error
               ? error.message
               : "Unable to load your equipment right now."
+
           setFetchError(message)
           setHasLoadedOnce(true)
         }
@@ -230,15 +227,18 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
   // Update URL when a dropdown filter changes
   const handleFilterChange = (updates: EquipmentFilters) => {
     const nextUrl = buildFilterUrl(updates)
+
     if (nextUrl) {
       router.push(nextUrl, { scroll: false })
     }
   }
 
-  // Clear all active filters and reset the URL
+  // Clear all active filters
   const clearFilters = () => {
     setSearchInput("")
+
     const params = new URLSearchParams(searchParams.toString())
+
     params.delete("search")
     params.delete("category")
     params.delete("availability")
@@ -277,6 +277,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
         error instanceof Error
           ? error.message
           : "Unable to load your equipment right now."
+
       setFetchError(message)
       toast.error(message)
     } finally {
@@ -284,7 +285,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
     }
   }
 
-  // Calculate statistics from the owner's fetched equipment data
+  // Calculate equipment statistics
   const stats = useMemo(() => {
     let available = 0
 
@@ -326,24 +327,24 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
   // Delete equipment after confirmation
   const handleConfirmDelete = async () => {
     if (!selectedEquipment?._id) {
-      toast.error("Equipment ID not found")
+      toast.error("Equipment ID not found.")
       return
     }
 
     try {
       setIsDeleting(true)
 
-      await onDelete(selectedEquipment._id)
+      await deleteEquipment(selectedEquipment._id)
 
       setEquipment((previousEquipment) =>
         previousEquipment.filter((item) => item._id !== selectedEquipment._id)
       )
 
-      toast.success("Equipment deleted successfully")
+      toast.success("Equipment deleted successfully.")
       setSelectedEquipment(null)
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to delete equipment"
+        error instanceof Error ? error.message : "Failed to delete equipment."
       )
     } finally {
       setIsDeleting(false)
@@ -402,7 +403,9 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
   if (!ownerId) {
     return (
       <div className="rounded-2xl border border-border bg-card p-10 text-center shadow-sm">
-        <h2 className="text-lg font-semibold text-foreground">Please sign in</h2>
+        <h2 className="text-lg font-semibold text-foreground">
+          Please sign in
+        </h2>
         <p className="mt-2 text-sm text-muted-foreground">
           Sign in to view and manage your listed equipment.
         </p>
@@ -410,7 +413,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
     )
   }
 
-  // Error state with retry button
+  // Error state
   if (fetchError) {
     return (
       <div className="flex min-h-[320px] flex-col items-center justify-center rounded-2xl border border-border bg-card px-6 py-12 text-center shadow-sm">
@@ -438,7 +441,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
     )
   }
 
-  // True empty state when owner has no equipment and no filters are applied
+  // Empty state
   if (equipment.length === 0 && !hasActiveFilters && !isLoading) {
     return <EmptyEquipment />
   }
@@ -460,6 +463,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
                   <p className="text-sm font-medium text-muted-foreground">
                     {stat.label}
                   </p>
+
                   <span
                     className={cn(
                       "flex size-10 shrink-0 items-center justify-center rounded-xl",
@@ -485,12 +489,12 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
         className="rounded-2xl border border-border bg-card p-4 shadow-sm"
       >
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center">
-          {/* Search Input */}
           <div className="relative flex-1">
             <Search
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
             />
+
             <input
               type="search"
               value={searchInput}
@@ -501,7 +505,6 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
             />
           </div>
 
-          {/* Filter Dropdowns */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:w-[540px]">
             <div className="relative">
               <select
@@ -518,6 +521,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
                   </option>
                 ))}
               </select>
+
               <ChevronDown
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -539,6 +543,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
                   </option>
                 ))}
               </select>
+
               <ChevronDown
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -560,6 +565,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
                   </option>
                 ))}
               </select>
+
               <ChevronDown
                 aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
@@ -593,7 +599,7 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
         </p>
       </div>
 
-      {/* Equipment List (1 Column) */}
+      {/* Equipment List */}
       {isLoading ? (
         <div className="grid grid-cols-1 gap-4">
           {Array.from({ length: 3 }).map((_, index) => (
@@ -602,13 +608,16 @@ export default function MyEquipmentList({ onDelete }: MyEquipmentListProps) {
               className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:flex-row"
             >
               <Skeleton className="aspect-[16/10] w-full rounded-none sm:aspect-auto sm:h-48 sm:w-56 md:w-64" />
+
               <div className="flex-1 space-y-3 p-5">
                 <div className="flex items-center justify-between gap-2">
                   <Skeleton className="h-6 w-36 rounded-full" />
                   <Skeleton className="h-6 w-20" />
                 </div>
+
                 <Skeleton className="h-5 w-2/3" />
                 <Skeleton className="h-4 w-1/3" />
+
                 <div className="flex gap-2 border-t border-border/70 pt-3">
                   <Skeleton className="h-9 w-24 rounded-lg" />
                   <Skeleton className="h-9 w-20 rounded-lg" />

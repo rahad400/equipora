@@ -23,7 +23,11 @@ import {
 } from "lucide-react"
 
 import { getMyEquipmentById, updateEquipment } from "@/app/lib/actions/actions"
-import { uploadEquipmentImage } from "@/app/lib/actions/image"
+import {
+  isImageUploadAvailable,
+  uploadImageToImgbb,
+} from "@/app/lib/actions/image-upload"
+import { isValidImageUrl } from "@/app/lib/actions/image"
 import { useSession } from "@/app/lib/client-auth"
 import type { EquipmentData } from "@/app/Types/equipment"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -235,10 +239,22 @@ export default function EditEquipmentForm({
   }
 
   // Handle device image selection
-  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
     const file = event.target.files?.[0]
 
     if (!file) return
+
+    const canUploadImage = await isImageUploadAvailable()
+
+    if (!canUploadImage) {
+      toast.error(
+        "Image upload is unavailable right now. Please switch to Image URL."
+      )
+      event.target.value = ""
+      return
+    }
 
     if (!file.type.startsWith("image/")) {
       toast.error("Please select a valid image.")
@@ -313,6 +329,11 @@ export default function EditEquipmentForm({
       return
     }
 
+    if (!imageFile && !isValidImageUrl(imageUrl)) {
+      toast.error("Please enter a valid http or https image URL.")
+      return
+    }
+
     try {
       setIsSaving(true)
 
@@ -320,7 +341,7 @@ export default function EditEquipmentForm({
 
       // Upload replacement image to ImgBB if a new file was chosen
       if (imageFile) {
-        finalImageUrl = await uploadEquipmentImage(imageFile)
+        finalImageUrl = await uploadImageToImgbb(imageFile)
       }
 
       const updatedData: Partial<EquipmentData> = {
