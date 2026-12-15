@@ -66,8 +66,28 @@ export default function CustomerOverview({ userName }: { userName: string }) {
   const totalSpent = rentals
     .filter((booking) => booking.paymentStatus === "paid")
     .reduce((sum, booking) => sum + (booking.totalAmount || 0), 0)
-  const completedCount = rentals.filter(
-    (booking) => booking.status === "completed"
+  // A rental counts as completed when it is marked completed, or when
+  // it was paid/confirmed and its end date has already passed.
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  const completedCount = rentals.filter((booking) => {
+    if (booking.status === "completed") return true
+    const endDate = new Date(booking.endDate)
+    return (
+      booking.paymentStatus === "paid" &&
+      booking.status === "confirmed" &&
+      !Number.isNaN(endDate.getTime()) &&
+      endDate < today
+    )
+  }).length
+  const paidCount = rentals.filter(
+    (booking) => booking.paymentStatus === "paid"
+  ).length
+  const pendingCount = rentals.filter(
+    (booking) => booking.paymentStatus === "pending"
+  ).length
+  const confirmedCount = rentals.filter(
+    (booking) => booking.status === "confirmed"
   ).length
 
   return (
@@ -108,24 +128,32 @@ export default function CustomerOverview({ userName }: { userName: string }) {
             value={String(rentals.length)}
             icon={CalendarCheck}
             tone="navy"
+            subtext={`${paidCount} paid • ${pendingCount} pending payment`}
           />
           <StatCard
             label="Favorites"
             value={String(favoritesCount)}
             icon={Heart}
             tone="blue"
+            subtext={
+              favoritesCount === 1
+                ? "1 saved equipment"
+                : `${favoritesCount} saved equipment`
+            }
           />
           <StatCard
             label="Total Spent (Paid)"
             value={formatMoney(totalSpent)}
             icon={Wallet}
             tone="orange"
+            subtext={`From ${paidCount} paid booking${paidCount === 1 ? "" : "s"}`}
           />
           <StatCard
             label="Completed"
             value={String(completedCount)}
             icon={CircleCheck}
             tone="green"
+            subtext={`${confirmedCount} confirmed • ${rentals.length} total`}
           />
         </div>
       </div>
