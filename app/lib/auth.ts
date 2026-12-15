@@ -22,9 +22,19 @@ if (!authSecret) {
   throw new Error("Missing BETTER_AUTH_SECRET environment variable.")
 }
 
-// Fail faster than the 30s default if Atlas is briefly unreachable, so a
-// page does not hang for half a minute before showing an error.
-const client = new MongoClient(mongoUri, { serverSelectionTimeoutMS: 10000 })
+// Serverless-friendly MongoDB settings:
+// - Fail faster than the 30s default if Atlas is briefly unreachable, so a
+//   page does not hang for half a minute before showing an error.
+// - Keep the connection pool small: every Vercel function instance opens its
+//   own pool, and a big default pool can exhaust Atlas connections, after
+//   which auth requests start failing with "Topology is closed".
+// - Close idle connections so frozen instances do not hold them forever.
+const client = new MongoClient(mongoUri, {
+  serverSelectionTimeoutMS: 10000,
+  maxPoolSize: 5,
+  minPoolSize: 0,
+  maxIdleTimeMS: 10000,
+})
 const db = client.db("equipora")
 
 export const auth = betterAuth({
