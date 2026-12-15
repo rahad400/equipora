@@ -10,6 +10,7 @@ import ThemeToggle from "@/components/shared/theme-toggle/page"
 import UserAvatar from "@/components/shared/UserAvatar"
 import { cn } from "@/lib/utils"
 import { signOut, useSession } from "@/app/lib/client-auth"
+import { toast } from "sonner"
 
 type NavbarUser = {
   name: string
@@ -102,10 +103,11 @@ export default function Navbar() {
       closeMenu()
       closeProfile()
 
+      toast.success("Logged out successfully. See you soon!")
       router.push("/")
       router.refresh()
-    } catch (error) {
-      console.error("Sign out failed:", error)
+    } catch {
+      toast.error("Could not log out. Please try again.")
     }
   }
 

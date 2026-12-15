@@ -4,6 +4,7 @@ import { CircleX } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import PaymentCancelToast from "./PaymentCancelToast"
 
 export const metadata: Metadata = {
   title: "Payment Cancelled",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default function PaymentCancelPage() {
   return (
     <main className="bg-background">
+      <PaymentCancelToast />
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center px-4 py-16 text-center sm:py-24">
         <CircleX aria-hidden="true" className="size-12 text-rose-500" />
         <h1 className="mt-6 text-3xl font-bold tracking-tight text-foreground">

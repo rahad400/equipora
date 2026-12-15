@@ -167,7 +167,9 @@ export default function AdminUsersTable() {
           (item._id || item.id) === userId ? { ...item, role } : item
         )
       )
-      toast.success(`${user.name} is now a ${role}.`)
+      toast.success(
+        `Role updated: ${user.name} is now ${role.charAt(0).toUpperCase() + role.slice(1)}.`
+      )
       setPendingChange(null)
     } catch (updateError) {
       toast.error(

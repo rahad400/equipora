@@ -217,6 +217,8 @@ function ProfileEditor({
     if (fileInputRef.current) {
       fileInputRef.current.value = ""
     }
+
+    toast.info("Photo removed. Click Save changes to confirm.")
   }
 
   function handleCancelProfile() {

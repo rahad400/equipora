@@ -9,6 +9,7 @@ import type { BookingData } from "@/app/Types/booking"
 import { verifyPayment } from "@/app/lib/actions/dashboard"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { toast } from "sonner"
 
 function PaymentSuccessContent() {
   const searchParams = useSearchParams()
@@ -31,9 +32,11 @@ function PaymentSuccessContent() {
 
         if (isActive) {
           setBooking(result)
+          toast.success("Payment successful! Your booking is confirmed.")
         }
       } catch (verifyError) {
         if (isActive) {
+          toast.error("We could not verify your payment yet.")
           setError(
             verifyError instanceof Error
               ? verifyError.message

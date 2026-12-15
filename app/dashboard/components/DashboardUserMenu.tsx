@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation"
 import { ChevronDown, LogOut } from "lucide-react"
 
 import { authClient } from "@/app/lib/client-auth"
+import { toast } from "sonner"
 import type { DashboardRole } from "@/app/dashboard/components/DashboardNavigation"
 import UserAvatar from "@/components/shared/UserAvatar"
 import {
@@ -37,8 +38,13 @@ export function DashboardUserMenu({
   const roleLabel = user.role.charAt(0).toUpperCase() + user.role.slice(1)
 
   async function handleLogout() {
-    await authClient.signOut()
-    router.push("/login")
+    try {
+      await authClient.signOut()
+      toast.success("Logged out successfully. See you soon!")
+      router.push("/login")
+    } catch {
+      toast.error("Could not log out. Please try again.")
+    }
   }
 
   if (compact) {
