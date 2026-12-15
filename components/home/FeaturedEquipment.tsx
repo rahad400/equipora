@@ -11,7 +11,8 @@ export default async function FeaturedEquipment() {
   let loadFailed = false
 
   try {
-    equipment = (await getAllEquipment({ limit: 6 })).slice(0, 6)
+    // Newest approved equipment first (the API sorts by newest by default).
+    equipment = (await getAllEquipment({ limit: 3 })).slice(0, 3)
   } catch {
     loadFailed = true
   }
@@ -34,8 +35,7 @@ export default async function FeaturedEquipment() {
             Featured Equipment
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            A selection of approved equipment ready to rent for your next
-            project.
+            The latest approved equipment, ready to rent for your next project.
           </p>
         </MotionFade>
 
