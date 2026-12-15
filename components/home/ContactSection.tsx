@@ -21,7 +21,7 @@ type FormValues = {
   message: string;
 };
 
-type SubmitStatus = "idle" | "success" | "error";
+type SubmitStatus = "idle" | "sending" | "success" | "error";
 
 const contactDetails: { icon: LucideIcon; label: string; value: string }[] = [
   { icon: Mail, label: "Email", value: "support@equipora.com" },
@@ -113,7 +113,7 @@ export default function ContactSection() {
     return Object.values(nextErrors).every((error) => error === "");
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!validate()) {
@@ -121,15 +121,37 @@ export default function ContactSection() {
       return;
     }
 
-    // Open the visitor's email app with the message ready to send.
-    const subject = encodeURIComponent(form.subject.trim());
-    const body = encodeURIComponent(
-      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`,
-    );
+    // Send the message to our server, which saves it in the database.
+    setStatus("sending");
+    try {
+      const serverUrl = process.env.NEXT_PUBLIC_SERVER_URL?.replace(/\/$/, "");
+      const response = await fetch(`${serverUrl}/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: form.subject.trim(),
+          message: form.message.trim(),
+        }),
+      });
+      const result = await response.json().catch(() => null);
 
-    window.location.assign(`mailto:support@equipora.com?subject=${subject}&body=${body}`);
-    setStatus("success");
-    toast.success("Opening your email app to send the message.");
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || "Failed to send message.");
+      }
+
+      setStatus("success");
+      setForm(emptyForm);
+      toast.success("Message sent successfully. We will get back to you soon.");
+    } catch (error) {
+      setStatus("error");
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Failed to send message. Please try again."
+      );
+    }
   }
 
   const inputClass =
@@ -344,11 +366,12 @@ export default function ContactSection() {
 
                 <button
                   type="submit"
+                  disabled={status === "sending"}
                   
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transform-none motion-reduce:transition-none"
                 >
                   <Send aria-hidden="true" className="size-4" />
-                  Send Message
+                  {status === "sending" ? "Sending..." : "Send Message"}
                 </button>
 
                 {status === "error" && (
@@ -356,7 +379,7 @@ export default function ContactSection() {
                     role="alert"
                     className="rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-2 text-xs text-destructive"
                   >
-                    Please fix the highlighted fields and try again.
+                    Please check the form and try again.
                   </p>
                 )}
                 {status === "success" && (
@@ -364,7 +387,7 @@ export default function ContactSection() {
                     role="status"
                     className="rounded-lg border border-[#2563EB]/20 bg-accent px-3 py-2 text-xs text-[#2563EB] dark:text-[#93C5FD]"
                   >
-                    Your email app should open with the message ready to send.
+                    Message sent successfully. We will get back to you soon.
                   </p>
                 )}
               </form>
