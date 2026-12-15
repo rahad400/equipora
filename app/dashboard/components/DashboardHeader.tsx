@@ -82,7 +82,7 @@ export default function DashboardHeader({
       <form
         onSubmit={handleSearch}
         role="search"
-        className="relative min-w-0 flex-1 sm:max-w-md"
+        className="relative ml-auto min-w-0 flex-1 sm:max-w-md"
       >
         <Search
           aria-hidden="true"
@@ -98,7 +98,7 @@ export default function DashboardHeader({
         />
       </form>
 
-      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         {pendingApprovals !== null && (
           <Link
             href="/dashboard/admin/equipment?status=pending"
