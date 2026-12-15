@@ -27,7 +27,7 @@ import {
   isImageUploadAvailable,
 } from "@/app/lib/actions/image-upload"
 import { authClient, useSession } from "@/app/lib/client-auth"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import UserAvatar from "@/components/shared/UserAvatar"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 
@@ -41,13 +41,6 @@ const fieldClassName =
 const allowedImageTypes = ["image/jpeg", "image/png", "image/webp"]
 const maxProfileImageSizeBytes = 2 * 1024 * 1024
 
-function getInitials(name: string) {
-  const nameParts = name.trim().split(/\s+/)
-  const firstInitial = nameParts[0]?.[0] ?? ""
-  const secondInitial = nameParts[1]?.[0] ?? ""
-
-  return (firstInitial + secondInitial).toUpperCase() || "U"
-}
 
 function PasswordField({
   id,
@@ -368,15 +361,12 @@ function ProfileEditor({
       <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
         <div className="h-2 bg-gradient-to-r from-primary via-primary/70 to-primary/20" />
         <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-7">
-          <Avatar className="size-20 ring-4 ring-primary/10 sm:size-24">
-            <AvatarImage
-              src={photoUrl ?? undefined}
-              alt={name || "Profile photo"}
-            />
-            <AvatarFallback className="bg-primary/10 text-2xl font-semibold text-primary">
-              {getInitials(name || user.name || "")}
-            </AvatarFallback>
-          </Avatar>
+          <UserAvatar
+            name={name || user.name || "User"}
+            image={photoUrl}
+            size="lg"
+            className="size-20 text-2xl ring-4 ring-primary/10 sm:size-24"
+          />
 
           <div className="min-w-0 flex-1">
             <p className="truncate text-xl font-semibold text-foreground">

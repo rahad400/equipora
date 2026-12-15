@@ -12,7 +12,7 @@ export default async function FeaturedEquipment() {
 
   try {
     // Newest approved equipment first (the API sorts by newest by default).
-    equipment = (await getAllEquipment({ limit: 3 })).slice(0, 3)
+    equipment = (await getAllEquipment({ limit: 6 })).slice(0, 6)
   } catch {
     loadFailed = true
   }

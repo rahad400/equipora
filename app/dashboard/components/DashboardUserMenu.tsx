@@ -5,7 +5,7 @@ import { ChevronDown, LogOut } from "lucide-react"
 
 import { authClient } from "@/app/lib/client-auth"
 import type { DashboardRole } from "@/app/dashboard/components/DashboardNavigation"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import UserAvatar from "@/components/shared/UserAvatar"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,14 +21,6 @@ export type DashboardUser = {
   email?: string | null
   image?: string | null
   role: DashboardRole
-}
-
-function getInitials(name: string) {
-  const parts = name.trim().split(/\s+/)
-  const first = parts[0]?.[0] ?? ""
-  const second = parts[1]?.[0] ?? ""
-
-  return (first + second).toUpperCase() || "U"
 }
 
 export function DashboardUserMenu({
@@ -52,12 +44,7 @@ export function DashboardUserMenu({
   if (compact) {
     return (
       <div className="flex items-center gap-3 px-1">
-        <Avatar size="lg">
-          <AvatarImage src={user.image ?? undefined} alt={displayName} />
-          <AvatarFallback className="bg-[#142D4E] text-white">
-            {getInitials(displayName)}
-          </AvatarFallback>
-        </Avatar>
+        <UserAvatar name={displayName} image={user.image} size="lg" />
         <div className="min-w-0 flex-1">
           <p
             className={
@@ -98,12 +85,7 @@ export function DashboardUserMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] data-open:bg-muted">
-        <Avatar>
-          <AvatarImage src={user.image ?? undefined} alt={displayName} />
-          <AvatarFallback className="bg-[#142D4E] text-white">
-            {getInitials(displayName)}
-          </AvatarFallback>
-        </Avatar>
+        <UserAvatar name={displayName} image={user.image} size="sm" />
 
         <span className="hidden text-left sm:block">
           <span className="block max-w-32 truncate text-sm leading-tight font-semibold text-foreground">
@@ -123,12 +105,7 @@ export function DashboardUserMenu({
       <DropdownMenuContent align="end" className="w-60 p-2">
         <DropdownMenuGroup>
           <DropdownMenuLabel className="flex items-center gap-3 py-2">
-            <Avatar size="lg">
-              <AvatarImage src={user.image ?? undefined} alt={displayName} />
-              <AvatarFallback className="bg-[#142D4E] text-white">
-                {getInitials(displayName)}
-              </AvatarFallback>
-            </Avatar>
+            <UserAvatar name={displayName} image={user.image} size="lg" />
             <div className="min-w-0">
               <p className="truncate text-sm font-semibold text-foreground">
                 {displayName}

@@ -8,6 +8,7 @@ import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react"
 
 import logo from "@/app/images/logo.svg"
 import ThemeToggle from "@/components/shared/theme-toggle/page"
+import UserAvatar from "@/components/shared/UserAvatar"
 import { cn } from "@/lib/utils"
 import { signOut, useSession } from "@/app/lib/client-auth"
 
@@ -27,52 +28,6 @@ const navigationLinks = [
 
 const desktopActionClass =
   "inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-foreground transition-colors duration-200 hover:bg-muted hover:text-[#2563EB] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
-
-function getInitials(name: string) {
-  const parts = name.trim().split(/\s+/)
-  const first = parts[0]?.[0] ?? ""
-  const second = parts[1]?.[0] ?? ""
-
-  return (first + second).toUpperCase()
-}
-
-function UserAvatar({
-  user,
-  large = false,
-}: {
-  user: NavbarUser
-  large?: boolean
-}) {
-  const sizeClass = large ? "size-11 text-sm" : "size-9 text-xs"
-
-  if (user.image) {
-    return (
-      <Image
-        src={user.image}
-        alt={user.name}
-        width={large ? 44 : 36}
-        height={large ? 44 : 36}
-        unoptimized
-        className={cn(
-          "shrink-0 rounded-full object-cover ring-2 ring-[#2563EB]/20",
-          sizeClass
-        )}
-      />
-    )
-  }
-
-  return (
-    <span
-      aria-hidden="true"
-      className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-[#142D4E] font-semibold text-white ring-2 ring-[#2563EB]/20",
-        sizeClass
-      )}
-    >
-      {getInitials(user.name)}
-    </span>
-  )
-}
 
 function NavbarSkeleton() {
   return (
@@ -253,7 +208,7 @@ export default function Navbar() {
                 aria-controls="profile-menu"
                 className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB]"
               >
-                <UserAvatar user={user} />
+                <UserAvatar name={user.name} image={user.image} />
 
                 <ChevronDown
                   aria-hidden="true"
@@ -280,7 +235,7 @@ export default function Navbar() {
               >
                 {/* Dynamic User Information */}
                 <div className="flex items-center gap-3 rounded-xl p-3">
-                  <UserAvatar user={user} large />
+                  <UserAvatar name={user.name} image={user.image} size="lg" />
 
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-foreground">
@@ -383,7 +338,7 @@ export default function Navbar() {
             ) : isLoggedIn ? (
               <>
                 <div className="flex items-center gap-3 rounded-lg border border-border p-3">
-                  <UserAvatar user={user} />
+                  <UserAvatar name={user.name} image={user.image} />
 
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold">
