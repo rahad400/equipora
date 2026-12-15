@@ -561,7 +561,7 @@ const EquipmentPage = () => {
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "upload"
-                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#9A5200] dark:text-[#93C5FD]"
+                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -578,7 +578,7 @@ const EquipmentPage = () => {
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "url"
-                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#9A5200] dark:text-[#93C5FD]"
+                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -683,7 +683,7 @@ const EquipmentPage = () => {
 
           {/* New listings wait for admin approval before going live. */}
           <section className="flex gap-3 rounded-2xl border border-[#2563EB]/40 bg-[#2563EB]/10 p-5">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/20 text-[#9A5200] dark:text-[#93C5FD]">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/20 text-[#2563EB] dark:text-[#93C5FD]">
               <Clock3 aria-hidden="true" className="size-5" />
             </span>
             <div>

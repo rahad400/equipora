@@ -446,7 +446,7 @@ export default function MyEquipmentDetails({
 
       {approvalKey !== "approved" && (
         <div className="flex gap-3 rounded-2xl border border-[#2563EB]/40 bg-[#2563EB]/10 p-5">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/20 text-[#9A5200] dark:text-[#93C5FD]">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/20 text-[#2563EB] dark:text-[#93C5FD]">
             <Clock3 aria-hidden="true" className="size-5" />
           </span>
           <div>

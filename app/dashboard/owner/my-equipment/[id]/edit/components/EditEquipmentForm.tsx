@@ -875,7 +875,7 @@ export default function EditEquipmentForm({
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "upload"
-                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#9A5200] dark:text-[#93C5FD]"
+                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -889,7 +889,7 @@ export default function EditEquipmentForm({
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "url"
-                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#9A5200] dark:text-[#93C5FD]"
+                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
