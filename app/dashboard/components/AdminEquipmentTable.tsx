@@ -366,10 +366,11 @@ export default function AdminEquipmentTable() {
                               className="object-cover"
                               onError={() => {
                                 if (itemId) {
-                                  setBrokenImageIds((current) => [
-                                    ...current,
-                                    itemId,
-                                  ])
+                                  setBrokenImageIds((current) =>
+                                    current.includes(itemId)
+                                      ? current
+                                      : [...current, itemId]
+                                  )
                                 }
                               }}
                             />
@@ -504,7 +505,11 @@ export default function AdminEquipmentTable() {
                 className="object-cover"
                 onError={() => {
                   if (viewingId) {
-                    setBrokenImageIds((current) => [...current, viewingId])
+                    setBrokenImageIds((current) =>
+                    current.includes(viewingId)
+                      ? current
+                      : [...current, viewingId]
+                  )
                   }
                 }}
               />

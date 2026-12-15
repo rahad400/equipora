@@ -23,5 +23,12 @@ export function getSafeCallbackUrl(value: string | null | undefined) {
     return ""
   }
 
+  // Never send a signed-in user back to an auth page: /login with a
+  // /login callback would redirect to itself forever.
+  const callbackPath = callbackUrl.split(/[?#]/)[0]
+  if (callbackPath === "/login" || callbackPath === "/signup") {
+    return ""
+  }
+
   return callbackUrl
 }

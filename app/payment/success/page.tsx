@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { Suspense, useEffect, useState } from "react"
+import { Suspense, useEffect, useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { CircleCheck, Loader2, TriangleAlert } from "lucide-react"
 
@@ -19,10 +19,15 @@ function PaymentSuccessContent() {
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(Boolean(sessionId))
 
+  const verifiedSessionId = useRef<string | null>(null)
+
   useEffect(() => {
-    if (!sessionId) {
+    if (!sessionId || verifiedSessionId.current === sessionId) {
       return
     }
+    // Verify each Stripe session only once, even if this effect
+    // runs again, so the toast and API call never repeat in a loop.
+    verifiedSessionId.current = sessionId
 
     let isActive = true
 

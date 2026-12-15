@@ -1,3 +1,4 @@
+import { cache } from "react"
 import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
@@ -30,7 +31,9 @@ export function homeForRole(role: AppRole) {
 // When a session cookie exists but the first read fails or comes back
 // empty (cold database connection), retry a few times instead of
 // bouncing a signed-in user to /login and back in a loading loop.
-export async function getCurrentSession() {
+// cache() shares one session read per request, so the dashboard
+// layout, role layout and page do not each retry the database.
+export const getCurrentSession = cache(async () => {
   const requestHeaders = await headers()
   const cookieHeader = requestHeaders.get("cookie") || ""
   const hasSessionCookie = cookieHeader.includes("session_token")
@@ -55,7 +58,7 @@ export async function getCurrentSession() {
   }
 
   return null
-}
+})
 
 // Block a dashboard section unless the signed-in user has one of the allowed roles.
 export async function requireDashboardRole(allowedRoles: AppRole[]) {
