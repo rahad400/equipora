@@ -50,6 +50,17 @@ export const auth = betterAuth({
     minPasswordLength: 6,
   },
 
+  session: {
+    // Cache the session in a signed cookie for 5 minutes. Protected
+    // pages then read the session from the cookie instead of hitting
+    // MongoDB on every load, which stops the slow loading loop when
+    // the database connection is cold.
+    cookieCache: {
+      enabled: true,
+      maxAge: 5 * 60,
+    },
+  },
+
   hooks: {
     before: createAuthMiddleware(async (context) => {
       // Nobody can self-register as admin. Admins are created by another

@@ -36,13 +36,16 @@ export default async function EquipmentDetailsPage({
   const { id } = await params
   const requestedPath = `/equipment/${id}`
 
-  const session = await getCurrentSession()
+  // Load the session and the equipment at the same time so the page
+  // does not wait for one request to finish before starting the next.
+  const [session, equipment] = await Promise.all([
+    getCurrentSession(),
+    getEquipmentById(id),
+  ])
 
   if (!session) {
     redirect(`/login?callbackUrl=${encodeURIComponent(requestedPath)}`)
   }
-
-  const equipment = await getEquipmentById(id)
 
   if (!equipment) {
     notFound()
