@@ -27,14 +27,34 @@ export function homeForRole(role: AppRole) {
 
 // Read the current session. If the database is briefly unreachable, return
 // null (treated as signed out) instead of crashing the page render.
+// When a session cookie exists but the first read fails or comes back
+// empty (cold database connection), retry a few times instead of
+// bouncing a signed-in user to /login and back in a loading loop.
 export async function getCurrentSession() {
-  try {
-    return await auth.api.getSession({
-      headers: await headers(),
-    })
-  } catch {
-    return null
+  const requestHeaders = await headers()
+  const cookieHeader = requestHeaders.get("cookie") || ""
+  const hasSessionCookie = cookieHeader.includes("session_token")
+  const maxAttempts = hasSessionCookie ? 4 : 1
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const session = await auth.api.getSession({
+        headers: requestHeaders,
+      })
+
+      if (session || attempt === maxAttempts) {
+        return session
+      }
+    } catch {
+      if (attempt === maxAttempts) {
+        return null
+      }
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 800))
   }
+
+  return null
 }
 
 // Block a dashboard section unless the signed-in user has one of the allowed roles.
