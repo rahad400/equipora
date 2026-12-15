@@ -240,7 +240,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
 
   return (
     <main className="bg-background">
-      <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="w-full px-4 py-12 sm:px-6 sm:py-16 lg:px-10">
         {/* Header */}
         <header className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
