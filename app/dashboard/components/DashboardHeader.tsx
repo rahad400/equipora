@@ -13,13 +13,11 @@ import ThemeToggle from "@/components/shared/theme-toggle/page"
 import { Button } from "@/components/ui/button"
 
 type DashboardHeaderProps = {
-  title: string
   user: DashboardUser
   onOpenMobileSidebar: () => void
 }
 
 export default function DashboardHeader({
-  title,
   user,
   onOpenMobileSidebar,
 }: DashboardHeaderProps) {
@@ -80,13 +78,6 @@ export default function DashboardHeader({
         <Menu className="size-5" aria-hidden="true" />
       </Button>
 
-      <h1 className="hidden shrink-0 items-center gap-2.5 text-base font-semibold tracking-tight text-foreground xl:flex">
-        <span
-          aria-hidden="true"
-          className="h-5 w-1 rounded-full bg-[#2563EB]"
-        />
-        {title}
-      </h1>
 
       <form
         onSubmit={handleSearch}

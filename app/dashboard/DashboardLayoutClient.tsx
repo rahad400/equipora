@@ -6,10 +6,7 @@ import { toast } from "sonner"
 
 import DashboardHeader from "@/app/dashboard/components/DashboardHeader"
 import DashboardMobileSidebar from "@/app/dashboard/components/DashboardMobileSidebar"
-import {
-  getDashboardPageTitle,
-  type DashboardRole,
-} from "@/app/dashboard/components/DashboardNavigation"
+import type { DashboardRole } from "@/app/dashboard/components/DashboardNavigation"
 import DashboardSidebar from "@/app/dashboard/components/DashboardSidebar"
 import type { DashboardUser } from "@/app/dashboard/components/DashboardUserMenu"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -55,7 +52,6 @@ export default function DashboardLayoutClient({
 
       <div className="lg:pl-72">
         <DashboardHeader
-          title={getDashboardPageTitle(role, pathname)}
           user={user}
           onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
         />
