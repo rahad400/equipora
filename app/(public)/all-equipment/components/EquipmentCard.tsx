@@ -92,8 +92,8 @@ const EquipmentCard = memo(function EquipmentCard({
           </span>
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/70 pt-3">
-          <p className="shrink-0 text-lg font-bold text-foreground">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/70 pt-3">
+          <p className="shrink-0 text-base font-bold whitespace-nowrap text-foreground sm:text-lg">
             ${formatPrice(equipment.price)}
             <span className="ml-1 text-xs font-medium text-muted-foreground">
               /{rentalUnit}
@@ -105,7 +105,7 @@ const EquipmentCard = memo(function EquipmentCard({
               <>
                 <Link
                   href={`/equipment/${equipment._id}`}
-                  className="inline-flex h-9 items-center rounded-full bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
+                  className="inline-flex h-9 shrink-0 items-center rounded-full bg-[#2563EB] px-3.5 text-sm font-semibold whitespace-nowrap text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
                 >
                   View Details
                 </Link>
@@ -113,7 +113,7 @@ const EquipmentCard = memo(function EquipmentCard({
                   href={`/equipment/${equipment._id}`}
                   aria-label={`Save ${equipment.name} to favorites`}
                   title="View to save to favorites"
-                  className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-[#2563EB]/50 hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
+                  className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-[#2563EB]/50 hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
                 >
                   <Heart aria-hidden="true" className="size-4" />
                 </Link>
@@ -123,7 +123,7 @@ const EquipmentCard = memo(function EquipmentCard({
                 type="button"
                 disabled
                 variant="outline"
-                className="h-9 rounded-full"
+                className="h-9 shrink-0 rounded-full whitespace-nowrap"
               >
                 View Details
               </Button>
