@@ -37,7 +37,7 @@ type ProfileSessionUser = NonNullable<
 type SessionRefetch = ReturnType<typeof useSession>["refetch"]
 
 const fieldClassName =
-  "h-11 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground outline-none transition focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60"
+  "h-11 w-full rounded-xl border border-input bg-background px-3 text-sm text-foreground outline-none transition focus-visible:border-[#FF8A00] focus-visible:ring-2 focus-visible:ring-[#FF8A00]/25 disabled:cursor-not-allowed disabled:opacity-60"
 const allowedImageTypes = ["image/jpeg", "image/png", "image/webp"]
 const maxProfileImageSizeBytes = 2 * 1024 * 1024
 
@@ -246,6 +246,19 @@ function ProfileEditor({
       return
     }
 
+    const trimmedPhone = phone.trim()
+    const phoneDigits = trimmedPhone.replace(/\D/g, "")
+
+    if (
+      trimmedPhone &&
+      (!/^[+()\-\s\d]+$/.test(trimmedPhone) ||
+        phoneDigits.length < 7 ||
+        phoneDigits.length > 15)
+    ) {
+      toast.error("Please enter a valid phone number.")
+      return
+    }
+
     setIsSavingProfile(true)
 
     try {
@@ -258,7 +271,7 @@ function ProfileEditor({
       const { error } = await authClient.updateUser({
         name: trimmedName,
         image: updatedPhotoUrl,
-        phone: phone.trim(),
+        phone: trimmedPhone,
         address: address.trim(),
       })
 
@@ -339,6 +352,13 @@ function ProfileEditor({
     setConfirmPassword("")
   }
 
+  const hasUnsavedChanges =
+    name !== (user.name ?? "") ||
+    phone !== (user.phone ?? "") ||
+    address !== (user.address ?? "") ||
+    photoUrl !== (user.image ?? null) ||
+    selectedPhoto !== null
+
   const roleLabel =
     typeof user.role === "string"
       ? user.role.charAt(0).toUpperCase() + user.role.slice(1)
@@ -347,7 +367,7 @@ function ProfileEditor({
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.18em] text-primary uppercase">
+        <p className="text-xs font-semibold tracking-[0.18em] text-[#C26200] uppercase dark:text-[#FF8A00]">
           Account settings
         </p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
@@ -359,13 +379,13 @@ function ProfileEditor({
       </div>
 
       <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-        <div className="h-2 bg-gradient-to-r from-primary via-primary/70 to-primary/20" />
+        <div className="h-2 bg-gradient-to-r from-[#0B1F3A] via-[#142D4E] to-[#FF8A00]" />
         <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-7">
           <UserAvatar
             name={name || user.name || "User"}
             image={photoUrl}
             size="lg"
-            className="size-20 text-2xl ring-4 ring-primary/10 sm:size-24"
+            className="size-20 text-2xl ring-4 ring-[#FF8A00]/20 sm:size-24"
           />
 
           <div className="min-w-0 flex-1">
@@ -375,7 +395,7 @@ function ProfileEditor({
             <p className="mt-1 truncate text-sm text-muted-foreground">
               {user.email}
             </p>
-            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#142D4E]/10 px-3 py-1 text-xs font-semibold text-[#142D4E] dark:bg-white/10 dark:text-white">
               <ShieldCheck aria-hidden="true" className="size-3.5" />
               {roleLabel} account
             </div>
@@ -396,6 +416,7 @@ function ProfileEditor({
               variant="outline"
               onClick={() => fileInputRef.current?.click()}
               disabled={isSavingProfile}
+              className="h-10 rounded-xl px-4 hover:border-[#FF8A00]/60"
             >
               <Camera aria-hidden="true" />
               {photoUrl ? "Change photo" : "Upload photo"}
@@ -421,7 +442,7 @@ function ProfileEditor({
 
       <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <div className="mb-6 flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
             <UserRound aria-hidden="true" className="size-5" />
           </div>
           <div>
@@ -526,17 +547,27 @@ function ProfileEditor({
             </div>
           </div>
 
-          <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end">
+          <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-end">
+            {hasUnsavedChanges && (
+              <p className="text-xs font-medium text-[#C26200] sm:mr-auto dark:text-[#FF8A00]">
+                You have unsaved changes.
+              </p>
+            )}
             <Button
               type="button"
               variant="outline"
               onClick={handleCancelProfile}
-              disabled={isSavingProfile}
+              disabled={isSavingProfile || !hasUnsavedChanges}
+              className="h-11 rounded-xl px-5"
             >
               <RotateCcw aria-hidden="true" />
               Cancel
             </Button>
-            <Button type="submit" disabled={isSavingProfile}>
+            <Button
+              type="submit"
+              disabled={isSavingProfile || !hasUnsavedChanges}
+              className="h-11 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+            >
               {isSavingProfile ? (
                 <LoaderCircle aria-hidden="true" className="animate-spin" />
               ) : (
@@ -550,7 +581,7 @@ function ProfileEditor({
 
       <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
         <div className="mb-6 flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
             <KeyRound aria-hidden="true" className="size-5" />
           </div>
           <div>
@@ -607,11 +638,16 @@ function ProfileEditor({
               variant="outline"
               onClick={handleCancelPassword}
               disabled={isSavingPassword}
+              className="h-11 rounded-xl px-5"
             >
               <RotateCcw aria-hidden="true" />
               Cancel
             </Button>
-            <Button type="submit" disabled={isSavingPassword}>
+            <Button
+              type="submit"
+              disabled={isSavingPassword}
+              className="h-11 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+            >
               {isSavingPassword ? (
                 <LoaderCircle aria-hidden="true" className="animate-spin" />
               ) : (

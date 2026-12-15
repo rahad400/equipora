@@ -1,4 +1,5 @@
 import {
+  BarChart3,
   ClipboardList,
   Heart,
   HomeIcon,
@@ -21,7 +22,7 @@ export type DashboardNavItem = {
 export const dashboardNavigation: Record<DashboardRole, DashboardNavItem[]> = {
   customer: [
     { label: "Home", href: "/", icon: HomeIcon },
-    { label: "Overview", href: "/dashboard/customer", icon: LayoutDashboard },
+    { label: "Dashboard", href: "/dashboard/customer", icon: LayoutDashboard },
     {
       label: "My Rentals",
       href: "/dashboard/customer/rentals",
@@ -40,15 +41,19 @@ export const dashboardNavigation: Record<DashboardRole, DashboardNavItem[]> = {
   ],
   owner: [
     { label: "Home", href: "/", icon: HomeIcon },
-    { label: "Overview", href: "/dashboard/owner", icon: LayoutDashboard },
+    { label: "Dashboard", href: "/dashboard/owner", icon: LayoutDashboard },
     {
       label: "Add Equipment",
       href: "/dashboard/owner/equipment/new",
       icon: PlusCircle,
     },
-    { label: "My Equipment", href: "/dashboard/owner/my-equipment", icon: Wrench },
     {
-      label: "My Equipment Rentals",
+      label: "My Equipment",
+      href: "/dashboard/owner/my-equipment",
+      icon: Wrench,
+    },
+    {
+      label: "My Equipment Rental",
       href: "/dashboard/owner/rentals",
       icon: ClipboardList,
     },
@@ -56,7 +61,7 @@ export const dashboardNavigation: Record<DashboardRole, DashboardNavItem[]> = {
   ],
   admin: [
     { label: "Home", href: "/", icon: HomeIcon },
-    { label: "Overview", href: "/dashboard/admin", icon: LayoutDashboard },
+    { label: "Dashboard", href: "/dashboard/admin", icon: LayoutDashboard },
     { label: "All Users", href: "/dashboard/admin/users", icon: Users },
     {
       label: "All Equipment",
@@ -68,14 +73,45 @@ export const dashboardNavigation: Record<DashboardRole, DashboardNavItem[]> = {
       href: "/dashboard/admin/rentals",
       icon: ClipboardList,
     },
+    {
+      label: "Analytics",
+      href: "/dashboard/admin/analytics",
+      icon: BarChart3,
+    },
     { label: "My Profile", href: "/dashboard/admin/profile", icon: UserRound },
   ],
 }
 
-export function getDashboardPageTitle(role: DashboardRole, pathname: string) {
-  const currentPage = dashboardNavigation[role].find(
-    (item) => item.href === pathname
-  )
+// The dashboard home href ("/dashboard/admin") is a prefix of every other
+// page in that panel, so it should only count as active on its exact path.
+// Other items also stay active on their nested pages (for example an
+// equipment edit page keeps "All Equipment" highlighted).
+export function isDashboardNavItemActive(
+  role: DashboardRole,
+  itemHref: string,
+  pathname: string
+) {
+  if (itemHref === "/" || itemHref === `/dashboard/${role}`) {
+    return pathname === itemHref
+  }
 
-  return currentPage?.label ?? "Dashboard"
+  return pathname === itemHref || pathname.startsWith(`${itemHref}/`)
+}
+
+export function getDashboardPageTitle(role: DashboardRole, pathname: string) {
+  // Prefer the longest matching href so nested pages keep the title of
+  // their parent section.
+  let bestMatch: DashboardNavItem | undefined
+
+  for (const item of dashboardNavigation[role]) {
+    if (!isDashboardNavItemActive(role, item.href, pathname)) {
+      continue
+    }
+
+    if (!bestMatch || item.href.length > bestMatch.href.length) {
+      bestMatch = item
+    }
+  }
+
+  return bestMatch?.label ?? "Dashboard"
 }

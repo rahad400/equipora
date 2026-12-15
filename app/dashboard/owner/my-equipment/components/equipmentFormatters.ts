@@ -20,8 +20,8 @@ const statusStyles: Record<
   rented: {
     label: "Rented",
     badgeClass:
-      "border-blue-500/30 bg-blue-500/10 text-blue-700 dark:text-blue-300",
-    dotClass: "bg-blue-500",
+      "border-[#142D4E]/30 bg-[#142D4E]/10 text-[#142D4E] dark:border-white/30 dark:bg-white/10 dark:text-white",
+    dotClass: "bg-[#FF8A00]",
   },
   maintenance: {
     label: "Maintenance",

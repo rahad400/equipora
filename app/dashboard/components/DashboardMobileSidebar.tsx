@@ -3,11 +3,7 @@
 import DashboardSidebar from "@/app/dashboard/components/DashboardSidebar"
 import type { DashboardUser } from "@/app/dashboard/components/DashboardUserMenu"
 import type { DashboardRole } from "@/app/dashboard/components/DashboardNavigation"
-import {
-  Sheet,
-  SheetContent,
-  SheetTitle,
-} from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet"
 
 type DashboardMobileSidebarProps = {
   open: boolean
@@ -24,7 +20,10 @@ export default function DashboardMobileSidebar({
 }: DashboardMobileSidebarProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="left" className="w-72 max-w-[85vw] p-0 sm:max-w-sm">
+      <SheetContent
+        side="left"
+        className="w-72 max-w-[85vw] border-r-0 bg-[#0B1F3A] p-0 text-white sm:max-w-sm [&_[data-slot=sheet-close]]:text-white [&_[data-slot=sheet-close]]:hover:bg-white/10 [&_[data-slot=sheet-close]]:hover:text-white"
+      >
         <SheetTitle className="sr-only">Dashboard navigation</SheetTitle>
         <DashboardSidebar
           role={role}

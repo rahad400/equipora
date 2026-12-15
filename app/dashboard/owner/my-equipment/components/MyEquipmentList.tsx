@@ -7,6 +7,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   ChevronDown,
+  Clock3,
   Package,
   PackageSearch,
   RotateCcw,
@@ -34,10 +35,20 @@ const categories = [
 ]
 
 const availabilityOptions = [
-  { value: "all", label: "All Statuses" },
+  { value: "all", label: "All Availability" },
   { value: "available", label: "Available" },
   { value: "unavailable", label: "Unavailable" },
 ]
+
+// Approval is filtered on the client because the API has no status filter.
+const approvalOptions = [
+  { value: "all", label: "All Approval" },
+  { value: "approved", label: "Approved" },
+  { value: "pending", label: "Pending" },
+  { value: "rejected", label: "Rejected" },
+]
+
+type FilterUpdates = EquipmentFilters & { status?: string }
 
 const sortOptions: { value: SortOption; label: string }[] = [
   { value: "newest", label: "Newest First" },
@@ -47,7 +58,7 @@ const sortOptions: { value: SortOption; label: string }[] = [
 ]
 
 const inputClass =
-  "h-10 w-full rounded-xl border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+  "h-10 w-full rounded-xl border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#FF8A00] focus-visible:outline-2 focus-visible:outline-[#FF8A00]"
 
 const selectClass = cn(inputClass, "appearance-none pr-9 pl-3.5")
 
@@ -68,6 +79,12 @@ export default function MyEquipmentList() {
   const urlSearch = searchParams.get("search") ?? ""
   const category = searchParams.get("category") ?? "all"
   const availability = searchParams.get("availability") ?? "all"
+  const approvalParam = searchParams.get("status") ?? "all"
+  const approvalStatus = approvalOptions.some(
+    (option) => option.value === approvalParam
+  )
+    ? approvalParam
+    : "all"
   const sort = parseSortOption(searchParams.get("sort"))
 
   const [searchInput, setSearchInput] = useState(urlSearch)
@@ -90,7 +107,7 @@ export default function MyEquipmentList() {
   const ownerId = session?.user?.id
 
   // Build updated URL preserving unrelated query parameters
-  const buildFilterUrl = (updates: EquipmentFilters) => {
+  const buildFilterUrl = (updates: FilterUpdates) => {
     const params = new URLSearchParams(searchParams.toString())
 
     const nextSearch =
@@ -100,6 +117,8 @@ export default function MyEquipmentList() {
     const nextAvailability =
       updates.availability !== undefined ? updates.availability : availability
     const nextSort = updates.sort !== undefined ? updates.sort : sort
+    const nextStatus =
+      updates.status !== undefined ? updates.status : approvalStatus
 
     if (nextSearch.trim()) {
       params.set("search", nextSearch.trim())
@@ -123,6 +142,12 @@ export default function MyEquipmentList() {
       params.set("sort", nextSort)
     } else {
       params.delete("sort")
+    }
+
+    if (nextStatus && nextStatus !== "all") {
+      params.set("status", nextStatus)
+    } else {
+      params.delete("status")
     }
 
     const nextQuery = params.toString()
@@ -222,7 +247,7 @@ export default function MyEquipmentList() {
   }, [ownerId, isPending, urlSearch, category, availability, sort])
 
   // Update URL when a dropdown filter changes
-  const handleFilterChange = (updates: EquipmentFilters) => {
+  const handleFilterChange = (updates: FilterUpdates) => {
     const nextUrl = buildFilterUrl(updates)
 
     if (nextUrl) {
@@ -239,6 +264,7 @@ export default function MyEquipmentList() {
     params.delete("search")
     params.delete("category")
     params.delete("availability")
+    params.delete("status")
     params.delete("sort")
 
     const nextQuery = params.toString()
@@ -285,10 +311,14 @@ export default function MyEquipmentList() {
   // Calculate equipment statistics
   const stats = useMemo(() => {
     let available = 0
+    let pending = 0
 
     for (const item of equipment) {
       if (item.availability?.toLowerCase() === "available") {
         available += 1
+      }
+      if (item.status?.toLowerCase() === "pending") {
+        pending += 1
       }
     }
 
@@ -297,7 +327,7 @@ export default function MyEquipmentList() {
         label: "Total Equipment",
         value: equipment.length,
         icon: Package,
-        iconBoxClass: "bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]",
+        iconBoxClass: "bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white",
       },
       {
         label: "Available Equipment",
@@ -305,6 +335,12 @@ export default function MyEquipmentList() {
         icon: CheckCircle2,
         iconBoxClass:
           "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+      },
+      {
+        label: "Pending Approval",
+        value: pending,
+        icon: Clock3,
+        iconBoxClass: "bg-[#FF8A00]/10 text-[#C26200] dark:text-[#FF8A00]",
       },
     ]
   }, [equipment])
@@ -314,7 +350,15 @@ export default function MyEquipmentList() {
     searchInput.trim() !== "" ||
     category !== "all" ||
     availability !== "all" ||
+    approvalStatus !== "all" ||
     sort !== "newest"
+
+  const displayedEquipment =
+    approvalStatus === "all"
+      ? equipment
+      : equipment.filter(
+          (item) => (item.status?.toLowerCase() || "approved") === approvalStatus
+        )
 
   // Open delete confirmation dialog
   const handleDeleteClick = (item: EquipmentData) => {
@@ -352,8 +396,8 @@ export default function MyEquipmentList() {
   if (isPending || (isLoading && !hasLoadedOnce)) {
     return (
       <div className="space-y-6">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {Array.from({ length: 2 }).map((_, index) => (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {Array.from({ length: 3 }).map((_, index) => (
             <div
               key={index}
               className="rounded-2xl border border-border bg-card p-5 shadow-sm"
@@ -429,7 +473,7 @@ export default function MyEquipmentList() {
         <Button
           type="button"
           onClick={handleRetry}
-          className="mt-6 h-10 gap-2 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
+          className="mt-6 h-10 gap-2 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
         >
           <RotateCcw aria-hidden="true" className="size-4" />
           Try Again
@@ -447,14 +491,14 @@ export default function MyEquipmentList() {
     <div className="space-y-6">
       {/* Equipment Statistics */}
       <section aria-label="Equipment statistics">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {stats.map((stat) => {
             const Icon = stat.icon
 
             return (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/30 hover:shadow-md"
+                className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF8A00]/40 hover:shadow-md"
               >
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm font-medium text-muted-foreground">
@@ -502,7 +546,7 @@ export default function MyEquipmentList() {
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 xl:w-[540px]">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:w-[640px] xl:grid-cols-4">
             <div className="relative">
               <select
                 value={category}
@@ -549,6 +593,28 @@ export default function MyEquipmentList() {
 
             <div className="relative">
               <select
+                value={approvalStatus}
+                onChange={(event) =>
+                  handleFilterChange({ status: event.target.value })
+                }
+                aria-label="Filter by approval status"
+                className={selectClass}
+              >
+                {approvalOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+
+              <ChevronDown
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+              />
+            </div>
+
+            <div className="relative">
+              <select
                 value={sort}
                 onChange={(event) =>
                   handleFilterChange({ sort: event.target.value })
@@ -576,7 +642,7 @@ export default function MyEquipmentList() {
               variant="ghost"
               size="sm"
               onClick={clearFilters}
-              className="h-10 shrink-0 gap-1.5 rounded-xl px-3 text-muted-foreground hover:text-[#2563EB]"
+              className="h-10 shrink-0 gap-1.5 rounded-xl px-3 text-muted-foreground hover:text-[#C26200] dark:hover:text-[#FF8A00]"
             >
               <X aria-hidden="true" className="size-4" />
               Clear Filters
@@ -590,9 +656,9 @@ export default function MyEquipmentList() {
         <p>
           Showing{" "}
           <span className="font-semibold text-foreground">
-            {equipment.length}
+            {displayedEquipment.length}
           </span>{" "}
-          equipment {equipment.length === 1 ? "item" : "items"}
+          equipment {displayedEquipment.length === 1 ? "item" : "items"}
         </p>
       </div>
 
@@ -624,9 +690,9 @@ export default function MyEquipmentList() {
             </div>
           ))}
         </div>
-      ) : equipment.length > 0 ? (
+      ) : displayedEquipment.length > 0 ? (
         <div className="grid grid-cols-1 gap-4">
-          {equipment.map((item, index) => (
+          {displayedEquipment.map((item, index) => (
             <MyEquipmentCard
               key={item._id ?? `${item.name}-${index}`}
               equipment={item}
@@ -636,7 +702,7 @@ export default function MyEquipmentList() {
         </div>
       ) : (
         <div className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center">
-          <span className="flex size-14 items-center justify-center rounded-2xl bg-accent text-[#2563EB] dark:text-[#93C5FD]">
+          <span className="flex size-14 items-center justify-center rounded-2xl bg-[#FF8A00]/10 text-[#C26200] dark:text-[#FF8A00]">
             <PackageSearch aria-hidden="true" className="size-7" />
           </span>
 
@@ -652,7 +718,7 @@ export default function MyEquipmentList() {
           <Button
             type="button"
             onClick={clearFilters}
-            className="mt-5 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
+            className="mt-5 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
           >
             Clear Filters
           </Button>

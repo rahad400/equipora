@@ -88,7 +88,7 @@ export default function CustomerOverview({ userName }: { userName: string }) {
 
       <div>
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-foreground">
+          <h2 className="text-base font-semibold text-[#0B1F3A] dark:text-white">
             My Overview
           </h2>
           <Link
@@ -107,19 +107,19 @@ export default function CustomerOverview({ userName }: { userName: string }) {
             label="My Rentals"
             value={String(rentals.length)}
             icon={CalendarCheck}
-            tone="blue"
+            tone="navy"
           />
           <StatCard
             label="Favorites"
             value={String(favoritesCount)}
             icon={Heart}
-            tone="navy"
+            tone="blue"
           />
           <StatCard
             label="Total Spent (Paid)"
             value={formatMoney(totalSpent)}
             icon={Wallet}
-            tone="blue"
+            tone="orange"
           />
           <StatCard
             label="Completed"

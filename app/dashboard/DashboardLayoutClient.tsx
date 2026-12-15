@@ -30,7 +30,10 @@ export default function DashboardLayoutClient({
   const googleToastShown = useRef(false)
 
   useEffect(() => {
-    if (searchParams.get("googleLogin") !== "true" || googleToastShown.current) {
+    if (
+      searchParams.get("googleLogin") !== "true" ||
+      googleToastShown.current
+    ) {
       return
     }
 
@@ -45,7 +48,7 @@ export default function DashboardLayoutClient({
   }, [pathname, router, searchParams])
 
   return (
-    <div className="min-h-svh bg-muted/30 dark:bg-background">
+    <div className="min-h-svh bg-[#F6F8FC] dark:bg-background">
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-72 lg:block">
         <DashboardSidebar role={role} user={user} />
       </aside>

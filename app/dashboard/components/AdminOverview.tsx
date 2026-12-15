@@ -81,13 +81,13 @@ export default function AdminOverview({ userName }: { userName: string }) {
           label="Total Users"
           value={String(analytics.totalUsers)}
           icon={Users}
-          tone="blue"
+          tone="navy"
         />
         <StatCard
           label="Total Equipment"
           value={String(analytics.totalEquipment)}
           icon={Package}
-          tone="green"
+          tone="blue"
           subtext={`${analytics.pendingApprovals} pending approval${
             analytics.pendingApprovals === 1 ? "" : "s"
           }`}
@@ -106,7 +106,7 @@ export default function AdminOverview({ userName }: { userName: string }) {
           label="Total Revenue"
           value={formatMoney(analytics.totalRevenue)}
           icon={Wallet}
-          tone="blue"
+          tone="orange"
           sparklineValues={monthlyData.map((item) => item.revenue)}
         />
       </div>

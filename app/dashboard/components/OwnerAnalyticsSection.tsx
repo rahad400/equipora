@@ -88,7 +88,7 @@ export default function OwnerAnalyticsSection({
           label="My Equipment"
           value={String(analytics.totalEquipment)}
           icon={Package}
-          tone="blue"
+          tone="navy"
         />
         <StatCard
           label="Total Rentals"
@@ -107,7 +107,7 @@ export default function OwnerAnalyticsSection({
           label="Total Earnings"
           value={formatMoney(analytics.totalEarnings)}
           icon={Wallet}
-          tone="blue"
+          tone="orange"
           sparklineValues={monthlyData.map((item) => item.revenue)}
         />
       </div>

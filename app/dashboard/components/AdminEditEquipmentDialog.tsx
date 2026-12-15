@@ -16,7 +16,7 @@ type AdminEditEquipmentDialogProps = {
 }
 
 const inputClass =
-  "h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-primary"
+  "h-10 w-full rounded-lg border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/25"
 const labelClass = "text-sm font-medium text-foreground"
 
 // Small edit form so an admin can fix a listing (name, photo, price, ...)
@@ -97,7 +97,7 @@ export default function AdminEditEquipmentDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F3A]/50 p-4"
       role="dialog"
       aria-modal="true"
       aria-label={`Edit ${equipment.name}`}
@@ -105,7 +105,7 @@ export default function AdminEditEquipmentDialog({
       <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-border bg-card p-6 shadow-lg">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-foreground">
+            <h2 className="text-lg font-semibold text-[#0B1F3A] dark:text-white">
               Edit Equipment
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
@@ -221,7 +221,7 @@ export default function AdminEditEquipmentDialog({
               value={description}
               onChange={(event) => setDescription(event.target.value)}
               rows={3}
-              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary"
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/25"
             />
           </div>
         </div>
@@ -240,7 +240,7 @@ export default function AdminEditEquipmentDialog({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="h-10 gap-2 rounded-lg px-4"
+            className="h-10 gap-2 rounded-lg bg-[#FF8A00] px-4 font-semibold text-[#0B1F3A] hover:bg-[#E67C00]"
           >
             {isSaving && (
               <Loader2 aria-hidden="true" className="size-4 animate-spin" />

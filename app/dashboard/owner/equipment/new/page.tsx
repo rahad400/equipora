@@ -1,12 +1,14 @@
 "use client"
 
 import Image from "next/image"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import {
   ArrowLeft,
   ClipboardList,
+  Clock3,
   Image as ImageIcon,
   ImagePlus,
   Info,
@@ -26,13 +28,13 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const inputClass =
-  "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+  "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#FF8A00] focus-visible:outline-2 focus-visible:outline-[#FF8A00]"
 const textareaClass =
-  "min-h-28 w-full resize-none rounded-xl border border-input bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
+  "min-h-28 w-full resize-none rounded-xl border border-input bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#FF8A00] focus-visible:outline-2 focus-visible:outline-[#FF8A00]"
 const labelClass = "mb-2 block text-sm font-medium text-foreground"
 const cardClass = "rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
 const sectionIconClass =
-  "flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB]"
+  "flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white"
 
 const EquipmentPage = () => {
   const router = useRouter()
@@ -44,6 +46,7 @@ const EquipmentPage = () => {
   const [imageUrl, setImageUrl] = useState("")
   const [previewImage, setPreviewImage] = useState("")
   const previewUrlRef = useRef<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const [formData, setFormData] = useState({
     name: "",
@@ -108,8 +111,10 @@ const EquipmentPage = () => {
       return
     }
 
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please select a valid image.")
+    const allowedImageTypes = ["image/jpeg", "image/png", "image/webp"]
+
+    if (!allowedImageTypes.includes(file.type)) {
+      toast.error("Please select a JPG, PNG, or WEBP image.")
       e.target.value = ""
       return
     }
@@ -127,6 +132,7 @@ const EquipmentPage = () => {
     setPreviewImage(previewUrl)
     setImageFile(file)
     setImageUrl("")
+    e.target.value = ""
   }
 
   // Handle image URL
@@ -151,6 +157,8 @@ const EquipmentPage = () => {
   ) => {
     e.preventDefault()
 
+    if (loading) return
+
     if (!formData.name.trim()) {
       toast.error("Equipment name is required.")
       return
@@ -168,6 +176,11 @@ const EquipmentPage = () => {
 
     if (!formData.location.trim()) {
       toast.error("Location is required.")
+      return
+    }
+
+    if (!formData.quantity || Number(formData.quantity) < 1) {
+      toast.error("Quantity must be at least 1.")
       return
     }
 
@@ -211,7 +224,7 @@ const EquipmentPage = () => {
 
       toast.success("Equipment added! It will appear after admin approval.")
 
-      router.push("/dashboard/owner")
+      router.push("/dashboard/owner/my-equipment")
       router.refresh()
     } catch (error) {
       const message =
@@ -231,20 +244,20 @@ const EquipmentPage = () => {
         type="button"
         variant="ghost"
         size="sm"
-        onClick={() => router.back()}
-        className="-ml-2 gap-2 text-muted-foreground hover:text-[#2563EB]"
+        onClick={() => router.push("/dashboard/owner/my-equipment")}
+        className="-ml-2 gap-2 text-muted-foreground hover:text-[#C26200] dark:hover:text-[#FF8A00]"
       >
         <ArrowLeft aria-hidden="true" className="size-4" />
         Back
       </Button>
 
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm">
-        <span
-          onClick={() => router.push("/dashboard")}
-          className="cursor-pointer text-muted-foreground transition-colors hover:text-[#2563EB]"
+        <Link
+          href="/dashboard"
+          className="text-muted-foreground transition-colors hover:text-[#C26200] dark:hover:text-[#FF8A00]"
         >
           Dashboard
-        </span>
+        </Link>
         <span className="text-muted-foreground/60">/</span>
         <span className="text-muted-foreground">Equipment</span>
         <span className="text-muted-foreground/60">/</span>
@@ -521,7 +534,7 @@ const EquipmentPage = () => {
           </section>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-6 lg:sticky lg:top-6 lg:self-start">
           {/* Equipment Image */}
           <section className={cardClass}>
             <div className="mb-5 flex items-center gap-3">
@@ -548,7 +561,7 @@ const EquipmentPage = () => {
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "upload"
-                    ? "border-[#2563EB] bg-accent text-[#2563EB]"
+                    ? "border-[#FF8A00] bg-[#FF8A00]/10 text-[#9A5200] dark:text-[#FF8A00]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -565,7 +578,7 @@ const EquipmentPage = () => {
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "url"
-                    ? "border-[#2563EB] bg-accent text-[#2563EB]"
+                    ? "border-[#FF8A00] bg-[#FF8A00]/10 text-[#9A5200] dark:text-[#FF8A00]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -575,8 +588,8 @@ const EquipmentPage = () => {
             </div>
 
             {imageType === "upload" && (
-              <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/30 p-6 text-center transition-colors hover:border-[#2563EB]/50 hover:bg-accent">
-                <span className="flex size-12 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB]">
+              <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/30 p-6 text-center transition-colors hover:border-[#FF8A00]/60 hover:bg-accent">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
                   <ImagePlus aria-hidden="true" className="size-6" />
                 </span>
 
@@ -589,6 +602,7 @@ const EquipmentPage = () => {
                 </span>
 
                 <input
+                  ref={fileInputRef}
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
                   onChange={handleImageUpload}
@@ -620,14 +634,25 @@ const EquipmentPage = () => {
                     Image Preview
                   </p>
 
-                  <button
-                    type="button"
-                    onClick={handleRemoveImage}
-                    className="inline-flex items-center gap-1 text-sm font-medium text-destructive transition-colors hover:text-destructive/80"
-                  >
-                    <X aria-hidden="true" className="size-4" />
-                    Remove
-                  </button>
+                  <span className="flex items-center gap-3">
+                    {imageType === "upload" && (
+                      <button
+                        type="button"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="text-sm font-medium text-[#C26200] transition-colors hover:text-[#9A5200] dark:text-[#FF8A00] dark:hover:text-[#FFB04D]"
+                      >
+                        Replace
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleRemoveImage}
+                      className="inline-flex items-center gap-1 text-sm font-medium text-destructive transition-colors hover:text-destructive/80"
+                    >
+                      <X aria-hidden="true" className="size-4" />
+                      Remove
+                    </button>
+                  </span>
                 </div>
 
                 <div className="relative h-56 w-full overflow-hidden rounded-xl border border-border bg-muted/30">
@@ -646,8 +671,30 @@ const EquipmentPage = () => {
                     }}
                   />
                 </div>
+
+                {imageFile && (
+                  <p className="mt-2 truncate text-xs text-muted-foreground">
+                    {imageFile.name}
+                  </p>
+                )}
               </div>
             )}
+          </section>
+
+          {/* New listings wait for admin approval before going live. */}
+          <section className="flex gap-3 rounded-2xl border border-[#FF8A00]/40 bg-[#FF8A00]/10 p-5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8A00]/20 text-[#9A5200] dark:text-[#FF8A00]">
+              <Clock3 aria-hidden="true" className="size-5" />
+            </span>
+            <div>
+              <h2 className="text-sm font-semibold text-foreground">
+                Pending approval
+              </h2>
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                New equipment starts as pending. It becomes visible to
+                customers after an admin approves it.
+              </p>
+            </div>
           </section>
         </div>
 
@@ -655,7 +702,7 @@ const EquipmentPage = () => {
           <Button
             type="button"
             variant="outline"
-            onClick={() => router.back()}
+            onClick={() => router.push("/dashboard/owner/my-equipment")}
             disabled={loading}
             className="h-11 rounded-xl px-6"
           >
@@ -665,7 +712,7 @@ const EquipmentPage = () => {
           <Button
             type="submit"
             disabled={loading}
-            className="h-11 rounded-xl bg-[#2563EB] px-6 font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+            className="h-11 rounded-xl bg-[#FF8A00] px-6 font-semibold text-[#0B1F3A] transition-colors hover:bg-[#E67A00]"
           >
             {loading && (
               <Loader2 aria-hidden="true" className="size-4 animate-spin" />

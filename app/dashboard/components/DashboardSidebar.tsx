@@ -12,6 +12,7 @@ import {
 } from "@/app/dashboard/components/DashboardUserMenu"
 import {
   dashboardNavigation,
+  isDashboardNavItemActive,
   type DashboardRole,
 } from "@/app/dashboard/components/DashboardNavigation"
 import { cn } from "@/lib/utils"
@@ -55,14 +56,24 @@ export default function DashboardSidebar({
   const PanelIcon = panel.icon
 
   return (
-    <div className="flex h-full flex-col border-r border-border bg-card">
+    <div className="flex h-full flex-col border-r border-white/10 bg-gradient-to-b from-[#0B1F3A] to-[#142D4E] text-white">
       <div className="shrink-0 px-5 pt-6 pb-5">
-        <Image
-          src={logo}
-          alt="Equipora"
-          className="h-auto w-[140px] object-contain dark:rounded-md dark:bg-white dark:px-2 dark:py-1"
-        />
-        <p className="mt-2 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
+        {/* The logo artwork has dark text, so it sits on a white card to
+            stay readable on the navy sidebar in both themes. */}
+        <Link
+          href="/"
+          onClick={onNavigate}
+          aria-label="Equipora home"
+          className="inline-flex rounded-2xl bg-white px-3 py-2 shadow-sm"
+        >
+          <Image
+            src={logo}
+            alt="Equipora"
+            className="h-auto w-[132px] object-contain"
+          />
+        </Link>
+        <p className="mt-3 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-white/60 uppercase">
+          <span aria-hidden="true" className="h-px w-5 bg-[#FF8A00]" />
           Equipment Rental
         </p>
       </div>
@@ -71,9 +82,12 @@ export default function DashboardSidebar({
         aria-label="Dashboard navigation"
         className="flex-1 overflow-y-auto px-4 py-2"
       >
+        <p className="px-4 pb-2 text-[11px] font-semibold tracking-[0.14em] text-white/40 uppercase">
+          Menu
+        </p>
         <ul className="flex flex-col gap-1.5">
           {navigationItems.map((item) => {
-            const isActive = pathname === item.href
+            const isActive = isDashboardNavItemActive(role, item.href, pathname)
             const Icon = item.icon
 
             return (
@@ -85,8 +99,8 @@ export default function DashboardSidebar({
                   className={cn(
                     "flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-200",
                     isActive
-                      ? "bg-[#2563EB] font-semibold text-white shadow-sm"
-                      : "text-muted-foreground hover:bg-muted hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
+                      ? "bg-[#FF8A00] font-semibold text-[#0B1F3A] shadow-sm"
+                      : "text-white/70 hover:bg-white/10 hover:text-white"
                   )}
                 >
                   <Icon aria-hidden="true" className="size-5 shrink-0" />
@@ -99,20 +113,19 @@ export default function DashboardSidebar({
       </nav>
 
       <div className="shrink-0 space-y-4 px-4 pb-5">
-        <div className="rounded-3xl border border-border bg-muted/50 p-4 text-center">
-          <PanelIcon
-            aria-hidden="true"
-            className="mx-auto size-6 text-[#2563EB] dark:text-[#93C5FD]"
-          />
-          <p className="mt-2 text-sm font-semibold text-foreground">
-            {panel.title}
-          </p>
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+        <div className="rounded-3xl border border-white/10 bg-white/5 p-4 text-center">
+          <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-[#FF8A00]/15">
+            <PanelIcon aria-hidden="true" className="size-6 text-[#FF8A00]" />
+          </span>
+          <p className="mt-2 text-sm font-semibold text-white">{panel.title}</p>
+          <p className="mt-1 text-xs leading-relaxed text-white/60">
             {panel.description}
           </p>
         </div>
 
-        <DashboardUserMenu user={user} compact />
+        <div className="rounded-3xl border border-white/10 bg-white/5 px-3 py-3">
+          <DashboardUserMenu user={user} compact onDark />
+        </div>
       </div>
     </div>
   )

@@ -10,6 +10,8 @@ import {
   ArrowLeft,
   BadgeCheck,
   Calendar,
+  Clock3,
+  ScrollText,
   Cpu,
   FileText,
   ImageOff,
@@ -43,6 +45,7 @@ import {
 } from "../../components/equipmentFormatters"
 import {
   getRentalType,
+  getRentalTypeLabel,
   getRentalUnitLabel,
 } from "@/app/lib/rental-pricing"
 
@@ -165,7 +168,7 @@ export default function MyEquipmentDetails({
       href="/dashboard/owner/my-equipment"
       className={cn(
         buttonVariants({ variant: "ghost", size: "sm" }),
-        "-ml-2 w-fit gap-2 rounded-xl text-muted-foreground hover:text-[#2563EB]"
+        "-ml-2 w-fit gap-2 rounded-xl text-muted-foreground hover:text-[#C26200] dark:hover:text-[#FF8A00]"
       )}
     >
       <ArrowLeft aria-hidden="true" className="size-4" />
@@ -220,7 +223,7 @@ export default function MyEquipmentDetails({
             href="/login"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-6 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
+              "mt-6 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
             )}
           >
             Go to Login
@@ -252,7 +255,7 @@ export default function MyEquipmentDetails({
             <Button
               type="button"
               onClick={handleRetry}
-              className="h-10 gap-2 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
+              className="h-10 gap-2 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
             >
               <RotateCcw aria-hidden="true" className="size-4" />
               Try Again
@@ -279,7 +282,7 @@ export default function MyEquipmentDetails({
       <div className="mx-auto w-full max-w-4xl space-y-6">
         {backButton}
         <div className="flex min-h-[340px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center shadow-sm">
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]">
+          <span className="flex size-16 items-center justify-center rounded-2xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
             <PackageSearch aria-hidden="true" className="size-8" />
           </span>
 
@@ -296,7 +299,7 @@ export default function MyEquipmentDetails({
             href="/dashboard/owner/my-equipment"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-6 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
+              "mt-6 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
             )}
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
@@ -311,6 +314,8 @@ export default function MyEquipmentDetails({
   const statusInfo = getStatusInfo(equipment.availability)
   const approvalInfo = getApprovalStatusInfo(equipment.status)
   const rentalUnit = getRentalUnitLabel(getRentalType(equipment.rentalType))
+  const rentalTypeLabel = getRentalTypeLabel(getRentalType(equipment.rentalType))
+  const approvalKey = equipment.status?.toLowerCase() || "approved"
 
   const specificationItems = [
     {
@@ -439,6 +444,26 @@ export default function MyEquipmentDetails({
         </div>
       </header>
 
+      {approvalKey !== "approved" && (
+        <div className="flex gap-3 rounded-2xl border border-[#FF8A00]/40 bg-[#FF8A00]/10 p-5">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8A00]/20 text-[#9A5200] dark:text-[#FF8A00]">
+            <Clock3 aria-hidden="true" className="size-5" />
+          </span>
+          <div>
+            <h2 className="text-sm font-semibold text-foreground">
+              {approvalKey === "pending"
+                ? "Waiting for admin approval"
+                : "This listing was rejected"}
+            </h2>
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
+              {approvalKey === "pending"
+                ? "Customers cannot see or rent this equipment until an admin approves it."
+                : "Customers cannot see or rent this equipment. Edit the details and contact support if you think this was a mistake."}
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Main Content */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left Column: Image + Description */}
@@ -468,7 +493,7 @@ export default function MyEquipmentDetails({
 
           <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]">
+              <span className="flex size-9 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
                 <FileText aria-hidden="true" className="size-4" />
               </span>
               <h2 className="text-lg font-semibold text-foreground">
@@ -484,6 +509,25 @@ export default function MyEquipmentDetails({
                 : "No description has been provided for this equipment."}
             </p>
           </section>
+
+          {equipment.rentalTerms?.trim() && (
+            <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+              <div className="flex items-center gap-2.5">
+                <span className="flex size-9 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
+                  <ScrollText aria-hidden="true" className="size-4" />
+                </span>
+                <h2 className="text-lg font-semibold text-foreground">
+                  Rental Terms
+                </h2>
+              </div>
+
+              <Separator className="my-4" />
+
+              <p className="text-sm leading-relaxed whitespace-pre-line text-muted-foreground sm:text-base">
+                {equipment.rentalTerms}
+              </p>
+            </section>
+          )}
         </div>
 
         {/* Right Column: Pricing + Specifications */}
@@ -492,9 +536,9 @@ export default function MyEquipmentDetails({
             <div className="flex items-baseline justify-between gap-3">
               <div>
                 <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-                  Daily Rental Price
+                  {rentalTypeLabel} Rental Price
                 </p>
-                <p className="mt-1 text-3xl font-bold tracking-tight text-[#2563EB] dark:text-[#60A5FA]">
+                <p className="mt-1 text-3xl font-bold tracking-tight text-[#C26200] dark:text-[#FF8A00]">
                   ${formatPrice(equipment.price)}
                   <span className="ml-1.5 text-sm font-medium text-muted-foreground">
                     / {rentalUnit}

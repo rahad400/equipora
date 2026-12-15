@@ -88,7 +88,7 @@ export default function CustomerRentalsTable() {
             href="/all-equipment"
             className={cn(
               buttonVariants(),
-              "h-10 rounded-xl bg-[#2563EB] px-4 font-semibold text-white hover:bg-[#1D4ED8]"
+              "h-10 rounded-xl bg-[#FF8A00] px-4 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
             )}
           >
             Browse Equipment
@@ -141,7 +141,7 @@ export default function CustomerRentalsTable() {
                     size="sm"
                     onClick={() => handlePayNow(booking._id)}
                     disabled={payingId === booking._id}
-                    className="h-9 rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
+                    className="h-9 rounded-lg bg-[#FF8A00] px-3 text-xs font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
                   >
                     {payingId === booking._id && (
                       <Loader2

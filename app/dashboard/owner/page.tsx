@@ -22,7 +22,7 @@ export default async function OwnerDashboardPage() {
           href="/dashboard/owner/equipment/new"
           className={cn(
             buttonVariants(),
-            "h-10 gap-2 rounded-full bg-[#2563EB] px-4 font-semibold text-white hover:bg-[#1D4ED8]"
+            "h-10 gap-2 rounded-full bg-[#FF8A00] px-4 font-semibold text-[#0B1F3A] hover:bg-[#FF9A26]"
           )}
         >
           <Plus aria-hidden="true" className="size-4" />
