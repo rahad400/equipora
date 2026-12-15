@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import EditEquipmentForm from "./components/EditEquipmentForm"
 
 export const metadata: Metadata = {
-  title: "Edit Equipment | Equipora",
+  title: "Edit Equipment",
   description: "Update your equipment details, pricing, and availability.",
 }
 

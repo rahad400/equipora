@@ -20,11 +20,10 @@ type Feature = {
   icon: LucideIcon;
 };
 
-// Placeholder figures — replace these values with real data when it is available.
 const stats = [
-  { value: "500+", label: "Equipment Listings" },
-  { value: "300+", label: "Happy Customers" },
-  { value: "50+", label: "Equipment Owners" },
+  { value: "9", label: "Equipment Categories" },
+  { value: "64", label: "Districts Covered" },
+  { value: "3", label: "Rental Types" },
 ];
 
 const features: Feature[] = [
@@ -223,10 +222,6 @@ export default function AboutSection() {
             </div>
           ))}
         </div>
-
-        <p className="mt-6 text-center text-xs text-muted-foreground/70">
-          Placeholder figures — update with real data.
-        </p>
       </div>
     </section>
   );

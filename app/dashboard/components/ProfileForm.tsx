@@ -143,6 +143,8 @@ function ProfileEditor({
   const photoPreviewUrlRef = useRef<string | null>(null)
 
   const [name, setName] = useState(user.name ?? "")
+  const [phone, setPhone] = useState(user.phone ?? "")
+  const [address, setAddress] = useState(user.address ?? "")
   const [photoUrl, setPhotoUrl] = useState<string | null>(user.image ?? null)
   const [selectedPhoto, setSelectedPhoto] = useState<File | null>(null)
   const [isSavingProfile, setIsSavingProfile] = useState(false)
@@ -228,6 +230,8 @@ function ProfileEditor({
     clearPhotoPreview()
     setSelectedPhoto(null)
     setName(user?.name ?? "")
+    setPhone(user?.phone ?? "")
+    setAddress(user?.address ?? "")
     setPhotoUrl(user?.image ?? null)
 
     if (fileInputRef.current) {
@@ -261,6 +265,8 @@ function ProfileEditor({
       const { error } = await authClient.updateUser({
         name: trimmedName,
         image: updatedPhotoUrl,
+        phone: phone.trim(),
+        address: address.trim(),
       })
 
       if (error) {
@@ -433,7 +439,7 @@ function ProfileEditor({
               Personal information
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Update your name and review your account details.
+              Update your name, phone, address, and review your account details.
             </p>
           </div>
         </div>
@@ -488,6 +494,44 @@ function ProfileEditor({
                 value={roleLabel}
                 readOnly
                 className={`${fieldClassName} bg-muted/50 text-muted-foreground`}
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label
+                htmlFor="profile-phone"
+                className="text-sm font-medium text-foreground"
+              >
+                Phone number
+              </label>
+              <input
+                id="profile-phone"
+                type="tel"
+                value={phone}
+                onChange={(event) => setPhone(event.target.value)}
+                autoComplete="tel"
+                placeholder="Your phone number"
+                className={fieldClassName}
+                disabled={isSavingProfile}
+              />
+            </div>
+
+            <div className="space-y-2 md:col-span-2">
+              <label
+                htmlFor="profile-address"
+                className="text-sm font-medium text-foreground"
+              >
+                Address
+              </label>
+              <input
+                id="profile-address"
+                type="text"
+                value={address}
+                onChange={(event) => setAddress(event.target.value)}
+                autoComplete="street-address"
+                placeholder="Your address"
+                className={fieldClassName}
+                disabled={isSavingProfile}
               />
             </div>
           </div>

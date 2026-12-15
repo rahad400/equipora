@@ -24,7 +24,7 @@ import {
 } from "lucide-react"
 
 import type { EquipmentData } from "@/app/Types/equipment"
-import { getMyEquipmentById } from "@/app/lib/actions/actions"
+import { deleteEquipment, getMyEquipmentById } from "@/app/lib/actions/actions"
 import { useSession } from "@/app/lib/client-auth"
 import { Badge } from "@/components/ui/badge"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -38,17 +38,20 @@ import {
   formatCondition,
   formatCreatedDate,
   formatPrice,
+  getApprovalStatusInfo,
   getStatusInfo,
 } from "../../components/equipmentFormatters"
+import {
+  getRentalType,
+  getRentalUnitLabel,
+} from "@/app/lib/rental-pricing"
 
 type MyEquipmentDetailsProps = {
   equipmentId: string
-  onDelete: (id: string) => Promise<void>
 }
 
 export default function MyEquipmentDetails({
   equipmentId,
-  onDelete,
 }: MyEquipmentDetailsProps) {
   const router = useRouter()
   const { data: session, isPending } = useSession()
@@ -142,7 +145,7 @@ export default function MyEquipmentDetails({
     try {
       setIsDeleting(true)
 
-      await onDelete(equipment._id)
+      await deleteEquipment(equipment._id)
 
       toast.success("Equipment deleted successfully")
       setIsDeleteOpen(false)
@@ -306,6 +309,8 @@ export default function MyEquipmentDetails({
 
   const showImage = Boolean(equipment.image) && !imageFailed
   const statusInfo = getStatusInfo(equipment.availability)
+  const approvalInfo = getApprovalStatusInfo(equipment.status)
+  const rentalUnit = getRentalUnitLabel(getRentalType(equipment.rentalType))
 
   const specificationItems = [
     {
@@ -373,6 +378,18 @@ export default function MyEquipmentDetails({
                 className={cn("size-1.5 rounded-full", statusInfo.dotClass)}
               />
               {statusInfo.label}
+            </span>
+
+            <span
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold",
+                approvalInfo.badgeClass
+              )}
+            >
+              <span
+                className={cn("size-1.5 rounded-full", approvalInfo.dotClass)}
+              />
+              {approvalInfo.label}
             </span>
           </div>
 
@@ -480,7 +497,7 @@ export default function MyEquipmentDetails({
                 <p className="mt-1 text-3xl font-bold tracking-tight text-[#2563EB] dark:text-[#60A5FA]">
                   ${formatPrice(equipment.price)}
                   <span className="ml-1.5 text-sm font-medium text-muted-foreground">
-                    / day
+                    / {rentalUnit}
                   </span>
                 </p>
               </div>

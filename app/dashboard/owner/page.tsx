@@ -4,9 +4,10 @@ import { Plus } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import MyEquipmentList from "./my-equipment/components/MyEquipmentList"
+import OwnerAnalyticsSection from "@/app/dashboard/components/OwnerAnalyticsSection"
 
 export const metadata = {
-  title: "Owner Dashboard | Equipora",
+  title: "Owner Dashboard",
   description: "Manage your equipment listings and rentals on Equipora.",
 }
 
@@ -35,6 +36,8 @@ export default function OwnerDashboardPage() {
           Add Equipment
         </Link>
       </div>
+
+      <OwnerAnalyticsSection />
 
       <MyEquipmentList />
     </div>

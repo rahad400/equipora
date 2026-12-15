@@ -6,10 +6,11 @@ import {
   Mail,
   MapPin,
   MessageSquareText,
-  Phone,
   Send,
   type LucideIcon,
 } from "lucide-react";
+
+import { toast } from "sonner";
 
 import { cn } from "@/lib/utils";
 
@@ -20,12 +21,10 @@ type FormValues = {
   message: string;
 };
 
-type SubmitStatus = "idle" | "loading" | "success" | "error" | "unconfigured";
+type SubmitStatus = "idle" | "success" | "error";
 
-// Placeholder contact details — replace with real business information when available.
 const contactDetails: { icon: LucideIcon; label: string; value: string }[] = [
   { icon: Mail, label: "Email", value: "support@equipora.com" },
-  { icon: Phone, label: "Phone", value: "+880 1234-567890" },
   { icon: MapPin, label: "Location", value: "Bangladesh" },
   {
     icon: Clock,
@@ -33,9 +32,6 @@ const contactDetails: { icon: LucideIcon; label: string; value: string }[] = [
     value: "Saturday – Thursday, 9:00 AM – 6:00 PM",
   },
 ];
-
-// Add a real API endpoint here when a contact backend is available.
-const CONTACT_ENDPOINT = "";
 
 const emptyForm: FormValues = {
   name: "",
@@ -117,7 +113,7 @@ export default function ContactSection() {
     return Object.values(nextErrors).every((error) => error === "");
   }
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     if (!validate()) {
@@ -125,31 +121,15 @@ export default function ContactSection() {
       return;
     }
 
-    // No backend is connected yet, so nothing is sent. This keeps the form
-    // ready for a real endpoint without pretending a message was delivered.
-    if (!CONTACT_ENDPOINT) {
-      setStatus("unconfigured");
-      return;
-    }
+    // Open the visitor's email app with the message ready to send.
+    const subject = encodeURIComponent(form.subject.trim());
+    const body = encodeURIComponent(
+      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`,
+    );
 
-    setStatus("loading");
-
-    try {
-      const response = await fetch(CONTACT_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      if (!response.ok) {
-        throw new Error("Message could not be sent.");
-      }
-
-      setForm(emptyForm);
-      setStatus("success");
-    } catch {
-      setStatus("error");
-    }
+    window.location.assign(`mailto:support@equipora.com?subject=${subject}&body=${body}`);
+    setStatus("success");
+    toast.success("Opening your email app to send the message.");
   }
 
   const inputClass =
@@ -364,22 +344,13 @@ export default function ContactSection() {
 
                 <button
                   type="submit"
-                  disabled={status === "loading"}
+                  
                   className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transform-none motion-reduce:transition-none"
                 >
                   <Send aria-hidden="true" className="size-4" />
-                  {status === "loading" ? "Sending..." : "Send Message"}
+                  Send Message
                 </button>
 
-                {status === "unconfigured" && (
-                  <p
-                    role="status"
-                    className="rounded-lg border border-[#2563EB]/20 bg-accent px-3 py-2 text-xs leading-relaxed text-[#2563EB] dark:text-[#93C5FD]"
-                  >
-                    This form is ready for a backend. No message was sent
-                    because no contact service is connected yet.
-                  </p>
-                )}
                 {status === "error" && (
                   <p
                     role="alert"
@@ -393,7 +364,7 @@ export default function ContactSection() {
                     role="status"
                     className="rounded-lg border border-[#2563EB]/20 bg-accent px-3 py-2 text-xs text-[#2563EB] dark:text-[#93C5FD]"
                   >
-                    Thanks! Your message has been sent.
+                    Your email app should open with the message ready to send.
                   </p>
                 )}
               </form>

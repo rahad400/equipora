@@ -21,6 +21,7 @@ import { createEquipment } from "@/app/lib/actions/actions"
 import { isImageUploadAvailable, uploadImageToImgbb } from "@/app/lib/actions/image-upload"
 import { isValidImageUrl } from "@/app/lib/actions/image"
 import type { EquipmentData } from "@/app/Types/equipment"
+import { equipmentCategories } from "@/app/lib/categories"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -55,6 +56,8 @@ const EquipmentPage = () => {
     availability: "available",
     condition: "good",
     quantity: "1",
+    rentalType: "daily",
+    rentalTerms: "",
   })
 
   // Release the temporary preview URL when the page closes.
@@ -199,12 +202,14 @@ const EquipmentPage = () => {
         availability: formData.availability,
         condition: formData.condition,
         quantity: Number(formData.quantity),
+        rentalType: formData.rentalType,
+        rentalTerms: formData.rentalTerms.trim(),
         image: finalImageUrl,
       }
 
       await createEquipment(equipmentData)
 
-      toast.success("Equipment added successfully!")
+      toast.success("Equipment added! It will appear after admin approval.")
 
       router.push("/dashboard/owner")
       router.refresh()
@@ -336,11 +341,11 @@ const EquipmentPage = () => {
                   className={inputClass}
                 >
                   <option value="">Select category</option>
-                  <option value="construction">Construction</option>
-                  <option value="agriculture">Agriculture</option>
-                  <option value="landscaping">Landscaping</option>
-                  <option value="material-handling">Material Handling</option>
-                  <option value="other">Other</option>
+                  {equipmentCategories.map((category) => (
+                    <option key={category.value} value={category.value}>
+                      {category.label}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -372,7 +377,7 @@ const EquipmentPage = () => {
                   Pricing &amp; Location
                 </h2>
                 <p className="text-xs text-muted-foreground">
-                  Set your daily rate and where the equipment is based.
+                  Set your rental rate and where the equipment is based.
                 </p>
               </div>
             </div>
@@ -380,7 +385,7 @@ const EquipmentPage = () => {
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="price" className={labelClass}>
-                  Price Per Day ($) *
+                  Rental Price ($) *
                 </label>
                 <input
                   id="price"
@@ -393,6 +398,24 @@ const EquipmentPage = () => {
                   required
                   className={inputClass}
                 />
+              </div>
+
+              <div>
+                <label htmlFor="rentalType" className={labelClass}>
+                  Rental Type *
+                </label>
+                <select
+                  id="rentalType"
+                  name="rentalType"
+                  value={formData.rentalType}
+                  onChange={handleChange}
+                  required
+                  className={inputClass}
+                >
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
               </div>
 
               <div>
@@ -479,6 +502,21 @@ const EquipmentPage = () => {
                   className={inputClass}
                 />
               </div>
+            </div>
+
+            <div className="mt-5">
+              <label htmlFor="rentalTerms" className={labelClass}>
+                Rental Terms and Conditions
+              </label>
+              <textarea
+                id="rentalTerms"
+                name="rentalTerms"
+                value={formData.rentalTerms}
+                onChange={handleChange}
+                rows={4}
+                placeholder="e.g. Renter must return the equipment on time and cover damage beyond normal wear."
+                className={textareaClass}
+              />
             </div>
           </section>
         </div>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import AnimatedHeroImage from "@/components/shared/hero/animated-image";
+import MotionFade from "@/components/home/MotionFade";
 
 export default function Hero() {
   return (
@@ -9,7 +10,7 @@ export default function Hero() {
       className="border-b border-border bg-background"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 lg:py-20">
-        <div className="max-w-xl animate-in fade-in slide-in-from-bottom-4 fill-mode-both duration-700 motion-reduce:animate-none">
+        <MotionFade className="max-w-xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-accent px-3 py-1.5 text-xs font-semibold tracking-wide text-[#2563EB] dark:text-[#93C5FD]">
             <span
               aria-hidden="true"
@@ -50,11 +51,11 @@ export default function Hero() {
           </div>
 
         
-        </div>
+        </MotionFade>
 
-        <div className="animate-in fade-in slide-in-from-bottom-6 fill-mode-both delay-150 duration-1000 motion-reduce:animate-none">
+        <MotionFade delay={0.15}>
           <AnimatedHeroImage />
-        </div>
+        </MotionFade>
       </div>
     </section>
   );

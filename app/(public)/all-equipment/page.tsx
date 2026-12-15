@@ -4,7 +4,7 @@ import { getAllEquipment } from "@/app/lib/actions/public-equipment"
 import EquipmentExplorer from "./components/EquipmentExplorer"
 
 export const metadata: Metadata = {
-  title: "All Equipment | Equipora",
+  title: "All Equipment",
   description:
     "Browse construction, agriculture, landscaping, and material handling equipment available for rent on Equipora.",
 }
@@ -14,6 +14,9 @@ type AllEquipmentPageProps = {
     search?: string
     category?: string
     availability?: string
+    rentalType?: string
+    minPrice?: string
+    maxPrice?: string
     sort?: string
   }>
 }
@@ -23,6 +26,9 @@ const AllEquipmentPage = async ({ searchParams }: AllEquipmentPageProps) => {
     search = "",
     category = "all",
     availability = "all",
+    rentalType = "all",
+    minPrice = "",
+    maxPrice = "",
     sort = "newest",
   } = await searchParams
 
@@ -31,6 +37,9 @@ const AllEquipmentPage = async ({ searchParams }: AllEquipmentPageProps) => {
     search,
     category,
     availability,
+    rentalType,
+    minPrice,
+    maxPrice,
     sort,
   })
 

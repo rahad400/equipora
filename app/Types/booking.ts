@@ -14,6 +14,14 @@ export interface CreateBookingInput {
 export interface BookingData {
   _id: string
   equipmentId: string
+  equipmentName?: string
+  customerName?: string
+  customerEmail?: string
+  ownerName?: string
+  ownerEmail?: string
+  phoneNumber?: string
+  deliveryAddress?: string
+  notes?: string
   startDate: string
   endDate: string
   quantity: number
@@ -25,6 +33,9 @@ export interface BookingData {
   paymentStatus: BookingPaymentStatus
   status: string
   createdAt?: string
+  // Present on the create-booking response when Stripe Checkout is ready.
+  checkoutUrl?: string | null
+  stripeConfigured?: boolean
 }
 
 export interface BookingApiResponse {

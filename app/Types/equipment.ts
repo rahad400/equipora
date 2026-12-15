@@ -1,6 +1,9 @@
 export interface EquipmentOwnerInfo {
   name: string
+  email?: string
 }
+
+export type EquipmentStatus = "pending" | "approved" | "rejected"
 
 export interface EquipmentData {
   _id?: string
@@ -17,6 +20,7 @@ export interface EquipmentData {
   image: string
   rentalType?: string
   rentalTerms?: string
+  status?: EquipmentStatus
   owner?: EquipmentOwnerInfo
   createdAt?: string
   updatedAt?: string
@@ -26,6 +30,9 @@ export interface EquipmentApiResponse {
   success: boolean
   message: string
   data: EquipmentData[]
+  total?: number
+  page?: number
+  limit?: number
 }
 
 export interface SingleEquipmentApiResponse {
@@ -39,5 +46,10 @@ export type EquipmentFilters = {
   search?: string
   category?: string
   availability?: string
+  rentalType?: string
+  minPrice?: string
+  maxPrice?: string
   sort?: string
+  limit?: number
+  page?: number
 }

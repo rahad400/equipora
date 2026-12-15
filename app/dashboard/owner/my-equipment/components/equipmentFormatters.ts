@@ -1,10 +1,4 @@
-const categoryLabels: Record<string, string> = {
-  construction: "Construction",
-  agriculture: "Agriculture",
-  landscaping: "Landscaping",
-  "material-handling": "Material Handling",
-  other: "Other",
-}
+import { getCategoryLabel } from "@/app/lib/categories"
 
 const conditionLabels: Record<string, string> = {
   new: "New",
@@ -56,7 +50,37 @@ function formatSlug(value: string, labels: Record<string, string>, fallback: str
 }
 
 export function formatCategory(category: string) {
-  return formatSlug(category, categoryLabels, "Uncategorized")
+  return category ? getCategoryLabel(category) : "Uncategorized"
+}
+
+// Approval status badge. Older listings have no status and count as approved.
+export function getApprovalStatusInfo(status?: string) {
+  const key = status?.toLowerCase() || "approved"
+
+  if (key === "pending") {
+    return {
+      label: "Pending",
+      badgeClass:
+        "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+      dotClass: "bg-amber-500",
+    }
+  }
+
+  if (key === "rejected") {
+    return {
+      label: "Rejected",
+      badgeClass:
+        "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+      dotClass: "bg-rose-500",
+    }
+  }
+
+  return {
+    label: "Approved",
+    badgeClass:
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    dotClass: "bg-emerald-500",
+  }
 }
 
 export function formatCondition(condition: string) {

@@ -8,17 +8,21 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { EquipmentData } from "@/app/Types/equipment"
 import EquipmentCard from "./EquipmentCard"
+import { equipmentCategories } from "@/app/lib/categories"
 
 type SortOption = "newest" | "oldest" | "price-asc" | "price-desc"
 type AvailabilityOption = "all" | "available" | "unavailable"
 
 const categories = [
   { value: "all", label: "All Categories" },
-  { value: "construction", label: "Construction" },
-  { value: "agriculture", label: "Agriculture" },
-  { value: "landscaping", label: "Landscaping" },
-  { value: "material-handling", label: "Material Handling" },
-  { value: "other", label: "Other" },
+  ...equipmentCategories,
+]
+
+const rentalTypeOptions = [
+  { value: "all", label: "All Rental Types" },
+  { value: "daily", label: "Daily" },
+  { value: "weekly", label: "Weekly" },
+  { value: "monthly", label: "Monthly" },
 ]
 
 const availabilityOptions: {
@@ -54,6 +58,9 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
   const availability =
     (searchParams.get("availability") as AvailabilityOption) || "all"
   const sort = (searchParams.get("sort") as SortOption) || "newest"
+  const rentalType = searchParams.get("rentalType") || "all"
+  const urlMinPrice = searchParams.get("minPrice") || ""
+  const urlMaxPrice = searchParams.get("maxPrice") || ""
 
   // Keep search input synced with URL while allowing smooth typing
   const [search, setSearch] = useState(urlSearch)
@@ -64,12 +71,27 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
     setSearch(urlSearch)
   }
 
+  const [minPrice, setMinPrice] = useState(urlMinPrice)
+  const [maxPrice, setMaxPrice] = useState(urlMaxPrice)
+  const [prevUrlPrices, setPrevUrlPrices] = useState(
+    `${urlMinPrice}|${urlMaxPrice}`
+  )
+
+  if (`${urlMinPrice}|${urlMaxPrice}` !== prevUrlPrices) {
+    setPrevUrlPrices(`${urlMinPrice}|${urlMaxPrice}`)
+    setMinPrice(urlMinPrice)
+    setMaxPrice(urlMaxPrice)
+  }
+
   // Build updated URL when search or filters change
   const updateUrlFilters = (updates: {
     search?: string
     category?: string
     availability?: AvailabilityOption
     sort?: SortOption
+    rentalType?: string
+    minPrice?: string
+    maxPrice?: string
   }) => {
     const params = new URLSearchParams(searchParams.toString())
 
@@ -80,6 +102,12 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
     const nextAvailability =
       updates.availability !== undefined ? updates.availability : availability
     const nextSort = updates.sort !== undefined ? updates.sort : sort
+    const nextRentalType =
+      updates.rentalType !== undefined ? updates.rentalType : rentalType
+    const nextMinPrice =
+      updates.minPrice !== undefined ? updates.minPrice : minPrice
+    const nextMaxPrice =
+      updates.maxPrice !== undefined ? updates.maxPrice : maxPrice
 
     if (nextSearch.trim()) {
       params.set("search", nextSearch.trim())
@@ -103,6 +131,24 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
       params.set("sort", nextSort)
     } else {
       params.delete("sort")
+    }
+
+    if (nextRentalType !== "all") {
+      params.set("rentalType", nextRentalType)
+    } else {
+      params.delete("rentalType")
+    }
+
+    if (nextMinPrice.trim()) {
+      params.set("minPrice", nextMinPrice.trim())
+    } else {
+      params.delete("minPrice")
+    }
+
+    if (nextMaxPrice.trim()) {
+      params.set("maxPrice", nextMaxPrice.trim())
+    } else {
+      params.delete("maxPrice")
     }
 
     const queryString = params.toString()
@@ -149,6 +195,20 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
     return () => clearTimeout(timeout)
   }, [search, urlSearch, searchParams, router])
 
+  // Debounce price inputs into the URL
+  useEffect(() => {
+    if (minPrice.trim() === urlMinPrice && maxPrice.trim() === urlMaxPrice) {
+      return
+    }
+
+    const timeout = setTimeout(() => {
+      updateUrlFilters({ minPrice, maxPrice })
+    }, 600)
+
+    return () => clearTimeout(timeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [minPrice, maxPrice, urlMinPrice, urlMaxPrice])
+
   // Count available equipment
   const availableCount = useMemo(() => {
     return equipment.filter(
@@ -162,7 +222,10 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
     search.trim() !== "" ||
     category !== "all" ||
     availability !== "all" ||
-    sort !== "newest"
+    sort !== "newest" ||
+    rentalType !== "all" ||
+    urlMinPrice !== "" ||
+    urlMaxPrice !== ""
 
   // Backend already filters and sorts the equipment
   const filteredEquipment = equipment
@@ -170,6 +233,8 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
   // Clear all filters
   function clearFilters() {
     setSearch("")
+    setMinPrice("")
+    setMaxPrice("")
     router.replace("/all-equipment", { scroll: false })
   }
 
@@ -220,8 +285,8 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by name, brand, or model..."
-                aria-label="Search equipment by name, brand, or model"
+                placeholder="Search by name or location..."
+                aria-label="Search equipment by name or location"
                 className={cn(inputClass, "pr-4 pl-10")}
               />
             </div>
@@ -299,6 +364,48 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
                 />
               </div>
             </div>
+          </div>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            <div className="relative">
+              <select
+                value={rentalType}
+                onChange={(event) =>
+                  updateUrlFilters({ rentalType: event.target.value })
+                }
+                aria-label="Filter by rental type"
+                className={selectClass}
+              >
+                {rentalTypeOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                className="pointer-events-none absolute top-1/2 right-3 size-4 -translate-y-1/2 text-muted-foreground"
+                aria-hidden="true"
+              />
+            </div>
+
+            <input
+              type="number"
+              min="0"
+              value={minPrice}
+              onChange={(event) => setMinPrice(event.target.value)}
+              placeholder="Min price ($)"
+              aria-label="Minimum price"
+              className={cn(inputClass, "px-3.5")}
+            />
+
+            <input
+              type="number"
+              min="0"
+              value={maxPrice}
+              onChange={(event) => setMaxPrice(event.target.value)}
+              placeholder="Max price ($)"
+              aria-label="Maximum price"
+              className={cn(inputClass, "px-3.5")}
+            />
           </div>
         </div>
 

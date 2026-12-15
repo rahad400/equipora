@@ -1,8 +1,7 @@
 "use client"
 
-import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronDown, LogOut, UserRound } from "lucide-react"
+import { ChevronDown, LogOut } from "lucide-react"
 
 import { authClient } from "@/app/lib/client-auth"
 import type { DashboardRole } from "@/app/dashboard/components/DashboardNavigation"
@@ -42,7 +41,6 @@ export function DashboardUserMenu({
   const router = useRouter()
   const displayName = user.name || "User"
   const roleLabel = user.role.charAt(0).toUpperCase() + user.role.slice(1)
-  const profileHref = `/dashboard/${user.role}/profile`
 
   async function handleLogout() {
     await authClient.signOut()

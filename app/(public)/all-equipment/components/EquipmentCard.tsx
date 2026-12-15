@@ -8,28 +8,12 @@ import { ImageOff, MapPin, Tag } from "lucide-react"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { EquipmentData } from "@/app/Types/equipment"
+import { getCategoryLabel } from "@/app/lib/categories"
 import {
   getRentalType,
   getRentalUnitLabel,
 } from "@/app/lib/rental-pricing"
 
-const categoryLabels: Record<string, string> = {
-  construction: "Construction",
-  agriculture: "Agriculture",
-  landscaping: "Landscaping",
-  "material-handling": "Material Handling",
-  other: "Other",
-}
-
-function formatLabel(value: string, labels: Record<string, string>) {
-  const key = value?.toLowerCase() ?? ""
-
-  if (labels[key]) return labels[key]
-
-  return key
-    ? key.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase())
-    : "Not specified"
-}
 
 function formatPrice(price: number) {
   const safePrice = Number.isFinite(price) ? price : 0
@@ -68,9 +52,9 @@ const EquipmentCard = memo(function EquipmentCard({
           </div>
         )}
 
-        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-background/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
+        <span className="absolute left-3 top-3 inline-flex max-w-[60%] items-center gap-1.5 truncate rounded-full border border-white/40 bg-background/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
           <Tag className="size-3" aria-hidden="true" />
-          {formatLabel(equipment.category, categoryLabels)}
+          {getCategoryLabel(equipment.category)}
         </span>
 
         <span

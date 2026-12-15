@@ -30,6 +30,7 @@ import {
 import { isValidImageUrl } from "@/app/lib/actions/image"
 import { useSession } from "@/app/lib/client-auth"
 import type { EquipmentData } from "@/app/Types/equipment"
+import { equipmentCategories } from "@/app/lib/categories"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
@@ -47,13 +48,7 @@ const cardClass = "rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6
 const sectionIconClass =
   "flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]"
 
-const categoryOptions = [
-  { value: "construction", label: "Construction" },
-  { value: "agriculture", label: "Agriculture" },
-  { value: "landscaping", label: "Landscaping" },
-  { value: "material-handling", label: "Material Handling" },
-  { value: "other", label: "Other" },
-]
+const categoryOptions = equipmentCategories
 
 const availabilityOptions = [
   { value: "available", label: "Available" },
@@ -98,6 +93,8 @@ export default function EditEquipmentForm({
     availability: "available",
     condition: "good",
     quantity: "1",
+    rentalType: "daily",
+    rentalTerms: "",
   })
 
   const ownerId = session?.user?.id
@@ -131,6 +128,8 @@ export default function EditEquipmentForm({
         availability: item.availability || "available",
         condition: item.condition || "good",
         quantity: item.quantity !== undefined ? String(item.quantity) : "1",
+        rentalType: item.rentalType || "daily",
+        rentalTerms: item.rentalTerms ?? "",
       })
 
       clearPreviewUrl()
@@ -310,7 +309,7 @@ export default function EditEquipmentForm({
     }
 
     if (!formData.price || Number(formData.price) <= 0) {
-      toast.error("Please enter a valid daily rental price.")
+      toast.error("Please enter a valid rental price.")
       return
     }
 
@@ -356,6 +355,8 @@ export default function EditEquipmentForm({
         availability: formData.availability,
         condition: formData.condition,
         quantity: Number(formData.quantity),
+        rentalType: formData.rentalType,
+        rentalTerms: formData.rentalTerms.trim(),
         image: finalImageUrl,
       }
 
@@ -689,7 +690,7 @@ export default function EditEquipmentForm({
                   Pricing &amp; Location
                 </h2>
                 <p className="text-xs text-muted-foreground">
-                  Adjust your daily rate or where the equipment is based.
+                  Adjust your rental rate or where the equipment is based.
                 </p>
               </div>
             </div>
@@ -697,7 +698,7 @@ export default function EditEquipmentForm({
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
                 <label htmlFor="price" className={labelClass}>
-                  Rental Price Per Day ($) *
+                  Rental Price ($) *
                 </label>
                 <input
                   id="price"
@@ -710,6 +711,24 @@ export default function EditEquipmentForm({
                   required
                   className={inputClass}
                 />
+              </div>
+
+              <div>
+                <label htmlFor="rentalType" className={labelClass}>
+                  Rental Type *
+                </label>
+                <select
+                  id="rentalType"
+                  name="rentalType"
+                  value={formData.rentalType}
+                  onChange={handleChange}
+                  required
+                  className={inputClass}
+                >
+                  <option value="daily">Daily</option>
+                  <option value="weekly">Weekly</option>
+                  <option value="monthly">Monthly</option>
+                </select>
               </div>
 
               <div>
@@ -810,6 +829,21 @@ export default function EditEquipmentForm({
                   className={inputClass}
                 />
               </div>
+            </div>
+
+            <div className="mt-5">
+              <label htmlFor="rentalTerms" className={labelClass}>
+                Rental Terms and Conditions
+              </label>
+              <textarea
+                id="rentalTerms"
+                name="rentalTerms"
+                value={formData.rentalTerms}
+                onChange={handleChange}
+                rows={4}
+                placeholder="e.g. Renter must return the equipment on time and cover damage beyond normal wear."
+                className={textareaClass}
+              />
             </div>
           </section>
         </div>

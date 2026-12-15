@@ -1,7 +1,5 @@
-import Image from "next/image";
 import type { FormEvent, ReactNode } from "react";
 
-import logo from "@/app/images/logo.svg";
 
 type AuthFormProps = {
   heading: string;

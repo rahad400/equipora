@@ -1,10 +1,23 @@
-import UnavailablePage from "@/app/dashboard/components/UnavailablePage"
+import OwnerRentalsTable from "@/app/dashboard/components/OwnerRentalsTable"
+
+export const metadata = {
+  title: "My Equipment Rentals",
+  description: "Rentals of your equipment on Equipora.",
+}
 
 export default function OwnerRentalsPage() {
   return (
-    <UnavailablePage
-      title="My Equipment Rentals"
-      description="Rental requests are not connected yet."
-    />
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          My Equipment Rentals
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Customers who rented your equipment, with payment and booking status.
+        </p>
+      </div>
+
+      <OwnerRentalsTable />
+    </div>
   )
 }

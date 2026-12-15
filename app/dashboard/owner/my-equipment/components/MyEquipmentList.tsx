@@ -16,6 +16,7 @@ import {
 
 import type { EquipmentData, EquipmentFilters } from "@/app/Types/equipment"
 import { deleteEquipment, getMyEquipment } from "@/app/lib/actions/actions"
+import { equipmentCategories } from "@/app/lib/categories"
 import { useSession } from "@/app/lib/client-auth"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -29,11 +30,7 @@ type SortOption = "newest" | "oldest" | "price-asc" | "price-desc"
 
 const categories = [
   { value: "all", label: "All Categories" },
-  { value: "construction", label: "Construction" },
-  { value: "agriculture", label: "Agriculture" },
-  { value: "landscaping", label: "Landscaping" },
-  { value: "material-handling", label: "Material Handling" },
-  { value: "other", label: "Other" },
+  ...equipmentCategories,
 ]
 
 const availabilityOptions = [

@@ -1,5 +1,7 @@
+import AdminOverview from "@/app/dashboard/components/AdminOverview"
+
 export const metadata = {
-  title: "Admin Dashboard | Equipora",
+  title: "Admin Dashboard",
   description: "Review Equipora users, equipment, and rentals.",
 }
 
@@ -11,10 +13,12 @@ export default function AdminPage() {
           Admin Overview
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          User, equipment, and rental management tools are planned and are not
-          connected yet.
+          Platform performance at a glance: users, equipment, bookings, and
+          revenue.
         </p>
       </div>
+
+      <AdminOverview />
     </div>
   )
 }

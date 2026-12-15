@@ -29,8 +29,6 @@ type InfoCard = {
   icon: LucideIcon;
 };
 
-// These are general groupings based on the project's existing copy.
-// No live category data is connected yet.
 const categoryCards: InfoCard[] = [
   {
     title: "Construction Equipment",
@@ -65,12 +63,12 @@ const bookingSteps: InfoCard[] = [
   {
     title: "Complete Payment",
     description:
-      "A secure online payment step is planned for the booking flow.",
+      "Pay securely through Stripe Checkout to confirm your booking.",
     icon: CreditCard,
   },
 ];
 
-const timelineItems: { title: string; description: string; planned?: boolean }[] =
+const timelineItems: { title: string; description: string }[] =
   [
     {
       title: "Browse Equipment",
@@ -86,8 +84,7 @@ const timelineItems: { title: string; description: string; planned?: boolean }[]
     },
     {
       title: "Complete Payment",
-      description: "Payment checkout is planned but not connected yet.",
-      planned: true,
+      description: "Pay securely through Stripe Checkout.",
     },
     {
       title: "Receive Equipment",
@@ -95,8 +92,7 @@ const timelineItems: { title: string; description: string; planned?: boolean }[]
     },
     {
       title: "Return Equipment",
-      description: "A return workflow is planned but not connected yet.",
-      planned: true,
+      description: "Return the equipment on the agreed end date.",
     },
   ];
 
@@ -104,19 +100,19 @@ const ownerCards: InfoCard[] = [
   {
     title: "Register as an Owner",
     description:
-      "An owner registration flow is planned so equipment owners can join Equipora.",
+      "Create an Owner account in minutes and start listing your equipment.",
     icon: UserPlus,
   },
   {
     title: "Add & Manage Listings",
     description:
-      "Owners will be able to add equipment and update their listings in one place.",
+      "Add equipment and update your listings from your owner dashboard.",
     icon: LayoutDashboard,
   },
   {
     title: "Track Rental Requests",
     description:
-      "A dashboard for rental requests and bookings is planned for owners.",
+      "Track rental requests, bookings, and earnings from your dashboard.",
     icon: ClipboardList,
   },
 ];
@@ -134,7 +130,7 @@ const whyChooseCards: InfoCard[] = [
   },
   {
     title: "Secure Online Payments",
-    description: "A secure checkout step is planned for the rental journey.",
+    description: "Pay securely through Stripe Checkout for every rental.",
     icon: ShieldCheck,
   },
   {
@@ -148,27 +144,27 @@ const faqs = [
   {
     question: "How can I rent equipment?",
     answer:
-      "The intended flow is to browse equipment, choose your rental dates and quantity, then submit a booking request. Booking is not connected to a backend yet, so no request can be sent right now.",
+      "Browse equipment, open its details page, click Book Now, choose your rental dates and quantity, then confirm and pay to complete your booking.",
   },
   {
     question: "How do I make a payment?",
     answer:
-      "Online payment checkout is planned for a future release. No payment provider, including Stripe, is connected in this project yet, so payments cannot be taken at this time.",
+      "After confirming a booking you are redirected to Stripe Checkout, where you can pay securely by card. Your payment status updates automatically."
   },
   {
     question: "How can I check my booking status?",
     answer:
-      "Booking tracking is not available yet because there is no booking backend. For questions, please use the contact page to reach the team.",
+      "Open your Customer dashboard and go to My Rentals to see every booking and its payment status."
   },
   {
     question: "Can I become an equipment owner?",
     answer:
-      "Owner registration is planned but not implemented yet. You can contact us through the contact page to express interest.",
+      "Yes. Register with the Owner role, then add your equipment from your owner dashboard. Listings appear after admin approval."
   },
   {
     question: "How can owners manage their equipment?",
     answer:
-      "Listing management and rental request tracking are planned dashboard features. They are not connected to any data yet.",
+      "Owners manage listings from My Equipment and track rentals and earnings from their dashboard overview."
   },
 ];
 
@@ -296,12 +292,6 @@ export default function HowItWorksPage() {
               <div className="mt-14">
                 <InfoCardGrid items={categoryCards} />
               </div>
-              <Reveal delay={250}>
-                <p className="mt-8 text-center text-xs text-muted-foreground/70">
-                  Sample groupings only — live categories will appear when
-                  equipment listings are connected.
-                </p>
-              </Reveal>
             </div>
           </section>
 
@@ -315,12 +305,7 @@ export default function HowItWorksPage() {
               <div className="mt-14">
                 <InfoCardGrid items={bookingSteps} />
               </div>
-              <Reveal delay={300}>
-                <p className="mt-8 text-center text-xs text-muted-foreground/70">
-                  Booking and payment are not connected to a backend or payment
-                  provider yet. The steps show the planned experience.
-                </p>
-              </Reveal>
+
             </div>
           </section>
 
@@ -357,11 +342,6 @@ export default function HowItWorksPage() {
                           <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
                             {item.description}
                           </p>
-                          {item.planned && (
-                            <span className="mt-2 inline-flex rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-[#2563EB] dark:text-[#93C5FD]">
-                              Planned
-                            </span>
-                          )}
                         </div>
                       </Reveal>
                     </li>
@@ -376,7 +356,7 @@ export default function HowItWorksPage() {
               <SectionHeading
                 badge="FOR OWNERS"
                 title="For Equipment Owners"
-                description="How owners will be able to join and manage their equipment on Equipora."
+                description="How owners join and manage their equipment on Equipora."
               />
               <div className="mt-14 grid gap-6 md:grid-cols-3">
                 {ownerCards.map((item, index) => {
@@ -401,18 +381,13 @@ export default function HowItWorksPage() {
               </div>
               <Reveal delay={400}>
                 <div className="mt-10 flex flex-col items-center gap-3">
-                  <button
-                    type="button"
-                    title="Owner registration is not available yet"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm"
+                  <Link
+                    href="/signup"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
                   >
                     <UserPlus aria-hidden="true" className="size-4" />
                     Become an Equipment Owner
-                  </button>
-                  <p className="text-center text-xs text-muted-foreground/70">
-                    Registration is not connected yet — this button is a
-                    placeholder.
-                  </p>
+                  </Link>
                 </div>
               </Reveal>
             </div>
@@ -436,7 +411,7 @@ export default function HowItWorksPage() {
               <SectionHeading
                 badge="FAQ"
                 title="Frequently Asked Questions"
-                description="Clear answers about what is available today and what is planned."
+                description="Clear answers about renting and listing equipment on Equipora."
               />
 
               <div className="mt-12 space-y-3">
@@ -506,14 +481,13 @@ export default function HowItWorksPage() {
                     work easier with Equipora.
                   </p>
                   <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-                    <button
-                      type="button"
-                      title="Equipment listings are not available yet"
-                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm"
+                    <Link
+                      href="/all-equipment"
+                      className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
                     >
                       Explore Equipment
                       <ArrowRight aria-hidden="true" className="size-4" />
-                    </button>
+                    </Link>
                     <Link
                       href="/contact"
                       className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#142D4E]/25 px-6 py-3 text-sm font-semibold text-[#142D4E] transition-colors duration-200 hover:border-[#2563EB] hover:text-[#2563EB] dark:border-white/25 dark:text-white dark:hover:text-[#93C5FD]"

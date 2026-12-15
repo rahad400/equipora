@@ -40,6 +40,28 @@ export const auth = betterAuth({
 
   hooks: {
     before: createAuthMiddleware(async (context) => {
+      // Nobody can self-register as admin. Admins are created by another
+      // admin (or directly in the database) only.
+      if (context.path === "/sign-up/email") {
+        const body = context.body
+
+        if (
+          body &&
+          typeof body === "object" &&
+          !Array.isArray(body) &&
+          "role" in body &&
+          body.role !== "customer" &&
+          body.role !== "owner"
+        ) {
+          throw APIError.from("BAD_REQUEST", {
+            code: "ROLE_NOT_ALLOWED",
+            message: "Please choose Customer or Owner when registering.",
+          })
+        }
+
+        return
+      }
+
       if (context.path !== "/update-user") {
         return
       }
@@ -50,15 +72,40 @@ export const auth = betterAuth({
         return
       }
 
+      const allowedFields = ["name", "image", "phone", "address"]
       const updateFields = Object.keys(update)
       const hasUnsupportedField = updateFields.some(
-        (field) => field !== "name" && field !== "image"
+        (field) => !allowedFields.includes(field)
       )
 
       if (hasUnsupportedField) {
         throw APIError.from("BAD_REQUEST", {
           code: "PROFILE_UPDATE_FIELDS_FORBIDDEN",
-          message: "Only your name and profile photo can be updated.",
+          message:
+            "Only your name, profile photo, phone, and address can be updated.",
+        })
+      }
+
+      if (
+        "phone" in update &&
+        update.phone !== null &&
+        (typeof update.phone !== "string" || update.phone.trim().length > 20)
+      ) {
+        throw APIError.from("BAD_REQUEST", {
+          code: "PROFILE_PHONE_INVALID",
+          message: "Please enter a valid phone number.",
+        })
+      }
+
+      if (
+        "address" in update &&
+        update.address !== null &&
+        (typeof update.address !== "string" ||
+          update.address.trim().length > 300)
+      ) {
+        throw APIError.from("BAD_REQUEST", {
+          code: "PROFILE_ADDRESS_INVALID",
+          message: "Please enter a valid address.",
         })
       }
 
@@ -88,10 +135,20 @@ export const auth = betterAuth({
   user: {
     additionalFields: {
       role: {
-        type: ["customer", "owner"],
+        type: ["customer", "owner", "admin"],
         required: false,
         input: true,
         defaultValue: "customer",
+      },
+      phone: {
+        type: "string",
+        required: false,
+        input: true,
+      },
+      address: {
+        type: "string",
+        required: false,
+        input: true,
       },
     },
   },

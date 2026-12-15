@@ -4,7 +4,7 @@ import MyEquipmentHeader from "./components/MyEquipmentHeader"
 import MyEquipmentList from "./components/MyEquipmentList"
 
 export const metadata: Metadata = {
-  title: "My Equipment | Equipora",
+  title: "My Equipment",
   description: "Manage, monitor, and organize all your listed equipment.",
 }
 

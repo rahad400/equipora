@@ -54,13 +54,13 @@ const whatWeDo: InfoCard[] = [
   {
     title: "For Customers",
     description:
-      "Discover equipment, check availability, book equipment, and make payments in one place. These workflows are planned and are not connected to a backend yet.",
+      "Discover equipment, check availability, book equipment, and make secure payments in one place.",
     icon: UserRound,
   },
   {
     title: "For Equipment Owners",
     description:
-      "Add equipment listings and manage rental activities from one place. Listing and management tools are planned for a future release.",
+      "Add equipment listings and manage rental activities and earnings from your owner dashboard.",
     icon: UserPlus,
   },
 ];
@@ -128,7 +128,7 @@ const whyChooseCards: InfoCard[] = [
   },
   {
     title: "Secure Online Payments",
-    description: "A secure checkout step is planned for the rental journey.",
+    description: "Pay securely through Stripe Checkout for every rental.",
     icon: CreditCard,
   },
   {
@@ -329,12 +329,7 @@ export default function AboutPage() {
             </Reveal>
             <div>
               <InfoCardGrid items={whatWeDo} columns="md:grid-cols-1" />
-              <Reveal delay={250}>
-                <p className="mt-6 text-xs text-muted-foreground/70">
-                  Booking, payment, and listing tools are planned features and
-                  are not connected to a backend yet.
-                </p>
-              </Reveal>
+
             </div>
           </div>
         </div>
@@ -399,14 +394,13 @@ export default function AboutPage() {
                 Equipora.
               </p>
               <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-                <button
-                  type="button"
-                  title="Equipment listings are not available yet"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm"
+                <Link
+                  href="/all-equipment"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
                 >
                   Explore Equipment
                   <ArrowRight aria-hidden="true" className="size-4" />
-                </button>
+                </Link>
                 <Link
                   href="/contact"
                   className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#142D4E]/25 px-6 py-3 text-sm font-semibold text-[#142D4E] transition-colors duration-200 hover:border-[#2563EB] hover:text-[#2563EB] dark:border-white/25 dark:text-white dark:hover:text-[#93C5FD]"

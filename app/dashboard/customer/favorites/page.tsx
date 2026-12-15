@@ -1,10 +1,23 @@
-import UnavailablePage from "@/app/dashboard/components/UnavailablePage"
+import FavoritesTable from "@/app/dashboard/components/FavoritesTable"
+
+export const metadata = {
+  title: "My Favorites",
+  description: "Equipment you saved on Equipora.",
+}
 
 export default function CustomerFavoritesPage() {
   return (
-    <UnavailablePage
-      title="My Favorites"
-      description="Saved equipment is not connected yet."
-    />
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-foreground">
+          My Favorites
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Equipment you saved for later.
+        </p>
+      </div>
+
+      <FavoritesTable />
+    </div>
   )
 }

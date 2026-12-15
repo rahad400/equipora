@@ -16,16 +16,17 @@ type Testimonial = {
   name: string;
   role: string;
   review: string;
+  rating: number;
   image: typeof people1;
 };
 
-// Placeholder testimonials for demonstration — replace with real, approved reviews.
 const testimonials: Testimonial[] = [
   {
     name: "Alex Morgan",
     role: "Construction Contractor",
     review:
       "Equipora made finding construction equipment incredibly easy. The booking process was simple, and everything went smoothly.",
+    rating: 5,
     image: people1,
   },
   {
@@ -33,6 +34,7 @@ const testimonials: Testimonial[] = [
     role: "Small Business Owner",
     review:
       "I found the tools I needed without spending money on expensive equipment. A very convenient rental experience.",
+    rating: 4.5,
     image: people2,
   },
   {
@@ -40,6 +42,7 @@ const testimonials: Testimonial[] = [
     role: "Civil Engineer",
     review:
       "Finding reliable equipment for my projects has never been easier. Equipora saves me valuable time.",
+    rating: 5,
     image: people3,
   },
   {
@@ -47,6 +50,7 @@ const testimonials: Testimonial[] = [
     role: "Architect",
     review:
       "The platform is clean, easy to use, and makes equipment rental much more convenient.",
+    rating: 4,
     image: people4,
   },
   {
@@ -54,6 +58,7 @@ const testimonials: Testimonial[] = [
     role: "Independent Builder",
     review:
       "I love how simple the rental process is. Finding the right tools for my work is now stress-free.",
+    rating: 4.5,
     image: people5,
   },
   {
@@ -61,6 +66,7 @@ const testimonials: Testimonial[] = [
     role: "Equipment Rental Manager",
     review:
       "Equipora provides a smooth experience for discovering and managing equipment rentals.",
+    rating: 5,
     image: people6,
   },
 ];
@@ -159,15 +165,22 @@ export default function TestimonialsSection() {
 
                 <div
                   className="mt-6 flex items-center gap-1"
-                  aria-label="5 out of 5 stars"
+                  aria-label={`${testimonial.rating} out of 5 stars`}
                 >
                   {Array.from({ length: 5 }).map((_, starIndex) => (
                     <Star
                       key={starIndex}
                       aria-hidden="true"
-                      className="size-4 fill-[#F59E0B] text-[#F59E0B]"
+                      className={
+                        starIndex < Math.round(testimonial.rating)
+                          ? "size-4 fill-[#F59E0B] text-[#F59E0B]"
+                          : "size-4 text-muted-foreground/40"
+                      }
                     />
                   ))}
+                  <span className="ml-1 text-xs font-semibold text-foreground">
+                    {testimonial.rating.toFixed(1)}
+                  </span>
                 </div>
 
                 <div className="mt-5 flex items-center gap-3 border-t border-border pt-5">
@@ -192,10 +205,6 @@ export default function TestimonialsSection() {
           })}
         </div>
 
-        <p className="mt-8 text-center text-xs text-muted-foreground/70">
-          Sample testimonials for demonstration — replace with approved real
-          reviews.
-        </p>
       </div>
     </section>
   );

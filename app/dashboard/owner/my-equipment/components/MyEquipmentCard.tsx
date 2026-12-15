@@ -21,8 +21,13 @@ import { cn } from "@/lib/utils"
 import {
   formatCategory,
   formatPrice,
+  getApprovalStatusInfo,
   getStatusInfo,
 } from "./equipmentFormatters"
+import {
+  getRentalType,
+  getRentalUnitLabel,
+} from "@/app/lib/rental-pricing"
 
 type MyEquipmentCardProps = {
   equipment: EquipmentData
@@ -37,6 +42,8 @@ export default function MyEquipmentCard({
 
   const showImage = Boolean(equipment.image) && !imageFailed
   const statusInfo = getStatusInfo(equipment.availability)
+  const approvalInfo = getApprovalStatusInfo(equipment.status)
+  const rentalUnit = getRentalUnitLabel(getRentalType(equipment.rentalType))
   const brandAndModel = [equipment.brand, equipment.model]
     .filter(Boolean)
     .join(" · ")
@@ -85,12 +92,24 @@ export default function MyEquipmentCard({
                   />
                   {statusInfo.label}
                 </span>
+
+                <span
+                  className={cn(
+                    "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold",
+                    approvalInfo.badgeClass
+                  )}
+                >
+                  <span
+                    className={cn("size-1.5 rounded-full", approvalInfo.dotClass)}
+                  />
+                  {approvalInfo.label}
+                </span>
               </div>
 
               <p className="text-lg font-bold text-[#2563EB] dark:text-[#60A5FA]">
                 ${formatPrice(equipment.price)}
                 <span className="ml-1 text-xs font-medium text-muted-foreground">
-                  / day
+                  / {rentalUnit}
                 </span>
               </p>
             </div>

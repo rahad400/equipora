@@ -1,10 +1,7 @@
-import Link from "next/link"
-
-import { buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
+import CustomerOverview from "@/app/dashboard/components/CustomerOverview"
 
 export const metadata = {
-  title: "Customer Dashboard | Equipora",
+  title: "Customer Dashboard",
   description: "Browse equipment and follow your rental activity on Equipora.",
 }
 
@@ -16,20 +13,11 @@ export default function CustomerPage() {
           Customer Overview
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Find equipment for your next project. Booking, favorites, and profile
-          editing will appear here in a later update.
+          Track your rentals, favorites, and spending in one place.
         </p>
       </div>
 
-      <Link
-        href="/all-equipment"
-        className={cn(
-          buttonVariants(),
-          "h-10 rounded-xl bg-[#2563EB] px-4 font-semibold text-white hover:bg-[#1D4ED8]"
-        )}
-      >
-        Browse Equipment
-      </Link>
+      <CustomerOverview />
     </div>
   )
 }

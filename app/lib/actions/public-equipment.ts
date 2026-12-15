@@ -17,7 +17,12 @@ export const getAllEquipment = async ({
   search = "",
   category = "all",
   availability = "all",
+  rentalType = "all",
+  minPrice = "",
+  maxPrice = "",
   sort = "newest",
+  limit,
+  page,
 }: EquipmentFilters = {}): Promise<EquipmentData[]> => {
   const params = new URLSearchParams({
     search,
@@ -25,6 +30,26 @@ export const getAllEquipment = async ({
     availability,
     sort,
   })
+
+  if (rentalType && rentalType !== "all") {
+    params.set("rentalType", rentalType)
+  }
+
+  if (minPrice) {
+    params.set("minPrice", minPrice)
+  }
+
+  if (maxPrice) {
+    params.set("maxPrice", maxPrice)
+  }
+
+  if (limit) {
+    params.set("limit", String(limit))
+  }
+
+  if (page) {
+    params.set("page", String(page))
+  }
 
   const res = await fetch(`${BASE_URL}/equipment?${params.toString()}`, {
     cache: "no-store",
