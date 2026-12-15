@@ -23,6 +23,7 @@ const navigationLinks = [
   { label: "All Equipment", href: "/all-equipment" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "About Us", href: "/about" },
+  { label: "Contact Us", href: "/contact" },
 ]
 
 const desktopActionClass =
