@@ -110,6 +110,7 @@ export default function CustomerRentalsTable() {
             <th className={tableCellClass}>Total Amount</th>
             <th className={tableCellClass}>Payment Status</th>
             <th className={tableCellClass}>Booking Status</th>
+            <th className={tableCellClass}>View</th>
             <th className={tableCellClass}>Action</th>
           </tr>
         </thead>
@@ -135,7 +136,6 @@ export default function CustomerRentalsTable() {
                 <StatusBadge value={booking.status} />
               </td>
               <td className={tableCellClass}>
-                <div className="flex items-center gap-2">
                   <Link
                     href={`/equipment/${booking.equipmentId}`}
                     aria-label={`View ${booking.equipmentName || "equipment"} details`}
@@ -144,7 +144,9 @@ export default function CustomerRentalsTable() {
                   >
                     <Eye aria-hidden="true" className="size-4" />
                   </Link>
-                  {booking.paymentStatus === "pending" && (
+              </td>
+              <td className={tableCellClass}>
+                  {booking.paymentStatus === "pending" ? (
                   <Button
                     type="button"
                     size="sm"
@@ -160,8 +162,9 @@ export default function CustomerRentalsTable() {
                     )}
                     Pay Now
                   </Button>
+                  ) : (
+                    <span className="text-xs text-muted-foreground">—</span>
                   )}
-                </div>
               </td>
             </tr>
           ))}
