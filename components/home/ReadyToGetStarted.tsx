@@ -40,11 +40,11 @@ export default function ReadyToGetStarted() {
     bandButton = "Review Equipment"
     bandHref = "/dashboard/admin/equipment"
   } else if (user) {
-    bandTitle = "Need Equipment for Your Project?"
+    bandTitle = "Track Your Rentals in One Place"
     bandText =
-      "Browse approved listings, check availability, and book in a few simple steps."
-    bandButton = "Browse Equipment"
-    bandHref = "/all-equipment"
+      "See your bookings, payment status, and rental dates anytime from your dashboard."
+    bandButton = "My Rentals"
+    bandHref = "/dashboard/customer/rentals"
   }
 
   return (
