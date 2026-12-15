@@ -27,6 +27,8 @@ import {
   getRentalType,
   getRentalUnitLabel,
 } from "@/app/lib/rental-pricing"
+import AdminEditEquipmentDialog from "@/app/dashboard/components/AdminEditEquipmentDialog"
+import DeleteEquipmentDialog from "@/app/dashboard/owner/my-equipment/components/DeleteEquipmentDialog"
 import { Button } from "@/components/ui/button"
 
 export default function AdminEquipmentTable() {
@@ -34,6 +36,8 @@ export default function AdminEquipmentTable() {
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [busyId, setBusyId] = useState<string | null>(null)
+  const [editingItem, setEditingItem] = useState<EquipmentData | null>(null)
+  const [deletingItem, setDeletingItem] = useState<EquipmentData | null>(null)
 
   const loadEquipment = useCallback(async () => {
     try {
@@ -89,13 +93,9 @@ export default function AdminEquipmentTable() {
     }
   }
 
-  async function handleDelete(item: EquipmentData) {
-    if (!item._id) return
-
-    const confirmed = window.confirm(
-      `Delete "${item.name}"? This cannot be undone.`
-    )
-    if (!confirmed) return
+  async function handleDelete() {
+    const item = deletingItem
+    if (!item?._id) return
 
     try {
       setBusyId(item._id)
@@ -104,6 +104,7 @@ export default function AdminEquipmentTable() {
         current.filter((entry) => entry._id !== item._id)
       )
       toast.success(`${item.name} deleted.`)
+      setDeletingItem(null)
     } catch (deleteError) {
       toast.error(
         deleteError instanceof Error
@@ -188,6 +189,16 @@ export default function AdminEquipmentTable() {
                 </td>
                 <td className={tableCellClass}>
                   <div className="flex flex-wrap items-center gap-2">
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={() => setEditingItem(item)}
+                      disabled={isBusy}
+                      className="h-9 rounded-lg px-3 text-xs"
+                    >
+                      Edit
+                    </Button>
                     {status !== "approved" && (
                       <Button
                         type="button"
@@ -215,7 +226,7 @@ export default function AdminEquipmentTable() {
                       type="button"
                       size="sm"
                       variant="destructive"
-                      onClick={() => handleDelete(item)}
+                      onClick={() => setDeletingItem(item)}
                       disabled={isBusy}
                       className="h-9 rounded-lg px-3 text-xs"
                     >
@@ -234,6 +245,30 @@ export default function AdminEquipmentTable() {
           })}
         </tbody>
       </table>
+
+      {editingItem && (
+        <AdminEditEquipmentDialog
+          equipment={editingItem}
+          onClose={() => setEditingItem(null)}
+          onSaved={(updated) =>
+            setEquipment((current) =>
+              current.map((entry) =>
+                entry._id === updated._id ? updated : entry
+              )
+            )
+          }
+        />
+      )}
+
+      <DeleteEquipmentDialog
+        equipment={deletingItem}
+        open={deletingItem !== null}
+        isDeleting={busyId !== null && busyId === deletingItem?._id}
+        onOpenChange={(open) => {
+          if (!open) setDeletingItem(null)
+        }}
+        onConfirm={handleDelete}
+      />
     </div>
   )
 }

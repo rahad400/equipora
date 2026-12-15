@@ -123,6 +123,25 @@ export const updateAdminEquipmentStatus = (
     { method: "PATCH", body: { status } }
   )
 
+export type AdminEquipmentUpdate = {
+  name: string
+  image: string
+  category: string
+  price: number
+  location: string
+  quantity: number
+  description: string
+}
+
+export const updateAdminEquipment = (
+  equipmentId: string,
+  update: AdminEquipmentUpdate
+) =>
+  apiRequest<unknown>(`/admin/equipment/${encodeURIComponent(equipmentId)}`, {
+    method: "PUT",
+    body: update,
+  })
+
 export const deleteAdminEquipment = (equipmentId: string) =>
   apiRequest<unknown>(`/admin/equipment/${encodeURIComponent(equipmentId)}`, {
     method: "DELETE",
