@@ -2,6 +2,7 @@
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"]
 const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024
+const MAX_PROFILE_IMAGE_SIZE_BYTES = 2 * 1024 * 1024
 
 function getImgbbApiKey() {
   return process.env.IMGBB_API_KEY?.trim() || ""
@@ -12,8 +13,11 @@ export async function isImageUploadAvailable(): Promise<boolean> {
   return Boolean(getImgbbApiKey())
 }
 
-// Upload an image file to ImgBB when IMGBB_API_KEY is configured
-export async function uploadImageToImgbb(file: File): Promise<string> {
+async function uploadImageToImgbbWithLimit(
+  file: File,
+  maxSizeBytes: number,
+  sizeErrorMessage: string
+): Promise<string> {
   const apiKey = getImgbbApiKey()
 
   if (!apiKey) {
@@ -33,8 +37,8 @@ export async function uploadImageToImgbb(file: File): Promise<string> {
     throw new Error("Please select a JPG, PNG, or WEBP image.")
   }
 
-  if (fileSize > MAX_IMAGE_SIZE_BYTES) {
-    throw new Error("Image size must be less than 5MB.")
+  if (fileSize > maxSizeBytes) {
+    throw new Error(sizeErrorMessage)
   }
 
   const formData = new FormData()
@@ -67,4 +71,21 @@ export async function uploadImageToImgbb(file: File): Promise<string> {
   }
 
   return result.data.url
+}
+
+// Upload an image file to ImgBB when IMGBB_API_KEY is configured
+export async function uploadImageToImgbb(file: File): Promise<string> {
+  return uploadImageToImgbbWithLimit(
+    file,
+    MAX_IMAGE_SIZE_BYTES,
+    "Image size must be less than 5MB."
+  )
+}
+
+export async function uploadProfileImageToImgbb(file: File): Promise<string> {
+  return uploadImageToImgbbWithLimit(
+    file,
+    MAX_PROFILE_IMAGE_SIZE_BYTES,
+    "Profile image size must be 2MB or less."
+  )
 }

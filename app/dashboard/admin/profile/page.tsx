@@ -1,10 +1,8 @@
-import UnavailablePage from "@/app/dashboard/components/UnavailablePage"
+import ProfileForm from "@/app/dashboard/components/ProfileForm"
+import { requireDashboardRole } from "@/app/lib/require-dashboard-role"
 
-export default function AdminProfilePage() {
-  return (
-    <UnavailablePage
-      title="My Profile"
-      description="Profile editing is not connected yet."
-    />
-  )
+export default async function AdminProfilePage() {
+  await requireDashboardRole(["admin"])
+
+  return <ProfileForm />
 }

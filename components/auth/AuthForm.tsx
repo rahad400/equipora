@@ -25,12 +25,7 @@ export default function AuthForm({
   const content = (
     <>
       <header>
-        <Image
-          src={logo}
-          alt="Equipora"
-          className="h-auto w-[160px] dark:rounded-lg dark:bg-white dark:px-2 dark:py-1.5"
-        />
-
+        
         <h1 className="mt-10 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
           {heading}
         </h1>

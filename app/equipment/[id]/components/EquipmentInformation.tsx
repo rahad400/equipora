@@ -81,7 +81,7 @@ export default function EquipmentInformation({
           {statusInfo.label}
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-2.5 py-1 text-xs font-medium text-muted-foreground">
-          {equipment.quantity} available
+          {equipment.quantity} Quantity
         </span>
       </div>
 

@@ -45,7 +45,7 @@ export default function DashboardHeader({
 
         <Separator
           orientation="vertical"
-          className="hidden h-7 self-center sm:block"
+          className="hidden h-7 mt-2 self-center sm:block"
         />
 
         <DashboardUserMenu user={user} />

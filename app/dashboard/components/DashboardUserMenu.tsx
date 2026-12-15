@@ -77,10 +77,11 @@ export function DashboardUserMenu({
             {getInitials(displayName)}
           </AvatarFallback>
         </Avatar>
-        <span className="hidden max-w-32 truncate text-sm font-semibold text-foreground sm:inline">
-          {displayName}
-        </span>
-        <ChevronDown aria-hidden="true" className="size-4 text-muted-foreground" />
+
+        <ChevronDown
+          aria-hidden="true"
+          className="size-4 text-muted-foreground"
+        />
       </DropdownMenuTrigger>
 
       <DropdownMenuContent align="end" className="w-60 p-2">
@@ -107,10 +108,6 @@ export function DashboardUserMenu({
 
         <DropdownMenuSeparator />
 
-        <DropdownMenuItem render={<Link href={profileHref} />}>
-          <UserRound aria-hidden="true" className="size-4" />
-          Profile
-        </DropdownMenuItem>
 
         <DropdownMenuSeparator />
 
