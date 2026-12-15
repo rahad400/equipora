@@ -3,9 +3,9 @@
 import Image from "next/image"
 import Link from "next/link"
 import { memo, useState } from "react"
-import { ImageOff, MapPin, Tag } from "lucide-react"
+import { Heart, ImageOff, MapPin } from "lucide-react"
 
-import { Button, buttonVariants } from "@/components/ui/button"
+import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import type { EquipmentData } from "@/app/Types/equipment"
 import { getCategoryLabel } from "@/app/lib/categories"
@@ -52,11 +52,6 @@ const EquipmentCard = memo(function EquipmentCard({
           </div>
         )}
 
-        <span className="absolute left-3 top-3 inline-flex max-w-[60%] items-center gap-1.5 truncate rounded-full border border-white/40 bg-background/95 px-2.5 py-1 text-xs font-semibold text-foreground shadow-sm">
-          <Tag className="size-3" aria-hidden="true" />
-          {getCategoryLabel(equipment.category)}
-        </span>
-
         <span
           className={cn(
             "absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border bg-background/95 px-2.5 py-1 text-xs font-semibold shadow-sm",
@@ -76,56 +71,65 @@ const EquipmentCard = memo(function EquipmentCard({
       </div>
 
       {/* Content */}
-      <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
-        <div>
-          <h3
-            className="line-clamp-1 text-base font-semibold text-foreground"
-            title={equipment.name}
-          >
-            {equipment.name}
-          </h3>
-          <p className="mt-1 line-clamp-1 text-sm text-muted-foreground">
-            {[equipment.brand, equipment.model].filter(Boolean).join(" · ") ||
-              "Brand and model not provided"}
-          </p>
-        </div>
+      <div className="flex flex-1 flex-col gap-2 p-4 sm:p-5">
+        <h3
+          className="line-clamp-1 text-base font-semibold text-foreground"
+          title={equipment.name}
+        >
+          {equipment.name}
+        </h3>
+        <p className="line-clamp-1 text-sm text-muted-foreground">
+          {getCategoryLabel(equipment.category)}
+        </p>
+        <p className="flex items-center gap-1 text-xs text-muted-foreground">
+          <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+          <span className="truncate" title={equipment.location}>
+            {equipment.location || "Location not provided"}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span className="shrink-0">
+            {equipment.quantity} available
+          </span>
+        </p>
 
-        <div className="flex items-center justify-between gap-3 border-t border-border/70 pt-3">
-          <p className="shrink-0 text-lg font-bold text-[#2563EB] dark:text-[#60A5FA]">
-            $ {formatPrice(equipment.price)}
+        <div className="mt-auto flex items-center justify-between gap-3 border-t border-border/70 pt-3">
+          <p className="shrink-0 text-lg font-bold text-foreground">
+            ${formatPrice(equipment.price)}
             <span className="ml-1 text-xs font-medium text-muted-foreground">
-              / {rentalUnit}
+              /{rentalUnit}
             </span>
           </p>
 
-          <span className="flex min-w-0 items-center gap-1 text-xs text-muted-foreground">
-            <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
-            <span className="truncate" title={equipment.location}>
-              {equipment.location || "Location not provided"}
-            </span>
+          <span className="flex items-center gap-2">
+            {equipment._id ? (
+              <>
+                <Link
+                  href={`/equipment/${equipment._id}`}
+                  className="inline-flex h-9 items-center rounded-full bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
+                >
+                  View Details
+                </Link>
+                <Link
+                  href={`/equipment/${equipment._id}`}
+                  aria-label={`Save ${equipment.name} to favorites`}
+                  title="View to save to favorites"
+                  className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-[#2563EB]/50 hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
+                >
+                  <Heart aria-hidden="true" className="size-4" />
+                </Link>
+              </>
+            ) : (
+              <Button
+                type="button"
+                disabled
+                variant="outline"
+                className="h-9 rounded-full"
+              >
+                View Details
+              </Button>
+            )}
           </span>
         </div>
-
-        {equipment._id ? (
-          <Link
-            href={`/equipment/${equipment._id}`}
-            className={cn(
-              buttonVariants({ variant: "outline" }),
-              "mt-auto h-10 w-full rounded-xl border-[#2563EB]/30 text-[#2563EB] hover:bg-accent hover:text-[#1D4ED8] dark:border-[#2563EB]/50 dark:text-[#93C5FD] dark:hover:text-[#BFDBFE]"
-            )}
-          >
-            View Details
-          </Link>
-        ) : (
-          <Button
-            type="button"
-            disabled
-            variant="outline"
-            className="mt-auto h-10 w-full rounded-xl"
-          >
-            View Details
-          </Button>
-        )}
       </div>
     </article>
   )

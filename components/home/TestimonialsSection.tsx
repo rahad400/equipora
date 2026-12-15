@@ -11,6 +11,7 @@ import people4 from "@/app/images/trust/pepole-4.jpeg";
 import people5 from "@/app/images/trust/people-5.jpeg";
 import people6 from "@/app/images/trust/people-6.jpeg";
 import { cn } from "@/lib/utils";
+import SectionHeader from "@/components/home/SectionHeader";
 
 type Testimonial = {
   name: string;
@@ -111,32 +112,18 @@ export default function TestimonialsSection() {
     <section
       ref={sectionRef}
       aria-labelledby="testimonials-heading"
-      className="border-b border-border bg-background py-16 sm:py-20 lg:py-24"
+      className="border-b border-border bg-background py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className={cn("mx-auto max-w-3xl text-center", reveal())}>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-accent px-3 py-1.5 text-xs font-semibold tracking-wide text-[#2563EB] dark:text-[#93C5FD]">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-[#2563EB]"
-            />
-            TESTIMONIALS
-          </span>
-
-          <h2
+        <div className={reveal()}>
+          <SectionHeader
             id="testimonials-heading"
-            className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-tight"
-          >
-            Trusted by People Who Build
-          </h2>
-
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Real stories from people who trust Equipora to find the right
-            equipment and bring their projects to life.
-          </p>
+            title="What Our Customers Say"
+            subtitle="Real stories from our valued customers"
+          />
         </div>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {testimonials.map((testimonial, index) => {
             // The middle card of each desktop row gets a slightly stronger look.
             const isFeatured = index === 1 || index === 4;
@@ -145,7 +132,7 @@ export default function TestimonialsSection() {
               <article
                 key={testimonial.name}
                 className={cn(
-                  "group flex h-full flex-col rounded-2xl border border-border bg-muted/40 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none dark:bg-card",
+                  "group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none dark:bg-card",
                   isFeatured &&
                     "border-[#2563EB]/40 shadow-md ring-1 ring-[#2563EB]/10",
                   reveal(),

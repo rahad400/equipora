@@ -1,89 +1,128 @@
+import Image from "next/image"
 import {
   BadgeCheck,
-  CalendarClock,
+  Check,
+  LayoutGrid,
+  MapPin,
+  PackageCheck,
   ShieldCheck,
-  Wallet,
   type LucideIcon,
 } from "lucide-react"
 
+import bannerImage from "@/app/images/banner-3.jpeg"
+import type { EquipmentData } from "@/app/Types/equipment"
 import MotionFade from "@/components/home/MotionFade"
+import SectionHeader from "@/components/home/SectionHeader"
 
-type Benefit = {
-  title: string
-  description: string
+const checklist = [
+  "Affordable Rental Prices",
+  "Verified Equipment Owners",
+  "Flexible Rental Periods",
+  "Secure Online Payments",
+  "Easy Booking Process",
+  "Reliable Customer Support",
+]
+
+type Stat = {
+  value: string
+  label: string
   icon: LucideIcon
 }
 
-const benefits: Benefit[] = [
-  {
-    title: "Affordable Rental Prices",
-    description:
-      "Rent quality equipment for a fraction of the purchase cost, with clear daily, weekly, and monthly rates.",
-    icon: Wallet,
-  },
-  {
-    title: "Verified Equipment Owners",
-    description:
-      "Listings are reviewed by our admin team before they appear, so you can book with confidence.",
-    icon: BadgeCheck,
-  },
-  {
-    title: "Flexible Rental Periods",
-    description:
-      "Choose daily, weekly, or monthly rentals and the quantity you need for your project.",
-    icon: CalendarClock,
-  },
-  {
-    title: "Secure Payments",
-    description:
-      "Pay safely through Stripe Checkout and track your payment status from your dashboard.",
-    icon: ShieldCheck,
-  },
-]
+export default function WhyChooseUs({
+  equipment,
+}: {
+  equipment: EquipmentData[]
+}) {
+  // Real numbers computed from the approved listings on the platform.
+  const availableCount = equipment.filter(
+    (item) => item.availability?.toLowerCase() === "available"
+  ).length
+  const categoryCount = new Set(
+    equipment.map((item) => item.category?.toLowerCase()).filter(Boolean)
+  ).size
+  const locationCount = new Set(
+    equipment.map((item) => item.location?.trim().toLowerCase()).filter(Boolean)
+  ).size
 
-export default function WhyChooseUs() {
+  const stats: Stat[] = [
+    { value: String(equipment.length), label: "Approved Listings", icon: PackageCheck },
+    { value: String(availableCount), label: "Available Now", icon: BadgeCheck },
+    { value: String(categoryCount), label: "Equipment Categories", icon: LayoutGrid },
+    { value: String(locationCount), label: "Locations Served", icon: MapPin },
+  ]
+
   return (
     <section
       aria-labelledby="why-choose-us-heading"
-      className="border-b border-border bg-background py-16 sm:py-20 lg:py-24"
+      className="border-b border-border bg-background py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <MotionFade className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-accent px-3 py-1.5 text-xs font-semibold tracking-wide text-[#2563EB] dark:text-[#93C5FD]">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#2563EB]" />
-            WHY CHOOSE US
-          </span>
-          <h2
+        <MotionFade>
+          <SectionHeader
             id="why-choose-us-heading"
-            className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-tight"
-          >
-            Why Choose Equipora
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            A simpler, safer way to rent the equipment your project needs.
-          </p>
+            title="Why Choose Equipora?"
+            subtitle="Your trusted partner for equipment rental"
+          />
         </MotionFade>
 
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((benefit, index) => {
-            const Icon = benefit.icon
-
-            return (
-              <MotionFade key={benefit.title} delay={index * 0.08} className="h-full">
-                <article className="group h-full rounded-2xl border border-border bg-muted/40 p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none dark:bg-card">
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-background text-[#2563EB] shadow-sm transition-transform duration-300 group-hover:scale-110 dark:bg-[#0f1d31] dark:text-[#93C5FD]">
-                    <Icon aria-hidden="true" className="size-6" />
+        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.4fr_1fr]">
+          <MotionFade>
+            <ul className="space-y-3.5">
+              {checklist.map((item) => (
+                <li key={item} className="flex items-center gap-3">
+                  <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]">
+                    <Check aria-hidden="true" className="size-4" />
                   </span>
-                  <h3 className="mt-5 text-lg font-semibold text-foreground">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {benefit.description}
-                  </p>
-                </article>
-              </MotionFade>
-            )
-          })}
+                  <span className="text-sm font-medium text-foreground sm:text-base">
+                    {item}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 flex items-start gap-2 text-sm text-muted-foreground">
+              <ShieldCheck
+                aria-hidden="true"
+                className="mt-0.5 size-4 shrink-0 text-[#2563EB] dark:text-[#93C5FD]"
+              />
+              Listings are reviewed by our admin team and payments go through
+              Stripe Checkout.
+            </p>
+          </MotionFade>
+
+          <MotionFade delay={0.08}>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-border shadow-md">
+              <Image
+                src={bannerImage}
+                alt="Excavator, crane, and forklift ready for rental"
+                fill
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                className="object-cover"
+              />
+            </div>
+          </MotionFade>
+
+          <div className="grid grid-cols-2 gap-4">
+            {stats.map((stat, index) => {
+              const Icon = stat.icon
+              return (
+                <MotionFade key={stat.label} delay={index * 0.06} className="h-full">
+                  <div className="flex h-full flex-col items-center rounded-2xl border border-border bg-card px-4 py-6 text-center shadow-sm">
+                    <span className="flex size-11 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]">
+                      <Icon aria-hidden="true" className="size-5" />
+                    </span>
+                    <p className="mt-3 text-2xl font-bold text-foreground">
+                      {stat.value}
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      {stat.label}
+                    </p>
+                  </div>
+                </MotionFade>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

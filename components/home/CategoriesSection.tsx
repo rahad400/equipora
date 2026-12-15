@@ -1,5 +1,7 @@
+import Image from "next/image"
 import Link from "next/link"
 import {
+  ArrowRight,
   Camera,
   Construction,
   Cpu,
@@ -9,96 +11,85 @@ import {
   type LucideIcon,
 } from "lucide-react"
 
+import type { EquipmentData } from "@/app/Types/equipment"
 import MotionFade from "@/components/home/MotionFade"
+import SectionHeader from "@/components/home/SectionHeader"
 
 type CategoryCard = {
   value: string
   label: string
-  description: string
   icon: LucideIcon
 }
 
 const categoryCards: CategoryCard[] = [
-  {
-    value: "construction",
-    label: "Construction Equipment",
-    description: "Excavators, cranes, and tools for building sites.",
-    icon: Construction,
-  },
-  {
-    value: "photography",
-    label: "Photography Equipment",
-    description: "Cameras, lenses, and lighting for shoots and events.",
-    icon: Camera,
-  },
-  {
-    value: "vehicles-transportation",
-    label: "Vehicles & Transportation",
-    description: "Trucks and vehicles to move people and materials.",
-    icon: Truck,
-  },
-  {
-    value: "agriculture",
-    label: "Agriculture Equipment",
-    description: "Tractors and farm machinery for every season.",
-    icon: Tractor,
-  },
-  {
-    value: "electronics",
-    label: "Electronics",
-    description: "Generators, projectors, and everyday electronics.",
-    icon: Cpu,
-  },
-  {
-    value: "event",
-    label: "Event Equipment",
-    description: "Sound, staging, and seating for gatherings of any size.",
-    icon: PartyPopper,
-  },
+  { value: "construction", label: "Construction Equipment", icon: Construction },
+  { value: "photography", label: "Photography Equipment", icon: Camera },
+  { value: "vehicles-transportation", label: "Vehicles & Transportation", icon: Truck },
+  { value: "agriculture", label: "Agriculture Equipment", icon: Tractor },
+  { value: "electronics", label: "Electronics", icon: Cpu },
+  { value: "event", label: "Event Equipment", icon: PartyPopper },
 ]
 
-export default function CategoriesSection() {
+export default function CategoriesSection({
+  equipment,
+}: {
+  equipment: EquipmentData[]
+}) {
   return (
     <section
       aria-labelledby="categories-heading"
-      className="border-b border-border bg-muted/30 py-16 sm:py-20 lg:py-24 dark:bg-[#0f1d31]"
+      className="border-b border-border bg-muted/30 py-14 sm:py-16 lg:py-20 dark:bg-[#0f1d31]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <MotionFade className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-accent px-3 py-1.5 text-xs font-semibold tracking-wide text-[#2563EB] dark:text-[#93C5FD]">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#2563EB]" />
-            CATEGORIES
-          </span>
-          <h2
+        <MotionFade>
+          <SectionHeader
             id="categories-heading"
-            className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-tight"
-          >
-            Browse by Category
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Pick a category to see the equipment owners are offering.
-          </p>
+            title="Browse Equipment Categories"
+            subtitle="Find exactly what you need"
+            linkHref="/all-equipment"
+            linkLabel="View All Categories"
+          />
         </MotionFade>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
           {categoryCards.map((category, index) => {
             const Icon = category.icon
+            // Use a real listing photo from this category when one exists.
+            const photo = equipment.find(
+              (item) =>
+                item.category?.toLowerCase() === category.value && item.image
+            )?.image
 
             return (
-              <MotionFade key={category.value} delay={index * 0.08} className="h-full">
+              <MotionFade key={category.value} delay={index * 0.06} className="h-full">
                 <Link
                   href={`/all-equipment?category=${category.value}`}
-                  className="group flex h-full flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB]/40 hover:shadow-xl motion-reduce:transform-none motion-reduce:transition-none"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2563EB]/40 hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none"
                 >
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] transition-transform duration-300 group-hover:scale-110 dark:text-[#93C5FD]">
-                    <Icon aria-hidden="true" className="size-6" />
+                  <span className="relative block aspect-[4/3] w-full overflow-hidden bg-accent">
+                    {photo ? (
+                      <Image
+                        src={photo}
+                        alt={category.label}
+                        fill
+                        loading="lazy"
+                        sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 16vw"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                      />
+                    ) : (
+                      <span className="flex h-full w-full items-center justify-center text-[#2563EB] dark:text-[#93C5FD]">
+                        <Icon aria-hidden="true" className="size-10" />
+                      </span>
+                    )}
                   </span>
-                  <h3 className="mt-5 text-lg font-semibold text-foreground">
-                    {category.label}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {category.description}
-                  </p>
+                  <span className="flex flex-1 items-center justify-between gap-2 p-4">
+                    <span className="text-sm font-semibold text-foreground">
+                      {category.label}
+                    </span>
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-white transition-transform duration-300 group-hover:translate-x-0.5 motion-reduce:transition-none">
+                      <ArrowRight aria-hidden="true" className="size-4" />
+                    </span>
+                  </span>
                 </Link>
               </MotionFade>
             )

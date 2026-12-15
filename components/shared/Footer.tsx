@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { ArrowUp, Clock, Mail, MapPin } from "lucide-react";
 
 import logo from "@/app/images/logo.svg";
 import { cn } from "@/lib/utils";
@@ -55,6 +55,23 @@ const userLinks: FooterLink[] = [
   { label: "Become an Owner", href: "/signup" },
   { label: "Dashboard", href: "/dashboard" },
   { label: "Login", href: "/login" },
+];
+
+const categoryLinks: FooterLink[] = [
+  { label: "Construction", href: "/all-equipment?category=construction" },
+  { label: "Photography", href: "/all-equipment?category=photography" },
+  { label: "Vehicles", href: "/all-equipment?category=vehicles-transportation" },
+  { label: "Agriculture", href: "/all-equipment?category=agriculture" },
+  { label: "Electronics", href: "/all-equipment?category=electronics" },
+  { label: "Event Equipment", href: "/all-equipment?category=event" },
+];
+
+const supportLinks: FooterLink[] = [
+  { label: "How It Works", href: "/how-it-works" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Cookie Policy", href: "/cookie-policy" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const contactDetails = [
@@ -134,9 +151,9 @@ export default function Footer() {
       className="border-t border-border bg-[#F8FAFC] dark:bg-[#0B1626]"
     >
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 xl:gap-8">
           <div
-            className={reveal()}
+            className={`${reveal()} xl:col-span-2`}
             style={{ transitionDelay: isVisible ? "100ms" : "0ms" }}
           >
             <Link
@@ -199,9 +216,24 @@ export default function Footer() {
             className={reveal()}
             style={{ transitionDelay: isVisible ? "300ms" : "0ms" }}
           >
-            <h3 className="text-sm font-semibold text-foreground">For Users</h3>
+            <h3 className="text-sm font-semibold text-foreground">Categories</h3>
             <ul className="mt-5 space-y-3">
-              {userLinks.map((link) => (
+              {categoryLinks.map((link) => (
+                <FooterLinkItem key={link.label} link={link} />
+              ))}
+            </ul>
+          </div>
+
+          <div
+            className={reveal()}
+            style={{ transitionDelay: isVisible ? "350ms" : "0ms" }}
+          >
+            <h3 className="text-sm font-semibold text-foreground">Support</h3>
+            <ul className="mt-5 space-y-3">
+              {supportLinks.map((link) => (
+                <FooterLinkItem key={link.label} link={link} />
+              ))}
+              {userLinks.slice(1, 3).map((link) => (
                 <FooterLinkItem key={link.label} link={link} />
               ))}
             </ul>
@@ -212,7 +244,7 @@ export default function Footer() {
             style={{ transitionDelay: isVisible ? "400ms" : "0ms" }}
           >
             <h3 className="text-sm font-semibold text-foreground">
-              Contact Information
+              Contact Us
             </h3>
             <ul className="mt-5 space-y-4">
               {contactDetails.map((item) => {
@@ -255,6 +287,15 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+
+      <button
+        type="button"
+        aria-label="Back to top"
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        className="fixed right-5 bottom-5 z-40 inline-flex size-11 items-center justify-center rounded-full bg-[#2563EB] text-white shadow-lg transition-colors hover:bg-[#1D4ED8]"
+      >
+        <ArrowUp aria-hidden="true" className="size-5" />
+      </button>
     </footer>
   );
 }

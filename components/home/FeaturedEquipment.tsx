@@ -1,10 +1,10 @@
-import Link from "next/link"
-import { ArrowRight, PackageSearch } from "lucide-react"
+import { PackageSearch } from "lucide-react"
 
 import EquipmentCard from "@/app/(public)/all-equipment/components/EquipmentCard"
 import { getAllEquipment } from "@/app/lib/actions/public-equipment"
 import type { EquipmentData } from "@/app/Types/equipment"
 import MotionFade from "@/components/home/MotionFade"
+import SectionHeader from "@/components/home/SectionHeader"
 
 export default async function FeaturedEquipment() {
   let equipment: EquipmentData[] = []
@@ -20,27 +20,21 @@ export default async function FeaturedEquipment() {
   return (
     <section
       aria-labelledby="featured-heading"
-      className="border-b border-border bg-background py-16 sm:py-20 lg:py-24"
+      className="border-b border-border bg-background py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <MotionFade className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-accent px-3 py-1.5 text-xs font-semibold tracking-wide text-[#2563EB] dark:text-[#93C5FD]">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#2563EB]" />
-            FEATURED EQUIPMENT
-          </span>
-          <h2
+        <MotionFade>
+          <SectionHeader
             id="featured-heading"
-            className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-tight"
-          >
-            Featured Equipment
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            The latest approved equipment, ready to rent for your next project.
-          </p>
+            title="Featured Equipment"
+            subtitle="Rent the best equipment for your next project"
+            linkHref="/all-equipment"
+            linkLabel="View All Equipment"
+          />
         </MotionFade>
 
         {equipment.length > 0 ? (
-          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {equipment.map((item, index) => (
               <MotionFade
                 key={item._id ?? `${item.name}-${index}`}
@@ -52,7 +46,7 @@ export default async function FeaturedEquipment() {
             ))}
           </div>
         ) : (
-          <div className="mt-14 flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
+          <div className="mt-10 flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-16 text-center">
             <span className="flex size-14 items-center justify-center rounded-2xl bg-accent text-[#2563EB] dark:text-[#93C5FD]">
               <PackageSearch className="size-7" aria-hidden="true" />
             </span>
@@ -69,15 +63,6 @@ export default async function FeaturedEquipment() {
           </div>
         )}
 
-        <div className="mt-10 text-center">
-          <Link
-            href="/all-equipment"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
-          >
-            View All Equipment
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        </div>
       </div>
     </section>
   )

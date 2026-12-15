@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
+  ArrowRight,
   CalendarCheck,
   CreditCard,
   PackageCheck,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import SectionHeader from "@/components/home/SectionHeader";
 
 type Step = {
   number: string;
@@ -21,30 +23,26 @@ type Step = {
 const steps: Step[] = [
   {
     number: "01",
-    title: "Discover Equipment",
-    description:
-      "Browse our wide range of equipment and find the perfect tools for your project.",
+    title: "Find Equipment",
+    description: "Search and compare equipment for your project.",
     icon: Search,
   },
   {
     number: "02",
-    title: "Choose & Book",
-    description:
-      "Select your preferred rental dates, quantity, and submit your booking request.",
+    title: "Book Equipment",
+    description: "Choose dates and quantity.",
     icon: CalendarCheck,
   },
   {
     number: "03",
-    title: "Make Payment",
-    description:
-      "Complete your secure payment through our simple and reliable checkout process.",
+    title: "Secure Payment",
+    description: "Pay safely through Stripe Checkout.",
     icon: CreditCard,
   },
   {
     number: "04",
-    title: "Get Your Equipment",
-    description:
-      "Receive your equipment and start working on your project with confidence.",
+    title: "Start Renting",
+    description: "Get your equipment and get started.",
     icon: PackageCheck,
   },
 ];
@@ -83,43 +81,25 @@ export default function HowItWorks() {
     <section
       ref={sectionRef}
       aria-labelledby="how-it-works-heading"
-      className="border-b border-border bg-background py-16 sm:py-20 lg:py-24"
+      className="border-b border-border bg-background py-14 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div
           className={cn(
-            "mx-auto max-w-2xl text-center",
             revealClass,
-            isVisible
-              ? "translate-y-0 opacity-100"
-              : "translate-y-6 opacity-0",
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
           )}
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#2563EB]/20 bg-accent px-3 py-1.5 text-xs font-semibold tracking-wide text-[#2563EB] dark:text-[#93C5FD]">
-            <span
-              aria-hidden="true"
-              className="size-1.5 rounded-full bg-[#2563EB]"
-            />
-            HOW IT WORKS
-          </span>
-
-          <h2
+          <SectionHeader
             id="how-it-works-heading"
-            className="mt-6 text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-tight"
-          >
-            Rent Equipment in{" "}
-            <span className="text-[#2563EB] dark:text-[#60A5FA]">
-              4 Simple Steps
-            </span>
-          </h2>
-
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Getting the right equipment has never been easier. Follow these
-            simple steps and get started with Equipora.
-          </p>
+            title="How It Works"
+            subtitle="Renting equipment is easy and simple"
+            linkHref="/how-it-works"
+            linkLabel="Learn More"
+          />
         </div>
 
-        <div className="relative mt-14">
+        <div className="relative mt-10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-12 hidden h-px bg-border lg:block"
@@ -140,6 +120,7 @@ export default function HowItWorks() {
                 <li
                   key={step.number}
                   className={cn(
+                    "relative",
                     revealClass,
                     isVisible
                       ? "translate-y-0 opacity-100"
@@ -166,6 +147,12 @@ export default function HowItWorks() {
                       {step.description}
                     </p>
                   </article>
+                  {index !== steps.length - 1 && (
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="absolute top-1/2 -right-4 z-10 hidden size-5 -translate-y-1/2 text-[#2563EB] lg:block dark:text-[#60A5FA]"
+                    />
+                  )}
                 </li>
               );
             })}

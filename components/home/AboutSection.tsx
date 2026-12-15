@@ -22,7 +22,7 @@ type Feature = {
 
 const stats = [
   { value: "9", label: "Equipment Categories" },
-  { value: "64", label: "Districts Covered" },
+  { value: "3", label: "User Roles" },
   { value: "3", label: "Rental Types" },
 ];
 
