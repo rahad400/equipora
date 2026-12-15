@@ -271,28 +271,11 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
           </div>
         </header>
 
-        {/* Search and Filters */}
+        {/* Filters (search is in the navbar) */}
         <div className="mt-8 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-            {/* Search */}
-            <div className="relative flex-1">
-              <Search
-                className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
-                aria-hidden="true"
-              />
-
-              <input
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by name or location..."
-                aria-label="Search equipment by name or location"
-                className={cn(inputClass, "pr-4 pl-10")}
-              />
-            </div>
-
             {/* Category, Availability and Sorting */}
-            <div className="grid gap-3 sm:grid-cols-3 lg:w-[560px]">
+            <div className="grid w-full gap-3 sm:grid-cols-3">
               {/* Category */}
               <div className="relative">
                 <select
