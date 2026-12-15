@@ -28,13 +28,13 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const inputClass =
-  "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#FF8A00] focus-visible:outline-2 focus-visible:outline-[#FF8A00]"
+  "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
 const textareaClass =
-  "min-h-28 w-full resize-none rounded-xl border border-input bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#FF8A00] focus-visible:outline-2 focus-visible:outline-[#FF8A00]"
+  "min-h-28 w-full resize-none rounded-xl border border-input bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
 const labelClass = "mb-2 block text-sm font-medium text-foreground"
 const cardClass = "rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
 const sectionIconClass =
-  "flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white"
+  "flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]"
 
 const EquipmentPage = () => {
   const router = useRouter()
@@ -245,7 +245,7 @@ const EquipmentPage = () => {
         variant="ghost"
         size="sm"
         onClick={() => router.push("/dashboard/owner/my-equipment")}
-        className="-ml-2 gap-2 text-muted-foreground hover:text-[#C26200] dark:hover:text-[#FF8A00]"
+        className="-ml-2 gap-2 text-muted-foreground hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
       >
         <ArrowLeft aria-hidden="true" className="size-4" />
         Back
@@ -254,7 +254,7 @@ const EquipmentPage = () => {
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm">
         <Link
           href="/dashboard"
-          className="text-muted-foreground transition-colors hover:text-[#C26200] dark:hover:text-[#FF8A00]"
+          className="text-muted-foreground transition-colors hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
         >
           Dashboard
         </Link>
@@ -561,7 +561,7 @@ const EquipmentPage = () => {
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "upload"
-                    ? "border-[#FF8A00] bg-[#FF8A00]/10 text-[#9A5200] dark:text-[#FF8A00]"
+                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#9A5200] dark:text-[#93C5FD]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -578,7 +578,7 @@ const EquipmentPage = () => {
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "url"
-                    ? "border-[#FF8A00] bg-[#FF8A00]/10 text-[#9A5200] dark:text-[#FF8A00]"
+                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#9A5200] dark:text-[#93C5FD]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -588,8 +588,8 @@ const EquipmentPage = () => {
             </div>
 
             {imageType === "upload" && (
-              <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/30 p-6 text-center transition-colors hover:border-[#FF8A00]/60 hover:bg-accent">
-                <span className="flex size-12 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
+              <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/30 p-6 text-center transition-colors hover:border-[#2563EB]/60 hover:bg-accent">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]">
                   <ImagePlus aria-hidden="true" className="size-6" />
                 </span>
 
@@ -639,7 +639,7 @@ const EquipmentPage = () => {
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="text-sm font-medium text-[#C26200] transition-colors hover:text-[#9A5200] dark:text-[#FF8A00] dark:hover:text-[#FFB04D]"
+                        className="text-sm font-medium text-[#2563EB] transition-colors hover:text-[#9A5200] dark:text-[#93C5FD] dark:hover:text-[#FFB04D]"
                       >
                         Replace
                       </button>
@@ -682,8 +682,8 @@ const EquipmentPage = () => {
           </section>
 
           {/* New listings wait for admin approval before going live. */}
-          <section className="flex gap-3 rounded-2xl border border-[#FF8A00]/40 bg-[#FF8A00]/10 p-5">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8A00]/20 text-[#9A5200] dark:text-[#FF8A00]">
+          <section className="flex gap-3 rounded-2xl border border-[#2563EB]/40 bg-[#2563EB]/10 p-5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/20 text-[#9A5200] dark:text-[#93C5FD]">
               <Clock3 aria-hidden="true" className="size-5" />
             </span>
             <div>
@@ -712,7 +712,7 @@ const EquipmentPage = () => {
           <Button
             type="submit"
             disabled={loading}
-            className="h-11 rounded-xl bg-[#FF8A00] px-6 font-semibold text-[#0B1F3A] transition-colors hover:bg-[#E67A00]"
+            className="h-11 rounded-xl bg-[#2563EB] px-6 font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
           >
             {loading && (
               <Loader2 aria-hidden="true" className="size-4 animate-spin" />

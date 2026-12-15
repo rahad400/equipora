@@ -28,9 +28,9 @@ import {
 import { Button } from "@/components/ui/button"
 
 const searchInputClass =
-  "h-10 w-full rounded-xl border border-border bg-background pr-3 pl-9 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/25"
+  "h-10 w-full rounded-xl border border-border bg-background pr-3 pl-9 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25"
 const filterSelectClass =
-  "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/25 sm:w-auto"
+  "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 sm:w-auto"
 
 // Collect the status values that really exist in the data, so the filter
 // never offers a status no booking has.

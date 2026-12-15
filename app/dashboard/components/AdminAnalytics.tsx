@@ -38,7 +38,7 @@ const statusColors: Record<string, string> = {
   confirmed: "#2563EB",
   approved: "#0EA5E9",
   paid: "#10B981",
-  pending: "#FF8A00",
+  pending: "#2563EB",
   cancelled: "#E11D48",
   rejected: "#F43F5E",
 }
@@ -143,7 +143,7 @@ export default function AdminAnalytics() {
         {analytics.pendingApprovals > 0 && (
           <Link
             href="/dashboard/admin/equipment?status=pending"
-            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#FF8A00] px-4 text-sm font-semibold text-[#0B1F3A] shadow-sm transition-colors hover:bg-[#FF9A26]"
+            className="inline-flex h-10 items-center gap-2 rounded-full bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
           >
             <Hourglass aria-hidden="true" className="size-4" />
             Review {analytics.pendingApprovals} pending approval
@@ -199,13 +199,13 @@ export default function AdminAnalytics() {
           title="Monthly Bookings"
           data={monthlyData}
           valueKey="bookings"
-          barClassName="bg-[#142D4E] dark:bg-[#3B6EA5]"
+          barClassName="bg-[#2563EB] dark:bg-[#60A5FA]"
         />
         <MonthlyBarChart
           title="Monthly Revenue"
           data={monthlyData}
           valueKey="revenue"
-          barClassName="bg-[#FF8A00]"
+          barClassName="bg-[#2563EB]"
         />
       </div>
 

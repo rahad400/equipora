@@ -49,7 +49,7 @@ export default function MyEquipmentCard({
     .join(" · ")
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-sm transition-all duration-200 hover:border-[#FF8A00]/50 hover:shadow-md">
+    <article className="group overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-sm transition-all duration-200 hover:border-[#2563EB]/50 hover:shadow-md">
       <div className="flex flex-col sm:flex-row">
         {/* Equipment Image */}
         <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-muted sm:aspect-auto sm:w-56 md:w-64">
@@ -106,7 +106,7 @@ export default function MyEquipmentCard({
                 </span>
               </div>
 
-              <p className="text-lg font-bold text-[#C26200] dark:text-[#FF8A00]">
+              <p className="text-lg font-bold text-[#2563EB] dark:text-[#93C5FD]">
                 ${formatPrice(equipment.price)}
                 <span className="ml-1 text-xs font-medium text-muted-foreground">
                   / {rentalUnit}

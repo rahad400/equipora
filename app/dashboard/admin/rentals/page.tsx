@@ -10,12 +10,12 @@ export const metadata = {
 export default function Page() {
   return (
     <div className="space-y-6">
-      <div className="flex items-center gap-4 border-l-4 border-[#FF8A00] pl-4">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#142D4E] text-white shadow-sm dark:bg-[#FF8A00] dark:text-[#0B1F3A]">
+      <div className="flex items-center gap-4 border-l-4 border-[#2563EB] pl-4">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-sm">
           <ClipboardList aria-hidden="true" className="size-5" />
         </span>
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight text-[#0B1F3A] dark:text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-foreground">
             All Rentals
           </h1>
           <p className="mt-1 text-sm text-muted-foreground">

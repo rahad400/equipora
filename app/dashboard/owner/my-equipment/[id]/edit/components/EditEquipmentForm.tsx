@@ -40,13 +40,13 @@ type EditEquipmentFormProps = {
 }
 
 const inputClass =
-  "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#FF8A00] focus-visible:outline-2 focus-visible:outline-[#FF8A00]"
+  "h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
 const textareaClass =
-  "min-h-28 w-full resize-none rounded-xl border border-input bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#FF8A00] focus-visible:outline-2 focus-visible:outline-[#FF8A00]"
+  "min-h-28 w-full resize-none rounded-xl border border-input bg-background p-3.5 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
 const labelClass = "mb-2 block text-sm font-medium text-foreground"
 const cardClass = "rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
 const sectionIconClass =
-  "flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white"
+  "flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]"
 
 const categoryOptions = equipmentCategories
 
@@ -384,7 +384,7 @@ export default function EditEquipmentForm({
       href={`/dashboard/owner/my-equipment/${equipmentId}`}
       className={cn(
         buttonVariants({ variant: "ghost", size: "sm" }),
-        "-ml-2 w-fit gap-2 rounded-xl text-muted-foreground hover:text-[#C26200] dark:hover:text-[#FF8A00]"
+        "-ml-2 w-fit gap-2 rounded-xl text-muted-foreground hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
       )}
     >
       <ArrowLeft aria-hidden="true" className="size-4" />
@@ -429,7 +429,7 @@ export default function EditEquipmentForm({
             href="/login"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-6 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+              "mt-6 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
             )}
           >
             Go to Login
@@ -461,7 +461,7 @@ export default function EditEquipmentForm({
             <Button
               type="button"
               onClick={handleRetry}
-              className="h-10 gap-2 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+              className="h-10 gap-2 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
             >
               <RotateCcw aria-hidden="true" className="size-4" />
               Try Again
@@ -490,7 +490,7 @@ export default function EditEquipmentForm({
           href="/dashboard/owner/my-equipment"
           className={cn(
             buttonVariants({ variant: "ghost", size: "sm" }),
-            "-ml-2 w-fit gap-2 rounded-xl text-muted-foreground hover:text-[#C26200] dark:hover:text-[#FF8A00]"
+            "-ml-2 w-fit gap-2 rounded-xl text-muted-foreground hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
           )}
         >
           <ArrowLeft aria-hidden="true" className="size-4" />
@@ -498,7 +498,7 @@ export default function EditEquipmentForm({
         </Link>
 
         <div className="flex min-h-[340px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center shadow-sm">
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
+          <span className="flex size-16 items-center justify-center rounded-2xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]">
             <PackageSearch aria-hidden="true" className="size-8" />
           </span>
 
@@ -515,7 +515,7 @@ export default function EditEquipmentForm({
             href="/dashboard/owner/my-equipment"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-6 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+              "mt-6 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
             )}
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
@@ -550,14 +550,14 @@ export default function EditEquipmentForm({
       >
         <Link
           href="/dashboard/owner/my-equipment"
-          className="text-muted-foreground transition-colors hover:text-[#C26200] dark:hover:text-[#FF8A00]"
+          className="text-muted-foreground transition-colors hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
         >
           My Equipment
         </Link>
         <span className="text-muted-foreground/60">/</span>
         <Link
           href={`/dashboard/owner/my-equipment/${equipmentId}`}
-          className="text-muted-foreground transition-colors hover:text-[#C26200] dark:hover:text-[#FF8A00]"
+          className="text-muted-foreground transition-colors hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
         >
           {existingEquipment?.name || "Equipment Details"}
         </Link>
@@ -875,7 +875,7 @@ export default function EditEquipmentForm({
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "upload"
-                    ? "border-[#FF8A00] bg-[#FF8A00]/10 text-[#9A5200] dark:text-[#FF8A00]"
+                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#9A5200] dark:text-[#93C5FD]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -889,7 +889,7 @@ export default function EditEquipmentForm({
                 className={cn(
                   "inline-flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors",
                   imageType === "url"
-                    ? "border-[#FF8A00] bg-[#FF8A00]/10 text-[#9A5200] dark:text-[#FF8A00]"
+                    ? "border-[#2563EB] bg-[#2563EB]/10 text-[#9A5200] dark:text-[#93C5FD]"
                     : "border-border text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}
               >
@@ -899,8 +899,8 @@ export default function EditEquipmentForm({
             </div>
 
             {imageType === "upload" && (
-              <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/30 p-6 text-center transition-colors hover:border-[#FF8A00]/60 hover:bg-accent">
-                <span className="flex size-12 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
+              <label className="flex min-h-40 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/30 p-6 text-center transition-colors hover:border-[#2563EB]/60 hover:bg-accent">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]">
                   <ImagePlus aria-hidden="true" className="size-6" />
                 </span>
 
@@ -992,7 +992,7 @@ export default function EditEquipmentForm({
           <Button
             type="submit"
             disabled={isSaving}
-            className="h-11 gap-2 rounded-xl bg-[#FF8A00] px-6 font-semibold text-[#0B1F3A] transition-colors hover:bg-[#E67A00]"
+            className="h-11 gap-2 rounded-xl bg-[#2563EB] px-6 font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
           >
             {isSaving ? (
               <Loader2 aria-hidden="true" className="size-4 animate-spin" />

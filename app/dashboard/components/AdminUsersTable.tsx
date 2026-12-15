@@ -28,9 +28,9 @@ const roleOptions = [
 ]
 
 const searchInputClass =
-  "h-10 w-full rounded-xl border border-border bg-background pr-3 pl-9 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/25"
+  "h-10 w-full rounded-xl border border-border bg-background pr-3 pl-9 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25"
 const filterSelectClass =
-  "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/25 sm:w-auto"
+  "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 sm:w-auto"
 
 // Role pill colors: orange for admin, navy for owner, plain for customer.
 function RoleBadge({ role }: { role: string }) {
@@ -38,10 +38,10 @@ function RoleBadge({ role }: { role: string }) {
   let colorClass = "border-border bg-muted text-muted-foreground"
   if (value === "admin") {
     colorClass =
-      "border-[#FF8A00]/40 bg-[#FF8A00]/10 text-[#B45F00] dark:text-[#FFB04D]"
+      "border-[#2563EB]/40 bg-[#2563EB]/10 text-[#B45F00] dark:text-[#FFB04D]"
   } else if (value === "owner") {
     colorClass =
-      "border-[#142D4E]/25 bg-[#142D4E]/10 text-[#142D4E] dark:border-white/25 dark:bg-white/10 dark:text-white"
+      "border-[#2563EB]/25 bg-[#2563EB]/10 text-[#2563EB] dark:border-[#60A5FA]/40 dark:bg-[#2563EB]/15 dark:text-[#93C5FD]"
   }
 
   return (
@@ -288,7 +288,7 @@ export default function AdminUsersTable() {
                         <span className="font-medium text-foreground">
                           {user.name}
                           {isSelf && (
-                            <span className="ml-2 rounded-full bg-[#FF8A00]/15 px-2 py-0.5 text-xs font-semibold text-[#B45F00] dark:text-[#FFB04D]">
+                            <span className="ml-2 rounded-full bg-[#2563EB]/15 px-2 py-0.5 text-xs font-semibold text-[#B45F00] dark:text-[#FFB04D]">
                               you
                             </span>
                           )}
@@ -323,7 +323,7 @@ export default function AdminUsersTable() {
                               : undefined
                           }
                           aria-label={`Change role for ${user.name}`}
-                          className="h-9 rounded-lg border border-input bg-background px-2.5 text-sm text-foreground outline-none focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/25 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="h-9 rounded-lg border border-input bg-background px-2.5 text-sm text-foreground outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 disabled:cursor-not-allowed disabled:opacity-60"
                         >
                           {roleOptions.map((option) => (
                             <option key={option.value} value={option.value}>

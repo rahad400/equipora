@@ -58,7 +58,7 @@ const sortOptions: { value: SortOption; label: string }[] = [
 ]
 
 const inputClass =
-  "h-10 w-full rounded-xl border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#FF8A00] focus-visible:outline-2 focus-visible:outline-[#FF8A00]"
+  "h-10 w-full rounded-xl border border-input bg-background text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
 
 const selectClass = cn(inputClass, "appearance-none pr-9 pl-3.5")
 
@@ -327,7 +327,7 @@ export default function MyEquipmentList() {
         label: "Total Equipment",
         value: equipment.length,
         icon: Package,
-        iconBoxClass: "bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white",
+        iconBoxClass: "bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]",
       },
       {
         label: "Available Equipment",
@@ -340,7 +340,7 @@ export default function MyEquipmentList() {
         label: "Pending Approval",
         value: pending,
         icon: Clock3,
-        iconBoxClass: "bg-[#FF8A00]/10 text-[#C26200] dark:text-[#FF8A00]",
+        iconBoxClass: "bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]",
       },
     ]
   }, [equipment])
@@ -473,7 +473,7 @@ export default function MyEquipmentList() {
         <Button
           type="button"
           onClick={handleRetry}
-          className="mt-6 h-10 gap-2 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+          className="mt-6 h-10 gap-2 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
         >
           <RotateCcw aria-hidden="true" className="size-4" />
           Try Again
@@ -498,7 +498,7 @@ export default function MyEquipmentList() {
             return (
               <div
                 key={stat.label}
-                className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF8A00]/40 hover:shadow-md"
+                className="rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/40 hover:shadow-md"
               >
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-sm font-medium text-muted-foreground">
@@ -642,7 +642,7 @@ export default function MyEquipmentList() {
               variant="ghost"
               size="sm"
               onClick={clearFilters}
-              className="h-10 shrink-0 gap-1.5 rounded-xl px-3 text-muted-foreground hover:text-[#C26200] dark:hover:text-[#FF8A00]"
+              className="h-10 shrink-0 gap-1.5 rounded-xl px-3 text-muted-foreground hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
             >
               <X aria-hidden="true" className="size-4" />
               Clear Filters
@@ -702,7 +702,7 @@ export default function MyEquipmentList() {
         </div>
       ) : (
         <div className="flex min-h-[280px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center">
-          <span className="flex size-14 items-center justify-center rounded-2xl bg-[#FF8A00]/10 text-[#C26200] dark:text-[#FF8A00]">
+          <span className="flex size-14 items-center justify-center rounded-2xl bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]">
             <PackageSearch aria-hidden="true" className="size-7" />
           </span>
 
@@ -718,7 +718,7 @@ export default function MyEquipmentList() {
           <Button
             type="button"
             onClick={clearFilters}
-            className="mt-5 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+            className="mt-5 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
           >
             Clear Filters
           </Button>

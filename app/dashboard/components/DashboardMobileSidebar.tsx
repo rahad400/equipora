@@ -22,7 +22,7 @@ export default function DashboardMobileSidebar({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-72 max-w-[85vw] border-r-0 bg-[#0B1F3A] p-0 text-white sm:max-w-sm [&_[data-slot=sheet-close]]:text-white [&_[data-slot=sheet-close]]:hover:bg-white/10 [&_[data-slot=sheet-close]]:hover:text-white"
+        className="w-72 max-w-[85vw] border-r-0 bg-card p-0 text-foreground sm:max-w-sm [&_[data-slot=sheet-close]]:text-muted-foreground [&_[data-slot=sheet-close]]:hover:bg-muted [&_[data-slot=sheet-close]]:hover:text-foreground"
       >
         <SheetTitle className="sr-only">Dashboard navigation</SheetTitle>
         <DashboardSidebar

@@ -18,19 +18,18 @@ import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
 import { cn } from "@/lib/utils"
 
-// Dashboard palette (dashboard pages only):
-//   Primary navy   #0B1F3A
-//   Secondary navy #142D4E
-//   Accent orange  #FF8A00 (fills; #E67A00 for small orange text on white)
+// Dashboard palette: the website's own colors.
+//   Brand blue #2563EB (hover #1D4ED8, light accents #60A5FA/#93C5FD)
+//   Dark accent #142D4E only where it already existed (avatar, overlays)
 
 export const tableWrapClass =
   "overflow-x-auto rounded-3xl border border-border bg-card shadow-sm"
 export const tableClass = "w-full min-w-[720px] text-left text-sm"
 export const tableHeadClass =
-  "border-b border-border bg-[#0B1F3A]/[0.04] text-xs font-semibold tracking-wide text-muted-foreground uppercase dark:bg-white/5"
+  "border-b border-border bg-muted/60 text-xs font-semibold tracking-wide text-muted-foreground uppercase dark:bg-white/5"
 export const tableCellClass = "px-4 py-3 align-middle"
 export const tableRowClass =
-  "border-b border-border/60 transition-colors last:border-0 hover:bg-[#FF8A00]/[0.04]"
+  "border-b border-border/60 transition-colors last:border-0 hover:bg-[#2563EB]/[0.04]"
 
 export function formatMoney(amount: number) {
   const safeAmount = Number.isFinite(amount) ? amount : 0
@@ -61,7 +60,7 @@ export function StatusBadge({ value }: { value?: string }) {
     completed:
       "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
     confirmed:
-      "border-[#142D4E]/30 bg-[#142D4E]/10 text-[#142D4E] dark:border-white/30 dark:bg-white/10 dark:text-white",
+      "border-[#2563EB]/30 bg-[#2563EB]/10 text-[#2563EB] dark:border-[#60A5FA]/40 dark:bg-[#2563EB]/15 dark:text-[#93C5FD]",
     pending:
       "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
     rejected:
@@ -95,8 +94,8 @@ export function DashboardPageHeader({
 }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="border-l-4 border-[#FF8A00] pl-4">
-        <h1 className="text-2xl font-bold tracking-tight text-[#0B1F3A] sm:text-3xl dark:text-white">
+      <div className="border-l-4 border-[#2563EB] pl-4">
+        <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl dark:text-white">
           {title}
         </h1>
         {description && (
@@ -137,7 +136,7 @@ export function SearchFilterBar({
           onChange={(event) => onSearchChange(event.target.value)}
           placeholder={placeholder}
           aria-label={placeholder}
-          className="h-11 w-full rounded-full border border-border bg-muted/60 pr-4 pl-11 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#FF8A00] focus:bg-card focus:ring-2 focus:ring-[#FF8A00]/25 dark:focus:bg-background"
+          className="h-11 w-full rounded-full border border-border bg-muted/60 pr-4 pl-11 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#2563EB] focus:bg-card focus:ring-2 focus:ring-[#2563EB]/25 dark:focus:bg-background"
         />
       </div>
 
@@ -165,14 +164,14 @@ const statToneStyles: Record<
     accent: "bg-emerald-500",
   },
   navy: {
-    icon: "bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white",
-    lineClass: "stroke-[#142D4E] dark:stroke-[#7FB0E6]",
-    accent: "bg-[#142D4E] dark:bg-[#7FB0E6]",
+    icon: "bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]",
+    lineClass: "stroke-[#2563EB] dark:stroke-[#60A5FA]",
+    accent: "bg-[#2563EB] dark:bg-[#60A5FA]",
   },
   orange: {
-    icon: "bg-[#FF8A00]/15 text-[#E67A00] dark:text-[#FF8A00]",
-    lineClass: "stroke-[#FF8A00]",
-    accent: "bg-[#FF8A00]",
+    icon: "bg-slate-500/10 text-slate-600 dark:bg-white/10 dark:text-slate-300",
+    lineClass: "stroke-slate-400 dark:stroke-slate-500",
+    accent: "bg-slate-400 dark:bg-slate-500",
   },
 }
 
@@ -251,7 +250,7 @@ export function StatCard({
         )}
       </div>
       <p className="mt-4 text-sm font-medium text-muted-foreground">{label}</p>
-      <p className="mt-1 text-3xl font-bold tracking-tight text-[#0B1F3A] dark:text-white">
+      <p className="mt-1 text-3xl font-bold tracking-tight text-foreground">
         {value}
       </p>
       {subtext && (
@@ -282,8 +281,8 @@ export function WelcomeHeader({
 
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="border-l-4 border-[#FF8A00] pl-4">
-        <h1 className="text-2xl font-bold tracking-tight text-[#0B1F3A] sm:text-3xl dark:text-white">
+      <div className="border-l-4 border-[#2563EB] pl-4">
+        <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl dark:text-white">
           Welcome back, {firstName}!
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
@@ -294,7 +293,7 @@ export function WelcomeHeader({
         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-muted-foreground shadow-sm">
           <CalendarDays
             aria-hidden="true"
-            className="size-4 text-[#E67A00] dark:text-[#FF8A00]"
+            className="size-4 text-[#1D4ED8] dark:text-[#93C5FD]"
           />
           {today}
         </span>
@@ -322,12 +321,12 @@ export function RecentRentalsList({
   return (
     <section className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-[#0B1F3A] dark:text-white">
+        <h2 className="text-base font-semibold text-foreground">
           {title}
         </h2>
         <Link
           href={viewAllHref}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[#E67A00] hover:underline dark:text-[#FF8A00]"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-[#1D4ED8] hover:underline dark:text-[#93C5FD]"
         >
           View all
           <ArrowRight aria-hidden="true" className="size-4" />
@@ -387,7 +386,7 @@ export function PromoCard({
         sizes="(max-width: 1280px) 100vw, 400px"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A]/90 via-[#142D4E]/60 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#142D4E]/90 via-[#142D4E]/60 to-transparent" />
       <div className="relative flex min-h-56 flex-col justify-center p-6">
         <h2 className="max-w-56 text-2xl font-bold tracking-tight text-white">
           {title}
@@ -395,7 +394,7 @@ export function PromoCard({
         <p className="mt-2 max-w-56 text-sm text-white/85">{description}</p>
         <Link
           href={href}
-          className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#FF8A00] px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] shadow-sm transition-colors hover:bg-[#FF9A26]"
+          className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#2563EB] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
         >
           {buttonLabel}
           <ArrowRight aria-hidden="true" className="size-4" />
@@ -411,7 +410,7 @@ export function MonthlyBarChart({
   title,
   data,
   valueKey,
-  barClassName = "bg-[#FF8A00]",
+  barClassName = "bg-[#2563EB]",
 }: {
   title: string
   data: MonthlyStat[]
@@ -422,7 +421,7 @@ export function MonthlyBarChart({
 
   return (
     <section className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
-      <h2 className="text-base font-semibold text-[#0B1F3A] dark:text-white">
+      <h2 className="text-base font-semibold text-foreground">
         {title}
       </h2>
 
@@ -444,7 +443,7 @@ export function MonthlyBarChart({
                 <span className="text-xs font-semibold text-foreground">
                   {valueKey === "revenue" ? formatMoney(value) : value}
                 </span>
-                <div className="flex h-32 w-full items-end rounded-lg bg-[#142D4E]/[0.06] dark:bg-white/5">
+                <div className="flex h-32 w-full items-end rounded-lg bg-muted/60 dark:bg-white/5">
                   <div
                     className={cn(
                       "w-full rounded-t-lg transition-all duration-500",
@@ -502,16 +501,16 @@ export function MonthlyLineChart({
   return (
     <section className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-[#0B1F3A] dark:text-white">
+        <h2 className="text-base font-semibold text-foreground">
           {title}
         </h2>
         <div className="flex items-center gap-4 text-xs font-medium text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-[#142D4E] dark:bg-[#7FB0E6]" />
+            <span className="size-2.5 rounded-full bg-[#2563EB] dark:bg-[#60A5FA]" />
             Bookings
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="size-2.5 rounded-full bg-[#FF8A00]" />
+            <span className="size-2.5 rounded-full bg-slate-400" />
             Revenue
           </span>
           <span className="rounded-full bg-muted px-3 py-1">
@@ -546,7 +545,7 @@ export function MonthlyLineChart({
             <polyline
               points={toPointString(revenuePoints)}
               fill="none"
-              stroke="#FF8A00"
+              stroke="#94A3B8"
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -557,7 +556,7 @@ export function MonthlyLineChart({
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className="stroke-[#142D4E] dark:stroke-[#7FB0E6]"
+              className="stroke-[#2563EB] dark:stroke-[#60A5FA]"
             />
             {bookingPoints.map((point) => (
               <circle
@@ -565,7 +564,7 @@ export function MonthlyLineChart({
                 cx={point.x}
                 cy={point.y}
                 r="4"
-                className="fill-[#142D4E] dark:fill-[#7FB0E6]"
+                className="fill-[#2563EB] dark:fill-[#60A5FA]"
               >
                 <title>{`${point.item.label}: ${point.item.bookings} bookings`}</title>
               </circle>
@@ -576,7 +575,7 @@ export function MonthlyLineChart({
                 cx={point.x}
                 cy={point.y}
                 r="4"
-                fill="#FF8A00"
+                fill="#94A3B8"
               >
                 <title>{`${point.item.label}: ${formatMoney(point.item.revenue)} revenue`}</title>
               </circle>
@@ -601,8 +600,8 @@ export type DonutChartItem = {
 
 // Colors used when a donut/bar item does not bring its own color.
 const chartColors = [
-  "#2F5DA3",
-  "#FF8A00",
+  "#2563EB",
+  "#94A3B8",
   "#059669",
   "#2563EB",
   "#F59E0B",
@@ -650,7 +649,7 @@ export function DonutChart({
 
   return (
     <section className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
-      <h2 className="text-base font-semibold text-[#0B1F3A] dark:text-white">
+      <h2 className="text-base font-semibold text-foreground">
         {title}
       </h2>
 
@@ -768,7 +767,7 @@ export function DonutChart({
 }
 
 // Horizontal bars for grouped counts, for example equipment per category.
-// Bars alternate orange and navy. Safe when every value is 0.
+// Bars alternate brand blue and slate. Safe when every value is 0.
 export function HorizontalBarList({
   title,
   data,
@@ -781,9 +780,9 @@ export function HorizontalBarList({
   const total = data.reduce((sum, item) => sum + Math.max(item.value, 0), 0)
   const maxValue = Math.max(...data.map((item) => item.value), 1)
   const barClasses = [
-    "bg-[#FF8A00]",
-    "bg-[#142D4E] dark:bg-[#3B6EA5]",
     "bg-[#2563EB]",
+    "bg-slate-400 dark:bg-slate-500",
+    "bg-[#60A5FA]",
     "bg-emerald-500",
     "bg-amber-500",
     "bg-rose-500",
@@ -793,7 +792,7 @@ export function HorizontalBarList({
 
   return (
     <section className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-6">
-      <h2 className="text-base font-semibold text-[#0B1F3A] dark:text-white">
+      <h2 className="text-base font-semibold text-foreground">
         {title}
       </h2>
 
@@ -819,7 +818,7 @@ export function HorizontalBarList({
                     </span>
                   </span>
                 </div>
-                <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-[#142D4E]/[0.08] dark:bg-white/10">
+                <div className="mt-1.5 h-2.5 overflow-hidden rounded-full bg-muted dark:bg-white/10">
                   <div
                     className={cn(
                       "h-full rounded-full transition-all duration-500",
@@ -867,7 +866,7 @@ function ModalShell({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F3A]/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -907,7 +906,7 @@ export function ConfirmDialog({
 }) {
   return (
     <ModalShell open={open} title={title} onClose={onCancel}>
-      <h2 className="text-lg font-semibold text-[#0B1F3A] dark:text-white">
+      <h2 className="text-lg font-semibold text-foreground">
         {title}
       </h2>
       {description && (
@@ -933,7 +932,7 @@ export function ConfirmDialog({
             "h-10 rounded-full px-5 text-sm font-semibold shadow-sm transition-colors disabled:opacity-50",
             destructive
               ? "bg-destructive text-white hover:bg-destructive/90"
-              : "bg-[#FF8A00] text-[#0B1F3A] hover:bg-[#FF9A26]"
+              : "bg-[#2563EB] text-white hover:bg-[#1D4ED8]"
           )}
         >
           {isConfirming ? "Please wait..." : confirmLabel}
@@ -974,7 +973,7 @@ export function RentalDetailsDialog({
         <>
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <h2 className="text-lg font-semibold text-[#0B1F3A] dark:text-white">
+              <h2 className="text-lg font-semibold text-foreground">
                 Rental Details
               </h2>
               <p className="mt-0.5 truncate text-sm text-muted-foreground">
@@ -1051,7 +1050,7 @@ export function RentalDetailsDialog({
           <button
             type="button"
             onClick={onClose}
-            className="mt-6 h-10 w-full rounded-full bg-[#FF8A00] text-sm font-semibold text-[#0B1F3A] shadow-sm transition-colors hover:bg-[#FF9A26]"
+            className="mt-6 h-10 w-full rounded-full bg-[#2563EB] text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
           >
             Close
           </button>
@@ -1108,11 +1107,11 @@ export function DashboardEmpty({
 }) {
   return (
     <div className="rounded-3xl border border-dashed border-border bg-card px-6 py-14 text-center">
-      <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-[#FF8A00]/15 text-[#E67A00] dark:text-[#FF8A00]">
+      <span className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-[#2563EB]/15 text-[#1D4ED8] dark:text-[#93C5FD]">
         <Icon aria-hidden="true" className="size-6" />
       </span>
       {title && (
-        <p className="mt-4 text-base font-semibold text-[#0B1F3A] dark:text-white">
+        <p className="mt-4 text-base font-semibold text-foreground">
           {title}
         </p>
       )}

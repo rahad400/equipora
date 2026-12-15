@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 export default function EmptyEquipment() {
   return (
     <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center shadow-sm">
-      <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
+      <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]">
         <PackageSearch aria-hidden="true" className="size-8" />
       </div>
 
@@ -23,7 +23,7 @@ export default function EmptyEquipment() {
         href="/dashboard/owner/equipment/new"
         className={cn(
           buttonVariants({ size: "lg" }),
-          "mt-6 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] shadow-sm hover:bg-[#E67A00]"
+          "mt-6 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white shadow-sm hover:bg-[#1D4ED8]"
         )}
       >
         <Plus aria-hidden="true" className="size-4" />

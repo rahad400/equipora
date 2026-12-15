@@ -39,8 +39,8 @@ function getAvailabilityInfo(availability: string) {
     return {
       label: "Rented",
       badgeClass:
-        "border-[#142D4E]/30 bg-[#142D4E]/10 text-[#142D4E] dark:border-white/30 dark:bg-white/10 dark:text-white",
-      dotClass: "bg-[#FF8A00]",
+        "border-[#2563EB]/30 bg-[#2563EB]/10 text-[#2563EB] dark:border-[#60A5FA]/40 dark:bg-[#2563EB]/15 dark:text-[#93C5FD]",
+      dotClass: "bg-[#2563EB]",
     }
   }
 
@@ -123,7 +123,7 @@ export default function FavoritesTable() {
   if (favorites.length === 0) {
     return (
       <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center shadow-sm">
-        <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-[#FF8A00]/10 text-[#C26200] dark:text-[#FF8A00]">
+        <div className="mb-5 flex size-16 items-center justify-center rounded-2xl bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]">
           <Heart aria-hidden="true" className="size-8" />
         </div>
 
@@ -140,7 +140,7 @@ export default function FavoritesTable() {
           href="/all-equipment"
           className={cn(
             buttonVariants({ size: "lg" }),
-            "mt-6 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] shadow-sm hover:bg-[#E67A00]"
+            "mt-6 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white shadow-sm hover:bg-[#1D4ED8]"
           )}
         >
           Browse Equipment
@@ -191,7 +191,7 @@ function FavoriteCard({
   const rentalUnit = getRentalUnitLabel(getRentalType(equipment.rentalType))
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#FF8A00]/50 hover:shadow-md">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#2563EB]/50 hover:shadow-md">
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
         {showImage ? (
           <Image
@@ -228,7 +228,7 @@ function FavoriteCard({
             {getCategoryLabel(equipment.category)}
           </Badge>
 
-          <p className="shrink-0 text-lg font-bold text-[#C26200] dark:text-[#FF8A00]">
+          <p className="shrink-0 text-lg font-bold text-[#2563EB] dark:text-[#93C5FD]">
             {formatMoney(equipment.price)}
             <span className="ml-1 text-xs font-medium text-muted-foreground">
               / {rentalUnit}
@@ -257,7 +257,7 @@ function FavoriteCard({
               href={`/equipment/${equipment._id}`}
               className={cn(
                 buttonVariants({ size: "sm" }),
-                "h-9 gap-1.5 rounded-lg bg-[#0B1F3A] px-3 text-xs font-semibold text-white hover:bg-[#142D4E] dark:bg-[#142D4E] dark:hover:bg-[#1E3A5F]"
+                "h-9 gap-1.5 rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
               )}
             >
               <Eye aria-hidden="true" className="size-3.5" />

@@ -50,9 +50,9 @@ import DeleteEquipmentDialog from "@/app/dashboard/owner/my-equipment/components
 import { Button } from "@/components/ui/button"
 
 const searchInputClass =
-  "h-10 w-full rounded-xl border border-border bg-background pr-3 pl-9 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/25"
+  "h-10 w-full rounded-xl border border-border bg-background pr-3 pl-9 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25"
 const filterSelectClass =
-  "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-[#FF8A00] focus:ring-2 focus:ring-[#FF8A00]/25 sm:w-auto"
+  "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 sm:w-auto"
 
 // Older listings have no status and count as approved.
 function getStatus(item: EquipmentData) {
@@ -296,7 +296,7 @@ export default function AdminEquipmentTable() {
               aria-pressed={statusFilter === chip.value}
               className={
                 statusFilter === chip.value
-                  ? "rounded-full bg-[#142D4E] px-3 py-1.5 text-xs font-semibold text-white dark:bg-[#FF8A00] dark:text-[#0B1F3A]"
+                  ? "rounded-full bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-white"
                   : "rounded-full border border-border bg-background px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"
               }
             >
@@ -559,7 +559,7 @@ export default function AdminEquipmentTable() {
           {getStatus(viewingItem) === "approved" && viewingItem._id && (
             <Link
               href={`/equipment/${viewingItem._id}`}
-              className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-[#142D4E] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B1F3A] dark:bg-[#FF8A00] dark:text-[#0B1F3A] dark:hover:bg-[#E67C00]"
+              className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]"
             >
               Open public page
               <ExternalLink aria-hidden="true" className="size-4" />

@@ -56,15 +56,14 @@ export default function DashboardSidebar({
   const PanelIcon = panel.icon
 
   return (
-    <div className="flex h-full flex-col border-r border-white/10 bg-gradient-to-b from-[#0B1F3A] to-[#142D4E] text-white">
+    <div className="flex h-full flex-col border-r border-border bg-card text-foreground">
       <div className="shrink-0 px-5 pt-6 pb-5">
-        {/* The logo artwork has dark text, so it sits on a white card to
-            stay readable on the navy sidebar in both themes. */}
+        {/* Logo on a white card so it stays readable in both themes. */}
         <Link
           href="/"
           onClick={onNavigate}
           aria-label="Equipora home"
-          className="inline-flex rounded-2xl bg-white px-3 py-2 shadow-sm"
+          className="inline-flex rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-border"
         >
           <Image
             src={logo}
@@ -72,8 +71,8 @@ export default function DashboardSidebar({
             className="h-auto w-[132px] object-contain"
           />
         </Link>
-        <p className="mt-3 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-white/60 uppercase">
-          <span aria-hidden="true" className="h-px w-5 bg-[#FF8A00]" />
+        <p className="mt-3 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
+          <span aria-hidden="true" className="h-px w-5 bg-[#2563EB]" />
           Equipment Rental
         </p>
       </div>
@@ -82,7 +81,7 @@ export default function DashboardSidebar({
         aria-label="Dashboard navigation"
         className="flex-1 overflow-y-auto px-4 py-2"
       >
-        <p className="px-4 pb-2 text-[11px] font-semibold tracking-[0.14em] text-white/40 uppercase">
+        <p className="px-4 pb-2 text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
           Menu
         </p>
         <ul className="flex flex-col gap-1.5">
@@ -99,8 +98,8 @@ export default function DashboardSidebar({
                   className={cn(
                     "flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-200",
                     isActive
-                      ? "bg-[#FF8A00] font-semibold text-[#0B1F3A] shadow-sm"
-                      : "text-white/70 hover:bg-white/10 hover:text-white"
+                      ? "bg-[#2563EB] font-semibold text-white shadow-sm"
+                      : "text-muted-foreground hover:bg-muted hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
                   )}
                 >
                   <Icon aria-hidden="true" className="size-5 shrink-0" />
@@ -113,18 +112,18 @@ export default function DashboardSidebar({
       </nav>
 
       <div className="shrink-0 space-y-4 px-4 pb-5">
-        <div className="rounded-3xl border border-white/10 bg-white/5 p-4 text-center">
-          <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-[#FF8A00]/15">
-            <PanelIcon aria-hidden="true" className="size-6 text-[#FF8A00]" />
+        <div className="rounded-3xl border border-border bg-muted/50 p-4 text-center">
+          <span className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-[#2563EB]/15">
+            <PanelIcon aria-hidden="true" className="size-6 text-[#2563EB] dark:text-[#93C5FD]" />
           </span>
-          <p className="mt-2 text-sm font-semibold text-white">{panel.title}</p>
-          <p className="mt-1 text-xs leading-relaxed text-white/60">
+          <p className="mt-2 text-sm font-semibold text-foreground">{panel.title}</p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
             {panel.description}
           </p>
         </div>
 
-        <div className="rounded-3xl border border-white/10 bg-white/5 px-3 py-3">
-          <DashboardUserMenu user={user} compact onDark />
+        <div className="rounded-3xl border border-border bg-muted/50 px-3 py-3">
+          <DashboardUserMenu user={user} compact />
         </div>
       </div>
     </div>

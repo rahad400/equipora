@@ -168,7 +168,7 @@ export default function MyEquipmentDetails({
       href="/dashboard/owner/my-equipment"
       className={cn(
         buttonVariants({ variant: "ghost", size: "sm" }),
-        "-ml-2 w-fit gap-2 rounded-xl text-muted-foreground hover:text-[#C26200] dark:hover:text-[#FF8A00]"
+        "-ml-2 w-fit gap-2 rounded-xl text-muted-foreground hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
       )}
     >
       <ArrowLeft aria-hidden="true" className="size-4" />
@@ -223,7 +223,7 @@ export default function MyEquipmentDetails({
             href="/login"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-6 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+              "mt-6 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
             )}
           >
             Go to Login
@@ -255,7 +255,7 @@ export default function MyEquipmentDetails({
             <Button
               type="button"
               onClick={handleRetry}
-              className="h-10 gap-2 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+              className="h-10 gap-2 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
             >
               <RotateCcw aria-hidden="true" className="size-4" />
               Try Again
@@ -282,7 +282,7 @@ export default function MyEquipmentDetails({
       <div className="mx-auto w-full max-w-4xl space-y-6">
         {backButton}
         <div className="flex min-h-[340px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-6 py-12 text-center shadow-sm">
-          <span className="flex size-16 items-center justify-center rounded-2xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
+          <span className="flex size-16 items-center justify-center rounded-2xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]">
             <PackageSearch aria-hidden="true" className="size-8" />
           </span>
 
@@ -299,7 +299,7 @@ export default function MyEquipmentDetails({
             href="/dashboard/owner/my-equipment"
             className={cn(
               buttonVariants({ size: "lg" }),
-              "mt-6 h-10 rounded-xl bg-[#FF8A00] px-5 font-semibold text-[#0B1F3A] hover:bg-[#E67A00]"
+              "mt-6 h-10 rounded-xl bg-[#2563EB] px-5 font-semibold text-white hover:bg-[#1D4ED8]"
             )}
           >
             <ArrowLeft aria-hidden="true" className="size-4" />
@@ -445,8 +445,8 @@ export default function MyEquipmentDetails({
       </header>
 
       {approvalKey !== "approved" && (
-        <div className="flex gap-3 rounded-2xl border border-[#FF8A00]/40 bg-[#FF8A00]/10 p-5">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8A00]/20 text-[#9A5200] dark:text-[#FF8A00]">
+        <div className="flex gap-3 rounded-2xl border border-[#2563EB]/40 bg-[#2563EB]/10 p-5">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/20 text-[#9A5200] dark:text-[#93C5FD]">
             <Clock3 aria-hidden="true" className="size-5" />
           </span>
           <div>
@@ -493,7 +493,7 @@ export default function MyEquipmentDetails({
 
           <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
             <div className="flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
+              <span className="flex size-9 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]">
                 <FileText aria-hidden="true" className="size-4" />
               </span>
               <h2 className="text-lg font-semibold text-foreground">
@@ -513,7 +513,7 @@ export default function MyEquipmentDetails({
           {equipment.rentalTerms?.trim() && (
             <section className="rounded-2xl border border-border bg-card p-6 shadow-sm">
               <div className="flex items-center gap-2.5">
-                <span className="flex size-9 items-center justify-center rounded-xl bg-[#142D4E]/10 text-[#142D4E] dark:bg-white/10 dark:text-white">
+                <span className="flex size-9 items-center justify-center rounded-xl bg-[#2563EB]/10 text-[#2563EB] dark:bg-[#2563EB]/15 dark:text-[#93C5FD]">
                   <ScrollText aria-hidden="true" className="size-4" />
                 </span>
                 <h2 className="text-lg font-semibold text-foreground">
@@ -538,7 +538,7 @@ export default function MyEquipmentDetails({
                 <p className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
                   {rentalTypeLabel} Rental Price
                 </p>
-                <p className="mt-1 text-3xl font-bold tracking-tight text-[#C26200] dark:text-[#FF8A00]">
+                <p className="mt-1 text-3xl font-bold tracking-tight text-[#2563EB] dark:text-[#93C5FD]">
                   ${formatPrice(equipment.price)}
                   <span className="ml-1.5 text-sm font-medium text-muted-foreground">
                     / {rentalUnit}

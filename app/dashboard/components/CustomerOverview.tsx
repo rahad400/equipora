@@ -88,7 +88,7 @@ export default function CustomerOverview({ userName }: { userName: string }) {
 
       <div>
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-[#0B1F3A] dark:text-white">
+          <h2 className="text-base font-semibold text-foreground">
             My Overview
           </h2>
           <Link

@@ -47,7 +47,7 @@ export default function AdminConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1F3A]/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -60,11 +60,11 @@ export default function AdminConfirmDialog({
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FF8A00]/15 text-[#FF8A00]">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/15 text-[#2563EB]">
             <TriangleAlert aria-hidden="true" className="size-5" />
           </span>
           <div className="min-w-0">
-            <h2 className="text-lg font-semibold text-[#0B1F3A] dark:text-white">
+            <h2 className="text-lg font-semibold text-foreground">
               {title}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">{description}</p>
@@ -88,7 +88,7 @@ export default function AdminConfirmDialog({
             className={
               tone === "danger"
                 ? "h-10 gap-2 rounded-lg bg-rose-600 px-4 font-semibold text-white hover:bg-rose-700"
-                : "h-10 gap-2 rounded-lg bg-[#FF8A00] px-4 font-semibold text-[#0B1F3A] hover:bg-[#E67C00]"
+                : "h-10 gap-2 rounded-lg bg-[#2563EB] px-4 font-semibold text-white hover:bg-[#1D4ED8]"
             }
           >
             {isBusy && (

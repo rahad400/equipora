@@ -80,10 +80,10 @@ export default function DashboardHeader({
         <Menu className="size-5" aria-hidden="true" />
       </Button>
 
-      <h1 className="hidden shrink-0 items-center gap-2.5 text-base font-semibold tracking-tight text-[#0B1F3A] xl:flex dark:text-white">
+      <h1 className="hidden shrink-0 items-center gap-2.5 text-base font-semibold tracking-tight text-white xl:flex dark:text-white">
         <span
           aria-hidden="true"
-          className="h-5 w-1 rounded-full bg-[#FF8A00]"
+          className="h-5 w-1 rounded-full bg-[#2563EB]"
         />
         {title}
       </h1>
@@ -103,7 +103,7 @@ export default function DashboardHeader({
           onChange={(event) => setSearchText(event.target.value)}
           placeholder="Search equipment..."
           aria-label="Search equipment"
-          className="h-11 w-full rounded-full border border-border bg-muted/60 pr-4 pl-11 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#FF8A00] focus:bg-white focus:ring-2 focus:ring-[#FF8A00]/25 dark:focus:bg-background"
+          className="h-11 w-full rounded-full border border-border bg-muted/60 pr-4 pl-11 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-[#2563EB]/25 dark:focus:bg-background"
         />
       </form>
 
@@ -119,11 +119,11 @@ export default function DashboardHeader({
                 : "No equipment waiting for approval"
             }
             title="Pending equipment approvals"
-            className="relative flex size-10 items-center justify-center rounded-full text-[#142D4E] transition-colors hover:bg-[#142D4E]/5 dark:text-white dark:hover:bg-white/10"
+            className="relative flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted"
           >
             <Bell aria-hidden="true" className="size-5" />
             {pendingApprovals > 0 && (
-              <span className="absolute top-0.5 right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FF8A00] px-1 text-[11px] font-bold text-[#0B1F3A]">
+              <span className="absolute top-0.5 right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#2563EB] px-1 text-[11px] font-bold text-white">
                 {pendingApprovals > 99 ? "99+" : pendingApprovals}
               </span>
             )}

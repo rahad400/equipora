@@ -20,7 +20,7 @@ export default function MyEquipmentHeader() {
         href="/dashboard/owner/equipment/new"
         className={cn(
           buttonVariants({ size: "lg" }),
-          "h-10 w-full rounded-xl bg-[#FF8A00] px-4 font-semibold text-[#0B1F3A] shadow-sm hover:bg-[#E67A00] sm:w-auto"
+          "h-10 w-full rounded-xl bg-[#2563EB] px-4 font-semibold text-white shadow-sm hover:bg-[#1D4ED8] sm:w-auto"
         )}
       >
         <Plus aria-hidden="true" className="size-4" />

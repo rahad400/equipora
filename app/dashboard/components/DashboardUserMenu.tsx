@@ -70,7 +70,7 @@ export function DashboardUserMenu({
           title="Logout"
           className={
             onDark
-              ? "flex size-9 shrink-0 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-[#FF8A00] hover:text-[#0B1F3A]"
+              ? "flex size-9 shrink-0 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-[#2563EB] hover:text-white"
               : "flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
           }
         >
@@ -82,11 +82,11 @@ export function DashboardUserMenu({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8A00] data-open:bg-muted">
+      <DropdownMenuTrigger className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] data-open:bg-muted">
         <UserAvatar name={displayName} image={user.image} size="sm" />
 
         <span className="hidden text-left sm:block">
-          <span className="block max-w-32 truncate text-sm leading-tight font-semibold text-[#0B1F3A] dark:text-white">
+          <span className="block max-w-32 truncate text-sm leading-tight font-semibold text-foreground">
             {displayName}
           </span>
           <span className="block text-xs leading-tight text-muted-foreground">
