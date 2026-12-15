@@ -110,7 +110,7 @@ export default function CustomerRentalsTable() {
             <th className={tableCellClass}>Total Amount</th>
             <th className={tableCellClass}>Payment Status</th>
             <th className={tableCellClass}>Booking Status</th>
-            <th className={tableCellClass}>View</th>
+            <th className={tableCellClass}>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -140,10 +140,9 @@ export default function CustomerRentalsTable() {
                     href={`/equipment/${booking.equipmentId}`}
                     aria-label={`View ${booking.equipmentName || "equipment"} details`}
                     title="View equipment details"
-                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#2563EB]/30 px-3 text-xs font-semibold text-[#2563EB] transition hover:bg-[#2563EB]/10 dark:text-[#60A5FA]"
+                    className="inline-flex size-9 items-center justify-center rounded-lg border border-[#2563EB]/30 text-[#2563EB] transition hover:bg-[#2563EB]/10 dark:text-[#60A5FA]"
                   >
                     <Eye aria-hidden="true" className="size-4" />
-                    View
                   </Link>
                   {booking.paymentStatus === "pending" && (
                   <Button
