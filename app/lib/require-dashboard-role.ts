@@ -34,7 +34,7 @@ export async function getCurrentSession() {
   const requestHeaders = await headers()
   const cookieHeader = requestHeaders.get("cookie") || ""
   const hasSessionCookie = cookieHeader.includes("session_token")
-  const maxAttempts = hasSessionCookie ? 4 : 1
+  const maxAttempts = hasSessionCookie ? 7 : 1
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -51,7 +51,7 @@ export async function getCurrentSession() {
       }
     }
 
-    await new Promise((resolve) => setTimeout(resolve, 800))
+    await new Promise((resolve) => setTimeout(resolve, 1200))
   }
 
   return null
