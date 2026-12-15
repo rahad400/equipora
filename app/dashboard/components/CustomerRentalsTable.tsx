@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useCallback, useEffect, useState } from "react"
-import { Loader2 } from "lucide-react"
+import { Eye, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 
 import type { BookingData } from "@/app/Types/booking"
@@ -135,7 +135,17 @@ export default function CustomerRentalsTable() {
                 <StatusBadge value={booking.status} />
               </td>
               <td className={tableCellClass}>
-                {booking.paymentStatus === "pending" ? (
+                <div className="flex items-center gap-2">
+                  <Link
+                    href={`/equipment/${booking.equipmentId}`}
+                    aria-label={`View ${booking.equipmentName || "equipment"} details`}
+                    title="View equipment details"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#2563EB]/30 px-3 text-xs font-semibold text-[#2563EB] transition hover:bg-[#2563EB]/10 dark:text-[#60A5FA]"
+                  >
+                    <Eye aria-hidden="true" className="size-4" />
+                    View
+                  </Link>
+                  {booking.paymentStatus === "pending" && (
                   <Button
                     type="button"
                     size="sm"
@@ -151,9 +161,8 @@ export default function CustomerRentalsTable() {
                     )}
                     Pay Now
                   </Button>
-                ) : (
-                  <span className="text-xs text-muted-foreground">—</span>
-                )}
+                  )}
+                </div>
               </td>
             </tr>
           ))}
