@@ -32,13 +32,13 @@ const searchInputClass =
 const filterSelectClass =
   "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-foreground outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 sm:w-auto"
 
-// Role pill colors: orange for admin, navy for owner, plain for customer.
+// Role pill colors: brand blue for admin/owner, plain for customer.
 function RoleBadge({ role }: { role: string }) {
   const value = (role || "customer").toLowerCase()
   let colorClass = "border-border bg-muted text-muted-foreground"
   if (value === "admin") {
     colorClass =
-      "border-[#2563EB]/40 bg-[#2563EB]/10 text-[#B45F00] dark:text-[#FFB04D]"
+      "border-[#2563EB]/40 bg-[#2563EB]/10 text-[#2563EB] dark:text-[#93C5FD]"
   } else if (value === "owner") {
     colorClass =
       "border-[#2563EB]/25 bg-[#2563EB]/10 text-[#2563EB] dark:border-[#60A5FA]/40 dark:bg-[#2563EB]/15 dark:text-[#93C5FD]"
@@ -288,7 +288,7 @@ export default function AdminUsersTable() {
                         <span className="font-medium text-foreground">
                           {user.name}
                           {isSelf && (
-                            <span className="ml-2 rounded-full bg-[#2563EB]/15 px-2 py-0.5 text-xs font-semibold text-[#B45F00] dark:text-[#FFB04D]">
+                            <span className="ml-2 rounded-full bg-[#2563EB]/15 px-2 py-0.5 text-xs font-semibold text-[#2563EB] dark:text-[#93C5FD]">
                               you
                             </span>
                           )}

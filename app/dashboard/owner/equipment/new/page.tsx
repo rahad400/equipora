@@ -639,7 +639,7 @@ const EquipmentPage = () => {
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="text-sm font-medium text-[#2563EB] transition-colors hover:text-[#9A5200] dark:text-[#93C5FD] dark:hover:text-[#FFB04D]"
+                        className="text-sm font-medium text-[#2563EB] transition-colors hover:text-[#1D4ED8] dark:text-[#93C5FD] dark:hover:text-[#60A5FA]"
                       >
                         Replace
                       </button>

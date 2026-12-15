@@ -80,7 +80,7 @@ export default function DashboardHeader({
         <Menu className="size-5" aria-hidden="true" />
       </Button>
 
-      <h1 className="hidden shrink-0 items-center gap-2.5 text-base font-semibold tracking-tight text-white xl:flex dark:text-white">
+      <h1 className="hidden shrink-0 items-center gap-2.5 text-base font-semibold tracking-tight text-foreground xl:flex">
         <span
           aria-hidden="true"
           className="h-5 w-1 rounded-full bg-[#2563EB]"

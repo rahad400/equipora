@@ -95,7 +95,7 @@ export function DashboardPageHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="border-l-4 border-[#2563EB] pl-4">
-        <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           {title}
         </h1>
         {description && (
@@ -282,7 +282,7 @@ export function WelcomeHeader({
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="border-l-4 border-[#2563EB] pl-4">
-        <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl dark:text-white">
+        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Welcome back, {firstName}!
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
@@ -784,7 +784,7 @@ export function HorizontalBarList({
     "bg-slate-400 dark:bg-slate-500",
     "bg-[#60A5FA]",
     "bg-emerald-500",
-    "bg-amber-500",
+    "bg-[#93C5FD]",
     "bg-rose-500",
     "bg-slate-400",
     "bg-violet-500",
