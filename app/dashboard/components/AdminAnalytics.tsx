@@ -131,6 +131,25 @@ export default function AdminAnalytics() {
   }
 
   const monthlyData = analytics.monthlyBookings || []
+
+  // Live sub-counts so every card visibly reflects current data,
+  // even when the headline value is 0.
+  const paidRentals = rentals.filter(
+    (rental) => rental.paymentStatus === "paid"
+  )
+  const pendingPaymentRentals = rentals.filter(
+    (rental) => rental.paymentStatus !== "paid"
+  )
+  const grossBooked = rentals.reduce(
+    (sum, rental) => sum + (Number(rental.totalAmount) || 0),
+    0
+  )
+  const approvedEquipment = equipment.filter(
+    (item) => !item.status || item.status === "approved"
+  ).length
+  const rejectedEquipment = equipment.filter(
+    (item) => item.status === "rejected"
+  ).length
   const statusData = groupRentalsByStatus(rentals)
   const categoryData = groupEquipmentByCategory(equipment)
 
@@ -177,19 +196,21 @@ export default function AdminAnalytics() {
           value={String(analytics.pendingApprovals)}
           icon={Hourglass}
           tone="orange"
-          subtext="Equipment waiting for review"
+          subtext={`${approvedEquipment} approved • ${rejectedEquipment} rejected`}
         />
         <StatCard
           label="Completed Rentals"
           value={String(analytics.completedRentals)}
           icon={CircleCheck}
           tone="green"
+          subtext={`${paidRentals.length} paid • ${rentals.length} total bookings`}
         />
         <StatCard
           label="Total Revenue"
           value={formatMoney(analytics.totalRevenue)}
           icon={Wallet}
           tone="orange"
+          subtext={`${formatMoney(grossBooked)} booked • ${pendingPaymentRentals.length} pending payment`}
           sparklineValues={monthlyData.map((item) => item.revenue)}
         />
       </div>
