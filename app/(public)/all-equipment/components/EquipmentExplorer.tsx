@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { ChevronDown, Package, PackageSearch, Search, X } from "lucide-react"
+import { ChevronDown, Package, PackageSearch, X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -272,7 +272,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
         </header>
 
         {/* Filters (search is in the navbar) */}
-        <div className="mt-8 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+        <div className="mt-8 mr-auto w-full max-w-4xl rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
             {/* Category, Availability and Sorting */}
             <div className="grid w-full gap-3 sm:grid-cols-3">
