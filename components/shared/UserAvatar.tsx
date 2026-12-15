@@ -26,10 +26,14 @@ export default function UserAvatar({
   size = "md",
   className,
 }: UserAvatarProps) {
-  const [imageFailed, setImageFailed] = useState(false)
+  const [failedPhotoUrl, setFailedPhotoUrl] = useState<string | null>(null)
   const displayName = name?.trim() || "User"
   const initials = displayName.replace(/\s+/g, "").slice(0, 2).toUpperCase()
   const photoUrl = image?.trim()
+
+  // Only the exact broken URL is hidden, so a new photo (e.g. a fresh
+  // upload preview) always gets its own chance to load.
+  const imageFailed = photoUrl !== undefined && failedPhotoUrl === photoUrl
 
   return (
     <span
@@ -46,7 +50,7 @@ export default function UserAvatar({
         <img
           src={photoUrl}
           alt={displayName}
-          onError={() => setImageFailed(true)}
+          onError={() => setFailedPhotoUrl(photoUrl)}
           className="absolute inset-0 size-full object-cover"
         />
       )}

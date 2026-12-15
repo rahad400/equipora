@@ -85,15 +85,6 @@ export function DashboardUserMenu({
       <DropdownMenuTrigger className="flex items-center gap-2 rounded-xl px-1.5 py-1.5 transition-colors duration-200 hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] data-open:bg-muted">
         <UserAvatar name={displayName} image={user.image} size="sm" />
 
-        <span className="hidden text-left sm:block">
-          <span className="block max-w-32 truncate text-sm leading-tight font-semibold text-foreground">
-            {displayName}
-          </span>
-          <span className="block text-xs leading-tight text-muted-foreground">
-            {roleLabel}
-          </span>
-        </span>
-
         <ChevronDown
           aria-hidden="true"
           className="size-4 text-muted-foreground"
