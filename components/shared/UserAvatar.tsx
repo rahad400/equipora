@@ -17,8 +17,9 @@ const sizeClasses = {
   lg: "size-11 text-sm",
 }
 
-// Shows the profile photo when there is one. If there is no photo (or the
-// photo link is broken), shows the first two letters of the name instead.
+// Shows the profile photo when there is one. The first two letters of the
+// name are always rendered underneath, so if there is no photo (or the
+// photo link is broken/slow) the initials show instead of a blank circle.
 export default function UserAvatar({
   name,
   image,
@@ -30,33 +31,25 @@ export default function UserAvatar({
   const initials = displayName.replace(/\s+/g, "").slice(0, 2).toUpperCase()
   const photoUrl = image?.trim()
 
-  if (photoUrl && !imageFailed) {
-    return (
-      // Plain img so a broken photo URL can fall back to the initials.
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={photoUrl}
-        alt={displayName}
-        onError={() => setImageFailed(true)}
-        className={cn(
-          "shrink-0 rounded-full object-cover ring-2 ring-[#2563EB]/20",
-          sizeClasses[size],
-          className
-        )}
-      />
-    )
-  }
-
   return (
     <span
-      aria-hidden="true"
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full bg-[#142D4E] font-semibold text-white ring-2 ring-[#2563EB]/20",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#142D4E] font-semibold text-white ring-2 ring-[#2563EB]/20",
         sizeClasses[size],
         className
       )}
     >
-      {initials}
+      <span aria-hidden="true">{initials}</span>
+      {photoUrl && !imageFailed && (
+        // Plain img so a broken photo URL can fall back to the initials.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={photoUrl}
+          alt={displayName}
+          onError={() => setImageFailed(true)}
+          className="absolute inset-0 size-full object-cover"
+        />
+      )}
     </span>
   )
 }
