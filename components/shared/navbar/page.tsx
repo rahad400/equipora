@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
-import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react"
+import { ChevronDown, LayoutDashboard, LogOut, Menu, Search, X } from "lucide-react"
 
 import Logo from "@/components/shared/Logo"
 import ThemeToggle from "@/components/shared/theme-toggle/page"
@@ -47,6 +47,7 @@ export default function Navbar() {
   const router = useRouter()
 
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [searchText, setSearchText] = useState("")
   const [isProfileOpen, setIsProfileOpen] = useState(false)
 
   const profileRef = useRef<HTMLDivElement>(null)
@@ -108,6 +109,33 @@ export default function Navbar() {
     }
   }
 
+  // The All Equipment page reads the "search" query param, so send it there.
+  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const query = searchText.trim()
+    closeMenu()
+    router.push(
+      query ? `/all-equipment?search=${encodeURIComponent(query)}` : "/all-equipment"
+    )
+  }
+
+  const searchForm = (className: string) => (
+    <form onSubmit={handleSearch} role="search" className={className}>
+      <Search
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground"
+      />
+      <input
+        type="search"
+        value={searchText}
+        onChange={(event) => setSearchText(event.target.value)}
+        placeholder="Search equipment..."
+        aria-label="Search equipment"
+        className="h-10 w-full rounded-full border border-border bg-muted/60 pr-4 pl-10 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#2563EB] focus:bg-background focus:ring-2 focus:ring-[#2563EB]/25"
+      />
+    </form>
+  )
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/80 bg-background/95 transition-colors duration-300">
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
@@ -153,6 +181,8 @@ export default function Navbar() {
             )
           })}
         </nav>
+
+        {searchForm("relative hidden min-w-0 flex-1 xl:block xl:max-w-xs")}
 
         {/* Right Side */}
         <div className="flex items-center gap-2 sm:gap-3">
@@ -275,6 +305,11 @@ export default function Navbar() {
             )}
           </button>
         </div>
+      </div>
+
+      {/* Search row for mobile & tablet, where the bar has no room */}
+      <div className="mx-auto max-w-7xl px-4 pb-3 sm:px-6 lg:px-8 xl:hidden">
+        {searchForm("relative w-full")}
       </div>
 
       {/* Mobile & Tablet Navigation */}
