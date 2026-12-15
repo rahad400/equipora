@@ -66,20 +66,12 @@ export default function CustomerOverview({ userName }: { userName: string }) {
   const totalSpent = rentals
     .filter((booking) => booking.paymentStatus === "paid")
     .reduce((sum, booking) => sum + (booking.totalAmount || 0), 0)
-  // A rental counts as completed when it is marked completed, or when
-  // it was paid/confirmed and its end date has already passed.
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
-  const completedCount = rentals.filter((booking) => {
-    if (booking.status === "completed") return true
-    const endDate = new Date(booking.endDate)
-    return (
-      booking.paymentStatus === "paid" &&
-      booking.status === "confirmed" &&
-      !Number.isNaN(endDate.getTime()) &&
-      endDate < today
-    )
-  }).length
+  // Completed = booking confirmed after successful payment
+  // (or explicitly marked completed).
+  const completedCount = rentals.filter(
+    (booking) =>
+      booking.status === "completed" || booking.status === "confirmed"
+  ).length
   const paidCount = rentals.filter(
     (booking) => booking.paymentStatus === "paid"
   ).length
