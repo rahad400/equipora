@@ -1,11 +1,10 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Crown, Store, UserRound } from "lucide-react"
 
-import logo from "@/app/images/logo.svg"
+import Logo from "@/components/shared/Logo"
 import {
   DashboardUserMenu,
   type DashboardUser,
@@ -58,18 +57,14 @@ export default function DashboardSidebar({
   return (
     <div className="flex h-full flex-col border-r border-border bg-card text-foreground">
       <div className="shrink-0 px-5 pt-6 pb-5">
-        {/* Logo on a white card so it stays readable in both themes. */}
+        {/* Logo text follows the theme, so no background box is needed. */}
         <Link
           href="/"
           onClick={onNavigate}
           aria-label="Equipora home"
-          className="inline-flex rounded-2xl bg-white px-3 py-2 shadow-sm ring-1 ring-border"
+          className="inline-flex"
         >
-          <Image
-            src={logo}
-            alt="Equipora"
-            className="h-auto w-[132px] object-contain"
-          />
+          <Logo className="w-[150px]" />
         </Link>
         <p className="mt-3 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
           <span aria-hidden="true" className="h-px w-5 bg-[#2563EB]" />

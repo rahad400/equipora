@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUp, Clock, Mail, MapPin } from "lucide-react";
 
-import logo from "@/app/images/logo.svg";
+import Logo from "@/components/shared/Logo";
 import { cn } from "@/lib/utils";
 
 type FooterLink = {
@@ -159,11 +158,7 @@ export default function Footer() {
               aria-label="Equipora home"
               className="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
             >
-              <Image
-                src={logo}
-                alt="Equipora"
-                className="h-auto w-[160px] dark:rounded-lg dark:bg-white dark:px-2 dark:py-1.5"
-              />
+              <Logo className="w-[160px]" />
             </Link>
 
             <p className="mt-5 text-sm font-semibold text-[#142D4E] dark:text-white">

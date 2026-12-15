@@ -1,12 +1,11 @@
 "use client"
 
-import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { ChevronDown, LayoutDashboard, LogOut, Menu, X } from "lucide-react"
 
-import logo from "@/app/images/logo.svg"
+import Logo from "@/components/shared/Logo"
 import ThemeToggle from "@/components/shared/theme-toggle/page"
 import UserAvatar from "@/components/shared/UserAvatar"
 import { cn } from "@/lib/utils"
@@ -117,14 +116,9 @@ export default function Navbar() {
           href="/"
           onClick={closeMenu}
           aria-label="Equipora home"
-          className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB] dark:rounded-lg dark:bg-white dark:px-2 dark:py-1.5"
+          className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
         >
-          <Image
-            src={logo}
-            alt="Equipora"
-            priority
-            className="h-auto w-[130px] sm:w-[160px] lg:w-[190px]"
-          />
+          <Logo className="w-[130px] sm:w-[160px] lg:w-[190px]" />
         </Link>
 
         {/* Desktop Navigation */}
