@@ -64,7 +64,7 @@ export default function DashboardSidebar({
           aria-label="Equipora home"
           className="inline-flex"
         >
-          <Logo className="w-[150px]" />
+          <Logo />
         </Link>
         <p className="mt-3 flex items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
           <span aria-hidden="true" className="h-px w-5 bg-[#2563EB]" />

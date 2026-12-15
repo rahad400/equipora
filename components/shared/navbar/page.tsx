@@ -118,7 +118,7 @@ export default function Navbar() {
           aria-label="Equipora home"
           className="shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
         >
-          <Logo className="w-[130px] sm:w-[160px] lg:w-[190px]" />
+          <Logo />
         </Link>
 
         {/* Desktop Navigation */}

@@ -158,7 +158,7 @@ export default function Footer() {
               aria-label="Equipora home"
               className="inline-flex rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2563EB]"
             >
-              <Logo className="w-[160px]" />
+              <Logo />
             </Link>
 
             <p className="mt-5 text-sm font-semibold text-[#142D4E] dark:text-white">
