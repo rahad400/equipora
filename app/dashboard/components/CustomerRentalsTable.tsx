@@ -110,7 +110,7 @@ export default function CustomerRentalsTable() {
             <th className={tableCellClass}>Total Amount</th>
             <th className={tableCellClass}>Payment Status</th>
             <th className={tableCellClass}>Booking Status</th>
-            <th className={tableCellClass}>Action</th>
+            <th className={tableCellClass}>View</th>
           </tr>
         </thead>
         <tbody>
