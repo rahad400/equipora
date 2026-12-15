@@ -237,6 +237,12 @@ export default function RentalBookingCard({
         </p>
 
         <div className="mt-5 space-y-4">
+          <RentalQuantitySelector
+            quantity={quantity}
+            maxQuantity={maxQuantity}
+            onQuantityChange={handleQuantityChange}
+          />
+
           <RentalPriceSummary
             unitPrice={pricing.unitPrice}
             unitLabel={pricing.unitLabel}
