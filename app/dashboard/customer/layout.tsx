@@ -5,7 +5,7 @@ export default async function CustomerLayout({
 }: {
   children: React.ReactNode
 }) {
-  await requireDashboardRole(["customer", "admin"])
+  await requireDashboardRole(["customer"])
 
   return children
 }

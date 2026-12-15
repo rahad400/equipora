@@ -5,7 +5,7 @@ export default async function OwnerLayout({
 }: {
   children: React.ReactNode
 }) {
-  await requireDashboardRole(["owner", "admin"])
+  await requireDashboardRole(["owner"])
 
   return children
 }
