@@ -178,6 +178,7 @@ export const auth = betterAuth({
       jwt: {
         definePayload: ({ user }) => ({
           role: typeof user.role === "string" ? user.role : "customer",
+          email: user.email,
         }),
       },
     }),
