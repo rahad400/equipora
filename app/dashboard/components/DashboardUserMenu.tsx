@@ -34,9 +34,11 @@ function getInitials(name: string) {
 export function DashboardUserMenu({
   user,
   compact = false,
+  onDark = false,
 }: {
   user: DashboardUser
   compact?: boolean
+  onDark?: boolean
 }) {
   const router = useRouter()
   const displayName = user.name || "User"
@@ -49,19 +51,46 @@ export function DashboardUserMenu({
 
   if (compact) {
     return (
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 px-1">
         <Avatar size="lg">
           <AvatarImage src={user.image ?? undefined} alt={displayName} />
           <AvatarFallback className="bg-[#142D4E] text-white">
             {getInitials(displayName)}
           </AvatarFallback>
         </Avatar>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-semibold text-foreground">
+        <div className="min-w-0 flex-1">
+          <p
+            className={
+              onDark
+                ? "truncate text-sm font-semibold text-white"
+                : "truncate text-sm font-semibold text-foreground"
+            }
+          >
             {displayName}
           </p>
-          <p className="text-xs text-muted-foreground">{roleLabel}</p>
+          <p
+            className={
+              onDark
+                ? "text-xs text-white/65"
+                : "text-xs text-muted-foreground"
+            }
+          >
+            {roleLabel}
+          </p>
         </div>
+        <button
+          type="button"
+          onClick={handleLogout}
+          aria-label="Logout"
+          title="Logout"
+          className={
+            onDark
+              ? "flex size-9 shrink-0 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+              : "flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          }
+        >
+          <LogOut aria-hidden="true" className="size-4" />
+        </button>
       </div>
     )
   }
@@ -75,6 +104,15 @@ export function DashboardUserMenu({
             {getInitials(displayName)}
           </AvatarFallback>
         </Avatar>
+
+        <span className="hidden text-left sm:block">
+          <span className="block max-w-32 truncate text-sm leading-tight font-semibold text-foreground">
+            {displayName}
+          </span>
+          <span className="block text-xs leading-tight text-muted-foreground">
+            {roleLabel}
+          </span>
+        </span>
 
         <ChevronDown
           aria-hidden="true"

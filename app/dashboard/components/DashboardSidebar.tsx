@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { ShieldCheck } from "lucide-react"
+import { Crown, Store, UserRound } from "lucide-react"
 
 import logo from "@/app/images/logo.svg"
 import {
@@ -22,6 +22,28 @@ type DashboardSidebarProps = {
   onNavigate?: () => void
 }
 
+// Small honest description of what each role can do in its panel.
+const rolePanelInfo: Record<
+  DashboardRole,
+  { title: string; description: string; icon: typeof Crown }
+> = {
+  admin: {
+    title: "Admin Panel",
+    description: "Manage users, equipment and rentals.",
+    icon: Crown,
+  },
+  owner: {
+    title: "Owner Panel",
+    description: "Grow your equipment rental business.",
+    icon: Store,
+  },
+  customer: {
+    title: "Customer Panel",
+    description: "Find and rent the right equipment.",
+    icon: UserRound,
+  },
+}
+
 export default function DashboardSidebar({
   role,
   user,
@@ -29,35 +51,27 @@ export default function DashboardSidebar({
 }: DashboardSidebarProps) {
   const pathname = usePathname()
   const navigationItems = dashboardNavigation[role]
+  const panel = rolePanelInfo[role]
+  const PanelIcon = panel.icon
 
   return (
-    <div className="flex h-full flex-col bg-card">
-      <div className="flex h-[72px] shrink-0 items-center gap-3 border-b border-border/60 px-5">
-        <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#142D4E] shadow-sm">
-          <ShieldCheck aria-hidden="true" className="size-5 text-white" />
-        </div>
-
-        <div className="flex min-w-0 flex-col justify-center gap-1">
-          <Image
-            src={logo}
-            alt="Equipora"
-            className="h-auto w-[125px] object-contain dark:rounded-md dark:bg-white dark:px-2 dark:py-1"
-          />
-
-          <p className="text-[11px] font-medium tracking-[0.12em] text-muted-foreground uppercase">
-            Dashboard
-          </p>
-        </div>
+    <div className="flex h-full flex-col border-r border-border bg-card">
+      <div className="shrink-0 px-5 pt-6 pb-5">
+        <Image
+          src={logo}
+          alt="Equipora"
+          className="h-auto w-[140px] object-contain dark:rounded-md dark:bg-white dark:px-2 dark:py-1"
+        />
+        <p className="mt-2 text-[11px] font-medium tracking-[0.14em] text-muted-foreground uppercase">
+          Equipment Rental
+        </p>
       </div>
 
       <nav
         aria-label="Dashboard navigation"
-        className="flex-1 overflow-y-auto px-4 py-6"
+        className="flex-1 overflow-y-auto px-4 py-2"
       >
-        <p className="mb-2 px-3 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-          Menu
-        </p>
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col gap-1.5">
           {navigationItems.map((item) => {
             const isActive = pathname === item.href
             const Icon = item.icon
@@ -69,13 +83,13 @@ export default function DashboardSidebar({
                   onClick={onNavigate}
                   aria-current={isActive ? "page" : undefined}
                   className={cn(
-                    "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors duration-200",
+                    "flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium transition-colors duration-200",
                     isActive
-                      ? "bg-[#2563EB]/10 text-[#2563EB]"
-                      : "text-muted-foreground hover:bg-muted hover:text-[#2563EB]"
+                      ? "bg-[#2563EB] font-semibold text-white shadow-sm"
+                      : "text-muted-foreground hover:bg-muted hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
                   )}
                 >
-                  <Icon aria-hidden="true" className="size-5" />
+                  <Icon aria-hidden="true" className="size-5 shrink-0" />
                   {item.label}
                 </Link>
               </li>
@@ -84,7 +98,20 @@ export default function DashboardSidebar({
         </ul>
       </nav>
 
-      <div className="shrink-0 border-t border-border px-6 py-5">
+      <div className="shrink-0 space-y-4 px-4 pb-5">
+        <div className="rounded-3xl border border-border bg-muted/50 p-4 text-center">
+          <PanelIcon
+            aria-hidden="true"
+            className="mx-auto size-6 text-[#2563EB] dark:text-[#93C5FD]"
+          />
+          <p className="mt-2 text-sm font-semibold text-foreground">
+            {panel.title}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+            {panel.description}
+          </p>
+        </div>
+
         <DashboardUserMenu user={user} compact />
       </div>
     </div>

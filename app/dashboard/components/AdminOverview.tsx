@@ -1,27 +1,25 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import {
-  CalendarCheck,
-  CircleCheck,
-  Clock,
-  Package,
-  Users,
-  Wallet,
-} from "lucide-react"
+import { CalendarCheck, Package, Users, Wallet } from "lucide-react"
 
+import type { BookingData } from "@/app/Types/booking"
 import type { AdminAnalytics } from "@/app/Types/dashboard"
 import {
   DashboardError,
   DashboardLoading,
-  MonthlyBarChart,
+  MonthlyLineChart,
+  PromoCard,
+  RecentRentalsList,
   StatCard,
+  WelcomeHeader,
   formatMoney,
 } from "@/app/dashboard/components/dashboard-ui"
-import { getAdminAnalytics } from "@/app/lib/actions/dashboard"
+import { getAdminAnalytics, getAdminRentals } from "@/app/lib/actions/dashboard"
 
-export default function AdminOverview() {
+export default function AdminOverview({ userName }: { userName: string }) {
   const [analytics, setAnalytics] = useState<AdminAnalytics | null>(null)
+  const [rentals, setRentals] = useState<BookingData[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -29,7 +27,14 @@ export default function AdminOverview() {
     try {
       setIsLoading(true)
       setError(null)
-      setAnalytics(await getAdminAnalytics())
+
+      const [analyticsData, rentalsData] = await Promise.all([
+        getAdminAnalytics(),
+        getAdminRentals(),
+      ])
+
+      setAnalytics(analyticsData)
+      setRentals(rentalsData)
     } catch (loadError) {
       setError(
         loadError instanceof Error
@@ -62,46 +67,72 @@ export default function AdminOverview() {
     )
   }
 
+  const monthlyData = analytics.monthlyBookings || []
+
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <WelcomeHeader
+        name={userName}
+        subtitle="Here's what's happening with Equipora today."
+      />
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label="Total Users"
           value={String(analytics.totalUsers)}
           icon={Users}
+          tone="blue"
         />
         <StatCard
           label="Total Equipment"
           value={String(analytics.totalEquipment)}
           icon={Package}
+          tone="green"
+          subtext={`${analytics.pendingApprovals} pending approval${
+            analytics.pendingApprovals === 1 ? "" : "s"
+          }`}
         />
         <StatCard
           label="Total Bookings"
           value={String(analytics.totalBookings)}
           icon={CalendarCheck}
-        />
-        <StatCard
-          label="Pending Approvals"
-          value={String(analytics.pendingApprovals)}
-          icon={Clock}
-        />
-        <StatCard
-          label="Completed Rentals"
-          value={String(analytics.completedRentals)}
-          icon={CircleCheck}
+          tone="navy"
+          subtext={`${analytics.completedRentals} completed rental${
+            analytics.completedRentals === 1 ? "" : "s"
+          }`}
+          sparklineValues={monthlyData.map((item) => item.bookings)}
         />
         <StatCard
           label="Total Revenue"
           value={formatMoney(analytics.totalRevenue)}
           icon={Wallet}
+          tone="blue"
+          sparklineValues={monthlyData.map((item) => item.revenue)}
         />
       </div>
 
-      <MonthlyBarChart
-        title="Monthly Bookings"
-        data={analytics.monthlyBookings || []}
-        valueKey="bookings"
-      />
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="xl:col-span-2">
+          <MonthlyLineChart title="Platform Overview" data={monthlyData} />
+        </div>
+
+        <div className="space-y-4">
+          <RecentRentalsList
+            title="Recent Rentals"
+            rentals={rentals}
+            viewAllHref="/dashboard/admin/rentals"
+            emptyMessage="No rental bookings yet. New bookings will appear here."
+          />
+          <PromoCard
+            title="Build Better Together"
+            description="Browse the equipment listed on Equipora."
+            imageUrl="https://images.unsplash.com/photo-1580901368919-7738efb0f87e?w=1200&q=80"
+            imageAlt="Excavator on a construction site"
+            buttonLabel="Explore Equipment"
+            href="/all-equipment"
+          />
+        </div>
+      </div>
     </div>
   )
 }

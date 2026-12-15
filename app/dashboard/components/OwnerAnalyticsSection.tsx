@@ -3,18 +3,28 @@
 import { useCallback, useEffect, useState } from "react"
 import { CalendarCheck, CircleCheck, Package, Wallet } from "lucide-react"
 
+import type { BookingData } from "@/app/Types/booking"
 import type { OwnerAnalytics } from "@/app/Types/dashboard"
 import {
   DashboardError,
   DashboardLoading,
   MonthlyBarChart,
+  RecentRentalsList,
   StatCard,
+  WelcomeHeader,
   formatMoney,
 } from "@/app/dashboard/components/dashboard-ui"
-import { getOwnerAnalytics } from "@/app/lib/actions/dashboard"
+import { getOwnerAnalytics, getOwnerRentals } from "@/app/lib/actions/dashboard"
 
-export default function OwnerAnalyticsSection() {
+export default function OwnerAnalyticsSection({
+  userName,
+  children,
+}: {
+  userName: string
+  children?: React.ReactNode
+}) {
   const [analytics, setAnalytics] = useState<OwnerAnalytics | null>(null)
+  const [rentals, setRentals] = useState<BookingData[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -22,7 +32,14 @@ export default function OwnerAnalyticsSection() {
     try {
       setIsLoading(true)
       setError(null)
-      setAnalytics(await getOwnerAnalytics())
+
+      const [analyticsData, rentalsData] = await Promise.all([
+        getOwnerAnalytics(),
+        getOwnerRentals(),
+      ])
+
+      setAnalytics(analyticsData)
+      setRentals(rentalsData)
     } catch (loadError) {
       setError(
         loadError instanceof Error
@@ -55,36 +72,62 @@ export default function OwnerAnalyticsSection() {
     )
   }
 
+  const monthlyData = analytics.monthlyEarnings || []
+
   return (
     <div className="space-y-6">
+      <WelcomeHeader
+        name={userName}
+        subtitle="Here's your equipment business overview."
+      >
+        {children}
+      </WelcomeHeader>
+
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
-          label="Total Equipment"
+          label="My Equipment"
           value={String(analytics.totalEquipment)}
           icon={Package}
+          tone="blue"
         />
         <StatCard
-          label="Total Bookings"
+          label="Total Rentals"
           value={String(analytics.totalBookings)}
           icon={CalendarCheck}
+          tone="navy"
+          sparklineValues={monthlyData.map((item) => item.bookings)}
         />
         <StatCard
           label="Completed Rentals"
           value={String(analytics.completedRentals)}
           icon={CircleCheck}
+          tone="green"
         />
         <StatCard
           label="Total Earnings"
           value={formatMoney(analytics.totalEarnings)}
           icon={Wallet}
+          tone="blue"
+          sparklineValues={monthlyData.map((item) => item.revenue)}
         />
       </div>
 
-      <MonthlyBarChart
-        title="Monthly Earnings"
-        data={analytics.monthlyEarnings || []}
-        valueKey="revenue"
-      />
+      <div className="grid gap-4 xl:grid-cols-3">
+        <div className="xl:col-span-2">
+          <MonthlyBarChart
+            title="Your Earnings"
+            data={monthlyData}
+            valueKey="revenue"
+          />
+        </div>
+
+        <RecentRentalsList
+          title="Recent Rentals"
+          rentals={rentals}
+          viewAllHref="/dashboard/owner/rentals"
+          emptyMessage="No rentals yet. Bookings for your equipment will appear here."
+        />
+      </div>
     </div>
   )
 }

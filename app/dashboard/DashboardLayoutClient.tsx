@@ -45,8 +45,8 @@ export default function DashboardLayoutClient({
   }, [pathname, router, searchParams])
 
   return (
-    <div className="min-h-svh bg-background">
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-72 border-r border-border lg:block">
+    <div className="min-h-svh bg-muted/30 dark:bg-background">
+      <aside className="fixed inset-y-0 left-0 z-20 hidden w-72 lg:block">
         <DashboardSidebar role={role} user={user} />
       </aside>
 
@@ -57,7 +57,7 @@ export default function DashboardLayoutClient({
           onOpenMobileSidebar={() => setIsMobileSidebarOpen(true)}
         />
 
-        <main className="p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-[1440px] p-4 sm:p-6 lg:p-8">
           <Suspense fallback={<Skeleton className="h-40 w-full" />}>
             {children}
           </Suspense>

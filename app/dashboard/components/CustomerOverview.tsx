@@ -2,22 +2,25 @@
 
 import Link from "next/link"
 import { useCallback, useEffect, useState } from "react"
-import { CalendarCheck, Heart, Wallet } from "lucide-react"
+import { CalendarCheck, CircleCheck, Heart, Wallet } from "lucide-react"
 
+import type { BookingData } from "@/app/Types/booking"
 import {
   DashboardError,
   DashboardLoading,
+  PromoCard,
+  RecentRentalsList,
   StatCard,
+  WelcomeHeader,
   formatMoney,
 } from "@/app/dashboard/components/dashboard-ui"
 import { getFavorites, getMyRentals } from "@/app/lib/actions/dashboard"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
-export default function CustomerOverview() {
-  const [rentalsCount, setRentalsCount] = useState(0)
+export default function CustomerOverview({ userName }: { userName: string }) {
+  const [rentals, setRentals] = useState<BookingData[]>([])
   const [favoritesCount, setFavoritesCount] = useState(0)
-  const [totalSpent, setTotalSpent] = useState(0)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -26,18 +29,13 @@ export default function CustomerOverview() {
       setIsLoading(true)
       setError(null)
 
-      const [rentals, favorites] = await Promise.all([
+      const [rentalsData, favorites] = await Promise.all([
         getMyRentals(),
         getFavorites(),
       ])
 
-      setRentalsCount(rentals.length)
+      setRentals(rentalsData)
       setFavoritesCount(favorites.length)
-      setTotalSpent(
-        rentals
-          .filter((booking) => booking.paymentStatus === "paid")
-          .reduce((sum, booking) => sum + (booking.totalAmount || 0), 0)
-      )
     } catch (loadError) {
       setError(
         loadError instanceof Error
@@ -65,46 +63,79 @@ export default function CustomerOverview() {
     return <DashboardError message={error} onRetry={loadOverview} />
   }
 
+  const totalSpent = rentals
+    .filter((booking) => booking.paymentStatus === "paid")
+    .reduce((sum, booking) => sum + (booking.totalAmount || 0), 0)
+  const completedCount = rentals.filter(
+    (booking) => booking.status === "completed"
+  ).length
+
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard
-          label="My Rentals"
-          value={String(rentalsCount)}
-          icon={CalendarCheck}
-        />
-        <StatCard
-          label="Favorites"
-          value={String(favoritesCount)}
-          icon={Heart}
-        />
-        <StatCard
-          label="Total Spent (Paid)"
-          value={formatMoney(totalSpent)}
-          icon={Wallet}
-        />
+      <WelcomeHeader
+        name={userName}
+        subtitle="Ready to rent something amazing?"
+      />
+
+      <PromoCard
+        title="Your Next Project Starts Here"
+        description="Find the perfect equipment for your needs."
+        imageUrl="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80"
+        imageAlt="Construction equipment on a building site"
+        buttonLabel="Browse Equipment"
+        href="/all-equipment"
+      />
+
+      <div>
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-base font-semibold text-foreground">
+            My Overview
+          </h2>
+          <Link
+            href="/dashboard/customer/rentals"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "h-9 rounded-full px-4 text-sm font-semibold"
+            )}
+          >
+            View My Rentals
+          </Link>
+        </div>
+
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard
+            label="My Rentals"
+            value={String(rentals.length)}
+            icon={CalendarCheck}
+            tone="blue"
+          />
+          <StatCard
+            label="Favorites"
+            value={String(favoritesCount)}
+            icon={Heart}
+            tone="navy"
+          />
+          <StatCard
+            label="Total Spent (Paid)"
+            value={formatMoney(totalSpent)}
+            icon={Wallet}
+            tone="blue"
+          />
+          <StatCard
+            label="Completed"
+            value={String(completedCount)}
+            icon={CircleCheck}
+            tone="green"
+          />
+        </div>
       </div>
 
-      <div className="flex flex-wrap gap-3">
-        <Link
-          href="/all-equipment"
-          className={cn(
-            buttonVariants(),
-            "h-10 rounded-xl bg-[#2563EB] px-4 font-semibold text-white hover:bg-[#1D4ED8]"
-          )}
-        >
-          Browse Equipment
-        </Link>
-        <Link
-          href="/dashboard/customer/rentals"
-          className={cn(
-            buttonVariants({ variant: "outline" }),
-            "h-10 rounded-xl px-4 font-semibold"
-          )}
-        >
-          View My Rentals
-        </Link>
-      </div>
+      <RecentRentalsList
+        title="Recent Rentals"
+        rentals={rentals}
+        viewAllHref="/dashboard/customer/rentals"
+        emptyMessage="No rentals yet. Browse equipment to make your first booking."
+      />
     </div>
   )
 }
