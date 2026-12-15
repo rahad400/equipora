@@ -24,7 +24,10 @@ export default function Error({ error, reset }: ErrorPageProps) {
           <AlertTriangle aria-hidden="true" className="size-7" />
         </span>
 
-        <h1 className="mt-5 text-2xl font-bold tracking-tight text-foreground">
+        <p className="mt-5 text-xs font-semibold tracking-widest text-[#2563EB] uppercase">
+          500 — Server Error
+        </p>
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-foreground">
           Something went wrong
         </h1>
 
