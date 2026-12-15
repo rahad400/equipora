@@ -1,8 +1,10 @@
-import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
-import { auth } from "@/app/lib/auth"
-import { homeForRole, readRole } from "@/app/lib/require-dashboard-role"
+import {
+  getCurrentSession,
+  homeForRole,
+  readRole,
+} from "@/app/lib/require-dashboard-role"
 
 type DashboardPageProps = {
   searchParams: Promise<{
@@ -13,9 +15,7 @@ type DashboardPageProps = {
 export default async function DashboardPage({
   searchParams,
 }: DashboardPageProps) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  })
+  const session = await getCurrentSession()
 
   if (!session) {
     redirect("/login")

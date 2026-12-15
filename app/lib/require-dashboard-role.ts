@@ -25,11 +25,21 @@ export function homeForRole(role: AppRole) {
   return "/dashboard/customer"
 }
 
+// Read the current session. If the database is briefly unreachable, return
+// null (treated as signed out) instead of crashing the page render.
+export async function getCurrentSession() {
+  try {
+    return await auth.api.getSession({
+      headers: await headers(),
+    })
+  } catch {
+    return null
+  }
+}
+
 // Block a dashboard section unless the signed-in user has one of the allowed roles.
 export async function requireDashboardRole(allowedRoles: AppRole[]) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  })
+  const session = await getCurrentSession()
 
   if (!session) {
     redirect("/login")

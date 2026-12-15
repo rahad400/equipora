@@ -1,10 +1,8 @@
 import type { Metadata } from "next"
-import { headers } from "next/headers"
 import { notFound, redirect } from "next/navigation"
 
 import { getEquipmentById } from "@/app/lib/actions/public-equipment"
-import { auth } from "@/app/lib/auth"
-import { readRole } from "@/app/lib/require-dashboard-role"
+import { getCurrentSession, readRole } from "@/app/lib/require-dashboard-role"
 
 import EquipmentDetails from "./components/EquipmentDetails"
 
@@ -38,9 +36,7 @@ export default async function EquipmentDetailsPage({
   const { id } = await params
   const requestedPath = `/equipment/${id}`
 
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  })
+  const session = await getCurrentSession()
 
   if (!session) {
     redirect(`/login?callbackUrl=${encodeURIComponent(requestedPath)}`)

@@ -1,11 +1,9 @@
 import { Suspense } from "react"
-import { headers } from "next/headers"
 import { redirect } from "next/navigation"
 
 import type { DashboardUser } from "@/app/dashboard/components/DashboardUserMenu"
 import DashboardLayoutClient from "@/app/dashboard/DashboardLayoutClient"
-import { auth } from "@/app/lib/auth"
-import { readRole } from "@/app/lib/require-dashboard-role"
+import { getCurrentSession, readRole } from "@/app/lib/require-dashboard-role"
 import { Skeleton } from "@/components/ui/skeleton"
 
 export default async function DashboardLayout({
@@ -13,7 +11,7 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  const session = await auth.api.getSession({ headers: await headers() })
+  const session = await getCurrentSession()
 
   if (!session) {
     redirect("/login")

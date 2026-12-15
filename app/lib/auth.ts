@@ -22,7 +22,9 @@ if (!authSecret) {
   throw new Error("Missing BETTER_AUTH_SECRET environment variable.")
 }
 
-const client = new MongoClient(mongoUri)
+// Fail faster than the 30s default if Atlas is briefly unreachable, so a
+// page does not hang for half a minute before showing an error.
+const client = new MongoClient(mongoUri, { serverSelectionTimeoutMS: 10000 })
 const db = client.db("equipora")
 
 export const auth = betterAuth({
