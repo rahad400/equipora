@@ -7,7 +7,6 @@ import PopularEquipment from "@/components/home/PopularEquipment";
 import AboutSection from "@/components/home/AboutSection";
 import TestimonialsSection from "@/components/home/TestimonialsSection";
 import ReadyToGetStarted from "@/components/home/ReadyToGetStarted";
-import ContactSection from "@/components/home/ContactSection";
 import { getAllEquipment } from "@/app/lib/actions/public-equipment";
 import type { EquipmentData } from "@/app/Types/equipment";
 
@@ -31,7 +30,6 @@ export default async function Page() {
       <AboutSection />
       <TestimonialsSection />
       <ReadyToGetStarted />
-      <ContactSection />
     </>
   );
 }

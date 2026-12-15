@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { ChevronDown, LogOut, UserRound } from "lucide-react"
+import { ChevronDown, LogOut } from "lucide-react"
 
 import { authClient } from "@/app/lib/client-auth"
 import type { DashboardRole } from "@/app/dashboard/components/DashboardNavigation"
@@ -63,19 +63,6 @@ export function DashboardUserMenu({
             {roleLabel}
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          aria-label="Logout"
-          title="Logout"
-          className={
-            onDark
-              ? "flex size-9 shrink-0 items-center justify-center rounded-full text-white/75 transition-colors hover:bg-[#2563EB] hover:text-white"
-              : "flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-          }
-        >
-          <LogOut aria-hidden="true" className="size-4" />
-        </button>
       </div>
     )
   }
@@ -107,16 +94,6 @@ export function DashboardUserMenu({
             </div>
           </DropdownMenuLabel>
         </DropdownMenuGroup>
-
-        <DropdownMenuSeparator />
-
-        <DropdownMenuItem
-          onClick={() => router.push(`/dashboard/${user.role}/profile`)}
-          className="text-foreground"
-        >
-          <UserRound aria-hidden="true" className="size-4" />
-          My Profile
-        </DropdownMenuItem>
 
         <DropdownMenuSeparator />
 

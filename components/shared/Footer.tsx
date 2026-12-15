@@ -47,7 +47,6 @@ const quickLinks: FooterLink[] = [
   { label: "All Equipment", href: "/all-equipment" },
   { label: "About Us", href: "/about" },
   { label: "How It Works", href: "/how-it-works" },
-  { label: "Contact Us", href: "/contact" },
 ];
 
 const userLinks: FooterLink[] = [
@@ -71,7 +70,6 @@ const supportLinks: FooterLink[] = [
   { label: "Terms & Conditions", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Cookie Policy", href: "/cookie-policy" },
-  { label: "Contact Us", href: "/contact" },
 ];
 
 const contactDetails = [
