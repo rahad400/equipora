@@ -12,6 +12,7 @@ import {
 
 import { toast } from "sonner";
 
+import { useSession } from "@/app/lib/client-auth";
 import { cn } from "@/lib/utils";
 
 type FormValues = {
@@ -41,11 +42,13 @@ const emptyForm: FormValues = {
 };
 
 export default function ContactSection() {
+  const { data: session } = useSession();
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [form, setForm] = useState<FormValues>(emptyForm);
   const [errors, setErrors] = useState<FormValues>(emptyForm);
   const [status, setStatus] = useState<SubmitStatus>("idle");
+  const [editedFields, setEditedFields] = useState<Partial<Record<keyof FormValues, boolean>>>({});
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -80,8 +83,19 @@ export default function ContactSection() {
   }
 
   function updateField(field: keyof FormValues, value: string) {
+    setEditedFields({ ...editedFields, [field]: true });
     setForm({ ...form, [field]: value });
   }
+
+  // Signed-in visitors see their name and email pre-filled until
+  // they edit those fields themselves.
+  const displayForm: FormValues = {
+    ...form,
+    name: editedFields.name ? form.name : form.name || session?.user?.name || "",
+    email: editedFields.email
+      ? form.email
+      : form.email || session?.user?.email || "",
+  };
 
   function validate() {
     const nextErrors: FormValues = {
@@ -91,13 +105,13 @@ export default function ContactSection() {
       message: "",
     };
 
-    if (!form.name.trim()) {
+    if (!displayForm.name.trim()) {
       nextErrors.name = "Full name is required.";
     }
 
-    if (!form.email.trim()) {
+    if (!displayForm.email.trim()) {
       nextErrors.email = "Email address is required.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(displayForm.email)) {
       nextErrors.email = "Enter a valid email address.";
     }
 
@@ -129,8 +143,8 @@ export default function ContactSection() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
+          name: displayForm.name.trim(),
+          email: displayForm.email.trim(),
           subject: form.subject.trim(),
           message: form.message.trim(),
         }),
@@ -143,6 +157,7 @@ export default function ContactSection() {
 
       setStatus("success");
       setForm(emptyForm);
+      setEditedFields({});
       toast.success("Message sent successfully. We will get back to you soon.");
     } catch (error) {
       setStatus("error");
@@ -269,7 +284,7 @@ export default function ContactSection() {
                     type="text"
                     required
                     placeholder="Your full name"
-                    value={form.name}
+                    value={displayForm.name}
                     onChange={(event) => updateField("name", event.target.value)}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? "contact-name-error" : undefined}
@@ -295,7 +310,7 @@ export default function ContactSection() {
                     type="email"
                     required
                     placeholder="you@example.com"
-                    value={form.email}
+                    value={displayForm.email}
                     onChange={(event) => updateField("email", event.target.value)}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? "contact-email-error" : undefined}
