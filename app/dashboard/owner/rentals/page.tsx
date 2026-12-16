@@ -8,12 +8,6 @@ export const metadata = {
 export default function OwnerRentalsPage() {
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-sm text-muted-foreground">
-          Customers who rented your equipment, with payment and booking status.
-        </p>
-      </div>
-
       <OwnerRentalsTable />
     </div>
   )

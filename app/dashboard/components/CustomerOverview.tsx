@@ -86,7 +86,6 @@ export default function CustomerOverview({ userName }: { userName: string }) {
     <div className="space-y-6">
       <WelcomeHeader
         name={userName}
-        subtitle="Ready to rent something amazing?"
       />
 
       <PromoCard

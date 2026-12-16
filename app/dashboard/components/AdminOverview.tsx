@@ -73,7 +73,6 @@ export default function AdminOverview({ userName }: { userName: string }) {
     <div className="space-y-6">
       <WelcomeHeader
         name={userName}
-        subtitle="Here's what's happening with Equipora today."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">

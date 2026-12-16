@@ -81,30 +81,6 @@ export function StatusBadge({ value }: { value?: string }) {
   )
 }
 
-// Page heading for dashboard list pages: description on the left,
-// action buttons on the right. The page title itself is in the top bar.
-export function DashboardPageHeader({
-  description,
-  children,
-}: {
-  description?: string
-  children?: React.ReactNode
-}) {
-  return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="border-l-4 border-[#2563EB] pl-4">
-        {description && (
-          <p className="text-sm text-muted-foreground">{description}</p>
-        )}
-      </div>
-
-      {children && (
-        <div className="flex flex-wrap items-center gap-3">{children}</div>
-      )}
-    </div>
-  )
-}
-
 // White card bar with a search box. Put filter <select> elements as
 // children and they sit next to the search box.
 export function SearchFilterBar({
@@ -260,11 +236,9 @@ export function StatCard({
 // "Welcome back" heading with today's real date on the right.
 export function WelcomeHeader({
   name,
-  subtitle,
   children,
 }: {
   name: string
-  subtitle: string
   children?: React.ReactNode
 }) {
   const today = new Intl.DateTimeFormat("en-US", {
@@ -280,7 +254,6 @@ export function WelcomeHeader({
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Welcome back, {firstName}!
         </h1>
-        <p className="mt-1 text-sm text-muted-foreground">{subtitle}</p>
       </div>
 
       <div className="flex flex-wrap items-center gap-3">

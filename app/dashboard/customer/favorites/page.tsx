@@ -8,12 +8,6 @@ export const metadata = {
 export default function CustomerFavoritesPage() {
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-sm text-muted-foreground">
-          Equipment you saved for later.
-        </p>
-      </div>
-
       <FavoritesTable />
     </div>
   )

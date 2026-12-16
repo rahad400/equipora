@@ -368,12 +368,6 @@ function ProfileEditor({
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
-      <div>
-        <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
-          Manage your personal information and keep your account secure.
-        </p>
-      </div>
-
       <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
         <div className="h-2 bg-gradient-to-r from-[#142D4E] via-[#2563EB] to-[#60A5FA]" />
         <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-7">
