@@ -271,12 +271,17 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
           </div>
         </header>
 
-        {/* Filters (search is in the navbar) */}
-        <div className="mt-8 mr-auto w-full max-w-4xl rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
-            {/* Category, Availability and Sorting */}
-            <div className="grid w-full gap-3 sm:grid-cols-3">
+        <div className="mt-8 flex flex-col gap-6 lg:flex-row lg:items-start">
+        {/* Filters on the left (search is in the navbar) */}
+        <aside className="w-full shrink-0 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 lg:sticky lg:top-24 lg:w-72">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-base font-semibold text-foreground">Filters</h2>
+            <button type="button" onClick={clearFilters} disabled={!hasActiveFilters} className="text-xs font-medium text-muted-foreground hover:text-[#2563EB] disabled:opacity-40">Clear all</button>
+          </div>
+          <div className="flex flex-col gap-3">
+            <div className="grid w-full gap-3">
               {/* Category */}
+              <label className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Equipment Category</label>
               <div className="relative">
                 <select
                   value={category}
@@ -300,6 +305,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
               </div>
 
               {/* Availability */}
+              <label className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Availability</label>
               <div className="relative">
                 <select
                   value={availability}
@@ -325,6 +331,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
               </div>
 
               {/* Sorting */}
+              <label className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Sort By</label>
               <div className="relative">
                 <select
                   value={sort}
@@ -348,7 +355,8 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
               </div>
             </div>
           </div>
-          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          <div className="mt-3 grid gap-3">
+            <label className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Rental Type</label>
             <div className="relative">
               <select
                 value={rentalType}
@@ -370,6 +378,7 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
               />
             </div>
 
+            <label className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Price Range</label>
             <input
               type="number"
               min="0"
@@ -390,10 +399,11 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
               className={cn(inputClass, "px-3.5")}
             />
           </div>
-        </div>
+        </aside>
 
+        <section className="min-w-0 flex-1">
         {/* Results Meta */}
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-sm text-muted-foreground">
             Showing{" "}
             <span className="font-semibold text-foreground">
@@ -454,6 +464,8 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
             )}
           </div>
         )}
+        </section>
+        </div>
       </div>
     </main>
   )
