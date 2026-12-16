@@ -17,7 +17,7 @@ type DashboardHeaderProps = {
   onOpenMobileSidebar: () => void
 }
 
-// Page title and short description shown on the right side of the top bar.
+// Page title and short description shown on the left side of the top bar.
 function getPageHeading(pathname: string) {
   if (pathname.endsWith("/equipment/new"))
     return {
@@ -100,7 +100,7 @@ export default function DashboardHeader({
         <Menu className="size-5" aria-hidden="true" />
       </Button>
 
-      <div className="ml-auto min-w-0 text-right">
+      <div className="min-w-0">
         <h1 className="truncate text-base font-bold tracking-tight text-foreground sm:text-lg">
           {getPageHeading(pathname).title}
         </h1>
@@ -109,7 +109,7 @@ export default function DashboardHeader({
         </p>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
         {pendingApprovals !== null && (
           <Link
             href="/dashboard/admin/equipment?status=pending"
