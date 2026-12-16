@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Bell, Menu } from "lucide-react"
 
 import DashboardUserMenu, {
@@ -16,10 +17,29 @@ type DashboardHeaderProps = {
   onOpenMobileSidebar: () => void
 }
 
+// Page title shown on the left side of the dashboard top bar.
+function getPageTitle(pathname: string) {
+  if (pathname.endsWith("/equipment/new")) return "Add New Equipment"
+  if (pathname.includes("/my-equipment/") && pathname.endsWith("/edit"))
+    return "Edit Equipment"
+  if (pathname.includes("/my-equipment/")) return "Equipment Details"
+  if (pathname.endsWith("/my-equipment")) return "My Equipment"
+  if (pathname.endsWith("/admin/users")) return "All Users"
+  if (pathname.endsWith("/admin/equipment")) return "All Equipment"
+  if (pathname.endsWith("/admin/rentals")) return "All Rentals"
+  if (pathname.endsWith("/admin/analytics")) return "Analytics"
+  if (pathname.endsWith("/customer/rentals")) return "My Rentals"
+  if (pathname.endsWith("/customer/favorites")) return "My Favorites"
+  if (pathname.endsWith("/owner/rentals")) return "My Equipment Rental"
+  if (pathname.endsWith("/profile")) return "My Profile"
+  return "Dashboard"
+}
+
 export default function DashboardHeader({
   user,
   onOpenMobileSidebar,
 }: DashboardHeaderProps) {
+  const pathname = usePathname()
   // Null until the real count loads. The bell only appears for admins and
   // only with a real number — never a made-up badge.
   const [pendingApprovals, setPendingApprovals] = useState<number | null>(null)
@@ -63,6 +83,9 @@ export default function DashboardHeader({
         <Menu className="size-5" aria-hidden="true" />
       </Button>
 
+      <h1 className="truncate text-lg font-bold tracking-tight text-foreground sm:text-xl">
+        {getPageTitle(pathname)}
+      </h1>
 
       <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
         {pendingApprovals !== null && (
