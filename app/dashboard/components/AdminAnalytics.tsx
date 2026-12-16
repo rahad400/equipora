@@ -156,7 +156,6 @@ export default function AdminAnalytics() {
   return (
     <div className="space-y-6">
       <DashboardPageHeader
-        title="Analytics"
         description="Platform totals, monthly activity, booking statuses and equipment categories — all from live Equipora data."
       >
         {analytics.pendingApprovals > 0 && (

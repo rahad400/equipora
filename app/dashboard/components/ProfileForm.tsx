@@ -369,13 +369,7 @@ function ProfileEditor({
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.18em] text-[#2563EB] uppercase dark:text-[#93C5FD]">
-          Account settings
-        </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground">
-          My Profile
-        </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+        <p className="max-w-2xl text-sm leading-6 text-muted-foreground">
           Manage your personal information and keep your account secure.
         </p>
       </div>

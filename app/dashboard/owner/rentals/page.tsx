@@ -9,13 +9,7 @@ export default function OwnerRentalsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-semibold tracking-[0.18em] text-[#2563EB] uppercase dark:text-[#93C5FD]">
-          Owner rentals
-        </p>
-        <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground">
-          My Equipment Rentals
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Customers who rented your equipment, with payment and booking status.
         </p>
       </div>

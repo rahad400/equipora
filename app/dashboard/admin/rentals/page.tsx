@@ -15,10 +15,7 @@ export default function Page() {
           <ClipboardList aria-hidden="true" className="size-5" />
         </span>
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            All Rentals
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Every rental booking on the platform. Open a booking to see full
             details.
           </p>

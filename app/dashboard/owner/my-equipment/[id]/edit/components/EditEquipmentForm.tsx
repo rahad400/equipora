@@ -566,10 +566,7 @@ export default function EditEquipmentForm({
       </nav>
 
       <header>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Edit Equipment
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Update your equipment details, pricing, availability, or photo.
         </p>
       </header>

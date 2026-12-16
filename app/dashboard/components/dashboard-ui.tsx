@@ -81,25 +81,20 @@ export function StatusBadge({ value }: { value?: string }) {
   )
 }
 
-// Page heading for dashboard list pages: orange accent bar, navy title,
-// optional description and action buttons on the right.
+// Page heading for dashboard list pages: description on the left,
+// action buttons on the right. The page title itself is in the top bar.
 export function DashboardPageHeader({
-  title,
   description,
   children,
 }: {
-  title: string
   description?: string
   children?: React.ReactNode
 }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div className="border-l-4 border-[#2563EB] pl-4">
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          {title}
-        </h1>
         {description && (
-          <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+          <p className="text-sm text-muted-foreground">{description}</p>
         )}
       </div>
 

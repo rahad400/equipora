@@ -15,10 +15,7 @@ export default function Page() {
           <Users aria-hidden="true" className="size-5" />
         </span>
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">
-            All Users
-          </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             Every registered user. Search, filter by role, or change a role with
             the dropdown.
           </p>

@@ -239,10 +239,7 @@ const EquipmentPage = () => {
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
       <header>
-        <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-          Add New Equipment
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
+        <p className="text-sm text-muted-foreground">
           Add your equipment details and make it available for rental.
         </p>
       </header>
