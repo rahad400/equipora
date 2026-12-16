@@ -238,6 +238,12 @@ const EquipmentPage = () => {
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
+      <header>
+        <p className="text-sm text-muted-foreground">
+          Add your equipment details and make it available for rental.
+        </p>
+      </header>
+
       <form
         onSubmit={handleSubmit}
         className="grid gap-6 lg:grid-cols-3"

@@ -78,6 +78,7 @@ export default function OwnerAnalyticsSection({
     <div className="space-y-6">
       <WelcomeHeader
         name={userName}
+        subtitle="Here's your equipment business overview."
       >
         {children}
       </WelcomeHeader>

@@ -104,9 +104,6 @@ export default function DashboardHeader({
         <h1 className="truncate text-base font-bold tracking-tight text-foreground sm:text-lg">
           {getPageHeading(pathname).title}
         </h1>
-        <p className="hidden truncate text-xs text-muted-foreground md:block">
-          {getPageHeading(pathname).description}
-        </p>
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">

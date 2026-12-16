@@ -565,6 +565,12 @@ export default function EditEquipmentForm({
         <span className="font-medium text-foreground">Edit</span>
       </nav>
 
+      <header>
+        <p className="text-sm text-muted-foreground">
+          Update your equipment details, pricing, availability, or photo.
+        </p>
+      </header>
+
       <form onSubmit={handleSubmit} className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
           {/* Basic Information */}

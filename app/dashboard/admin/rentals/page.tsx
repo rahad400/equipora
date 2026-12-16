@@ -1,3 +1,5 @@
+import { ClipboardList } from "lucide-react"
+
 import AdminRentalsTable from "@/app/dashboard/components/AdminRentalsTable"
 
 export const metadata = {
@@ -8,6 +10,18 @@ export const metadata = {
 export default function Page() {
   return (
     <div className="space-y-6">
+      <div className="flex items-center gap-4 border-l-4 border-[#2563EB] pl-4">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-sm">
+          <ClipboardList aria-hidden="true" className="size-5" />
+        </span>
+        <div className="min-w-0">
+          <p className="text-sm text-muted-foreground">
+            Every rental booking on the platform. Open a booking to see full
+            details.
+          </p>
+        </div>
+      </div>
+
       <AdminRentalsTable />
     </div>
   )

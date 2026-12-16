@@ -17,6 +17,7 @@ import type { EquipmentData } from "@/app/Types/equipment"
 import {
   DashboardError,
   DashboardLoading,
+  DashboardPageHeader,
   DonutChart,
   HorizontalBarList,
   MonthlyBarChart,
@@ -154,8 +155,10 @@ export default function AdminAnalytics() {
 
   return (
     <div className="space-y-6">
-      {analytics.pendingApprovals > 0 && (
-        <div className="flex flex-wrap items-center justify-end gap-3">
+      <DashboardPageHeader
+        description="Platform totals, monthly activity, booking statuses and equipment categories — all from live Equipora data."
+      >
+        {analytics.pendingApprovals > 0 && (
           <Link
             href="/dashboard/admin/equipment?status=pending"
             className="inline-flex h-10 items-center gap-2 rounded-full bg-[#2563EB] px-4 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#1D4ED8]"
@@ -164,8 +167,8 @@ export default function AdminAnalytics() {
             Review {analytics.pendingApprovals} pending approval
             {analytics.pendingApprovals === 1 ? "" : "s"}
           </Link>
-        </div>
-      )}
+        )}
+      </DashboardPageHeader>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
