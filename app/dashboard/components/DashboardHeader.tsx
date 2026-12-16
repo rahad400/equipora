@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { Bell, Menu, Search } from "lucide-react"
+import { Bell, Menu } from "lucide-react"
 
 import DashboardUserMenu, {
   type DashboardUser,
@@ -21,8 +20,6 @@ export default function DashboardHeader({
   user,
   onOpenMobileSidebar,
 }: DashboardHeaderProps) {
-  const router = useRouter()
-  const [searchText, setSearchText] = useState("")
   // Null until the real count loads. The bell only appears for admins and
   // only with a real number — never a made-up badge.
   const [pendingApprovals, setPendingApprovals] = useState<number | null>(null)
@@ -53,18 +50,6 @@ export default function DashboardHeader({
     }
   }, [user.role])
 
-  // The All Equipment page reads the "search" query param, so send it there.
-  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const query = searchText.trim()
-
-    if (query) {
-      router.push(`/all-equipment?search=${encodeURIComponent(query)}`)
-    } else {
-      router.push("/all-equipment")
-    }
-  }
-
   return (
     <header className="sticky top-0 z-30 flex h-16 w-full items-center gap-3 border-b border-border/60 bg-white/90 px-4 backdrop-blur-xl sm:h-[72px] sm:px-6 lg:px-8 dark:bg-background/90">
       <Button
@@ -79,26 +64,7 @@ export default function DashboardHeader({
       </Button>
 
 
-      <form
-        onSubmit={handleSearch}
-        role="search"
-        className="relative ml-auto min-w-0 flex-1 sm:max-w-md"
-      >
-        <Search
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
-        />
-        <input
-          type="search"
-          value={searchText}
-          onChange={(event) => setSearchText(event.target.value)}
-          placeholder="Search equipment..."
-          aria-label="Search equipment"
-          className="h-11 w-full rounded-full border border-border bg-muted/60 pr-4 pl-11 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-[#2563EB] focus:bg-white focus:ring-2 focus:ring-[#2563EB]/25 dark:focus:bg-background"
-        />
-      </form>
-
-      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
         {pendingApprovals !== null && (
           <Link
             href="/dashboard/admin/equipment?status=pending"
