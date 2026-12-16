@@ -489,7 +489,7 @@ export default function HowItWorksPage() {
                       <ArrowRight aria-hidden="true" className="size-4" />
                     </Link>
                     <Link
-                      href="mailto:support@equipora.com"
+                      href="/contact"
                       className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#142D4E]/25 px-6 py-3 text-sm font-semibold text-[#142D4E] transition-colors duration-200 hover:border-[#2563EB] hover:text-[#2563EB] dark:border-white/25 dark:text-white dark:hover:text-[#93C5FD]"
                     >
                       Contact Us
