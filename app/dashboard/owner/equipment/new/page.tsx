@@ -1,12 +1,10 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
 import { toast } from "sonner"
 import {
-  ArrowLeft,
   ClipboardList,
   Clock3,
   Image as ImageIcon,
@@ -240,30 +238,6 @@ const EquipmentPage = () => {
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
-      <Button
-        type="button"
-        variant="ghost"
-        size="sm"
-        onClick={() => router.push("/dashboard/owner/my-equipment")}
-        className="-ml-2 gap-2 text-muted-foreground hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
-      >
-        <ArrowLeft aria-hidden="true" className="size-4" />
-        Back
-      </Button>
-
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-sm">
-        <Link
-          href="/dashboard"
-          className="text-muted-foreground transition-colors hover:text-[#2563EB] dark:hover:text-[#93C5FD]"
-        >
-          Dashboard
-        </Link>
-        <span className="text-muted-foreground/60">/</span>
-        <span className="text-muted-foreground">Equipment</span>
-        <span className="text-muted-foreground/60">/</span>
-        <span className="font-medium text-foreground">Add Equipment</span>
-      </nav>
-
       <header>
         <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
           Add New Equipment
