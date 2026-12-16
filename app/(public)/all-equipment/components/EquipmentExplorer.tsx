@@ -412,17 +412,6 @@ const EquipmentExplorer = ({ equipment }: { equipment: EquipmentData[] }) => {
             results
           </p>
 
-          <Button
-            type="button"
-            variant="ghost"
-            size="sm"
-            onClick={clearFilters}
-            disabled={!hasActiveFilters}
-            className="gap-1.5 text-muted-foreground hover:text-[#2563EB]"
-          >
-            <X className="size-4" aria-hidden="true" />
-            Clear Filters
-          </Button>
         </div>
 
         {/* Equipment Grid / Empty State */}
