@@ -17,22 +17,39 @@ type DashboardHeaderProps = {
   onOpenMobileSidebar: () => void
 }
 
-// Page title shown on the left side of the dashboard top bar.
-function getPageTitle(pathname: string) {
-  if (pathname.endsWith("/equipment/new")) return "Add New Equipment"
+// Page title and short description shown on the right side of the top bar.
+function getPageHeading(pathname: string) {
+  if (pathname.endsWith("/equipment/new"))
+    return {
+      title: "Add New Equipment",
+      description: "Add your equipment details and make it available for rental.",
+    }
   if (pathname.includes("/my-equipment/") && pathname.endsWith("/edit"))
-    return "Edit Equipment"
-  if (pathname.includes("/my-equipment/")) return "Equipment Details"
-  if (pathname.endsWith("/my-equipment")) return "My Equipment"
-  if (pathname.endsWith("/admin/users")) return "All Users"
-  if (pathname.endsWith("/admin/equipment")) return "All Equipment"
-  if (pathname.endsWith("/admin/rentals")) return "All Rentals"
-  if (pathname.endsWith("/admin/analytics")) return "Analytics"
-  if (pathname.endsWith("/customer/rentals")) return "My Rentals"
-  if (pathname.endsWith("/customer/favorites")) return "My Favorites"
-  if (pathname.endsWith("/owner/rentals")) return "My Equipment Rental"
-  if (pathname.endsWith("/profile")) return "My Profile"
-  return "Dashboard"
+    return { title: "Edit Equipment", description: "Update your equipment details." }
+  if (pathname.includes("/my-equipment/"))
+    return { title: "Equipment Details", description: "View your equipment information." }
+  if (pathname.endsWith("/my-equipment"))
+    return { title: "My Equipment", description: "Manage your listed equipment." }
+  if (pathname.endsWith("/admin/users"))
+    return { title: "All Users", description: "Manage users and their roles." }
+  if (pathname.endsWith("/admin/equipment"))
+    return { title: "All Equipment", description: "Review and manage equipment listings." }
+  if (pathname.endsWith("/admin/rentals"))
+    return { title: "All Rentals", description: "Monitor all rental bookings." }
+  if (pathname.endsWith("/admin/analytics"))
+    return { title: "Analytics", description: "Platform performance at a glance." }
+  if (pathname.endsWith("/customer/rentals"))
+    return { title: "My Rentals", description: "Your bookings and payment status." }
+  if (pathname.endsWith("/customer/favorites"))
+    return { title: "My Favorites", description: "Equipment you saved for later." }
+  if (pathname.endsWith("/owner/rentals"))
+    return {
+      title: "My Equipment Rental",
+      description: "Customers who rented your equipment.",
+    }
+  if (pathname.endsWith("/profile"))
+    return { title: "My Profile", description: "Manage your account information." }
+  return { title: "Dashboard", description: "Welcome to your dashboard." }
 }
 
 export default function DashboardHeader({
@@ -83,11 +100,16 @@ export default function DashboardHeader({
         <Menu className="size-5" aria-hidden="true" />
       </Button>
 
-      <h1 className="truncate text-lg font-bold tracking-tight text-foreground sm:text-xl">
-        {getPageTitle(pathname)}
-      </h1>
+      <div className="ml-auto min-w-0 text-right">
+        <h1 className="truncate text-base font-bold tracking-tight text-foreground sm:text-lg">
+          {getPageHeading(pathname).title}
+        </h1>
+        <p className="hidden truncate text-xs text-muted-foreground md:block">
+          {getPageHeading(pathname).description}
+        </p>
+      </div>
 
-      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         {pendingApprovals !== null && (
           <Link
             href="/dashboard/admin/equipment?status=pending"
