@@ -101,7 +101,7 @@ export default function DashboardHeader({
       </Button>
 
       <div className="min-w-0">
-        <h1 className="truncate text-base font-bold tracking-tight text-foreground sm:text-lg">
+        <h1 className="truncate text-base font-bold ml-26 tracking-tight text-foreground sm:text-lg">
           {getPageHeading(pathname).title}
         </h1>
       </div>
