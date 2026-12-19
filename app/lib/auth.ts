@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth"
 import { APIError, createAuthMiddleware } from "better-auth/api"
 import { mongodbAdapter } from "@better-auth/mongo-adapter"
 import { jwt } from "better-auth/plugins"
+import { attachDatabasePool } from "@vercel/functions"
 import { MongoClient } from "mongodb"
 
 import { isValidImageUrl } from "@/app/lib/actions/image"
@@ -28,13 +29,32 @@ if (!authSecret) {
 // - Keep the connection pool small: every Vercel function instance opens its
 //   own pool, and a big default pool can exhaust Atlas connections, after
 //   which auth requests start failing with "Topology is closed".
-// - Close idle connections so frozen instances do not hold them forever.
-const client = new MongoClient(mongoUri, {
-  serverSelectionTimeoutMS: 10000,
-  maxPoolSize: 5,
-  minPoolSize: 0,
-  maxIdleTimeMS: 10000,
-})
+// - Close idle connections quickly, and let Vercel release them before a
+//   function instance is suspended. Without this, suspended instances hold
+//   dead connections and later auth requests fail with
+//   "MongoTopologyClosedError: Topology is closed" (sign-in returned 500).
+// - Cache the client on globalThis so Next.js hot reloads and separate
+//   route bundles reuse one client instead of opening new pools.
+const globalForMongo = globalThis as unknown as {
+  equiporaMongoClient?: MongoClient
+}
+
+function createMongoClient(connectionString: string) {
+  const mongoClient = new MongoClient(connectionString, {
+    serverSelectionTimeoutMS: 10000,
+    maxPoolSize: 5,
+    minPoolSize: 0,
+    maxIdleTimeMS: 5000,
+  })
+
+  attachDatabasePool(mongoClient)
+
+  return mongoClient
+}
+
+const client =
+  globalForMongo.equiporaMongoClient ?? createMongoClient(mongoUri)
+globalForMongo.equiporaMongoClient = client
 const db = client.db("equipora")
 
 export const auth = betterAuth({

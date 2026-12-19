@@ -293,6 +293,7 @@ export default function SignUpPage() {
             onChange={(event) => handlePhotoUrlChange(event.target.value)}
             placeholder="Or paste profile image URL (https://...)"
             aria-label="Profile image URL"
+            autoComplete="url"
             className="h-10 w-full rounded-xl border border-input bg-background px-3 text-xs text-foreground placeholder:text-muted-foreground/70 focus-visible:border-[#2563EB] focus-visible:outline-2 focus-visible:outline-[#2563EB]"
           />
         </div>
@@ -303,6 +304,7 @@ export default function SignUpPage() {
           name="name"
           label="Full Name"
           placeholder="Your full name"
+          autoComplete="name"
           icon={UserRound}
         />
 
@@ -313,6 +315,7 @@ export default function SignUpPage() {
           label="Email Address"
           placeholder="you@example.com"
           type="email"
+          autoComplete="email"
           icon={Mail}
         />
 
@@ -323,6 +326,7 @@ export default function SignUpPage() {
           label="Password"
           placeholder="Create a password"
           type="password"
+          autoComplete="new-password"
           icon={LockKeyhole}
         />
 
@@ -333,6 +337,7 @@ export default function SignUpPage() {
           label="Confirm Password"
           placeholder="Re-enter your password"
           type="password"
+          autoComplete="new-password"
           icon={LockKeyhole}
         />
 

@@ -90,6 +90,7 @@ export default function LoginPage() {
           label="Email Address"
           placeholder="you@example.com"
           type="email"
+          autoComplete="email"
           icon={Mail}
         />
 
@@ -99,6 +100,7 @@ export default function LoginPage() {
           label="Password"
           placeholder="Enter your password"
           type="password"
+          autoComplete="current-password"
           icon={LockKeyhole}
         />
 

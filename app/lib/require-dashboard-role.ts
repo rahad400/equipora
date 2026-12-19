@@ -48,7 +48,12 @@ export const getCurrentSession = cache(async () => {
       if (session || attempt === maxAttempts) {
         return session
       }
-    } catch {
+    } catch (error) {
+      // Log the real cause (for example a closed MongoDB connection) so
+      // Vercel logs show why a signed-in user was sent back to /login
+      // instead of the failure staying silent.
+      console.error("Could not read the current session:", error)
+
       if (attempt === maxAttempts) {
         return null
       }

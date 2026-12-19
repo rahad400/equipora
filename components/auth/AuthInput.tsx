@@ -11,6 +11,7 @@ type AuthInputProps = {
   placeholder: string;
   type?: string;
   name?: string;
+  autoComplete?: string;
   icon?: LucideIcon;
 };
 
@@ -20,6 +21,7 @@ export default function AuthInput({
   placeholder,
   type = "text",
   name,
+  autoComplete,
   icon: Icon,
 }: AuthInputProps) {
   // Only used to show or hide a password — no form or auth logic.
@@ -42,6 +44,7 @@ export default function AuthInput({
         <input
           id={id}
           name={name}
+          autoComplete={autoComplete}
           type={isPassword && isVisible ? "text" : type}
           placeholder={placeholder}
           className={cn(
