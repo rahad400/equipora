@@ -7,7 +7,6 @@ import {
   CalendarCheck,
   Search,
   ShieldCheck,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 
@@ -133,19 +132,6 @@ export default function AboutSection() {
                 />
               </div>
 
-              <div className="hero-float absolute -bottom-6 -right-2 flex items-center gap-3 rounded-xl border border-border bg-card px-4 py-3 shadow-lg motion-reduce:animate-none sm:right-4">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-accent text-[#2563EB] dark:text-[#93C5FD]">
-                  <Sparkles aria-hidden="true" className="size-5" />
-                </span>
-                <span className="flex flex-col">
-                  <span className="text-sm font-semibold text-foreground">
-                    Trusted Rental Partner
-                  </span>
-                  <span className="text-xs text-muted-foreground">
-                    Quality equipment, every time
-                  </span>
-                </span>
-              </div>
             </div>
           </div>
 
